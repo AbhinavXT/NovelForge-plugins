@@ -1,0 +1,186 @@
+[
+  {
+    "id": "royalroad",
+    "name": "Royal Road",
+    "site": "https://www.royalroad.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/royalroad.js"
+  },
+  {
+    "id": "readnovelfull",
+    "name": "ReadNovelFull",
+    "site": "https://readnovelfull.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/readnovelfull.js"
+  },
+  {
+    "id": "freewebnovel",
+    "name": "FreeWebNovel",
+    "site": "https://freewebnovel.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/freewebnovel.js"
+  },
+  {
+    "id": "libread",
+    "name": "LibRead",
+    "site": "https://libread.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/libread.js"
+  },
+  {
+    "id": "novelfull-net",
+    "name": "NovelFull",
+    "site": "https://novelfull.net",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/novelfull.js"
+  },
+  {
+    "id": "pawread",
+    "name": "PawRead",
+    "site": "https://pawread.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/pawread.js"
+  },
+  {
+    "id": "primordialtranslation",
+    "name": "Primordial Translation",
+    "site": "https://primodialtranslation.com",
+    "lang": "en",
+    "version": "1.1.0",
+    "url": "plugins/primordialtranslation.js"
+  },
+  {
+    "id": "wtrlab",
+    "name": "WTR-Lab",
+    "site": "https://wtr-lab.com",
+    "lang": "en",
+    "version": "1.1.0",
+    "url": "plugins/wtrlab.js"
+  },
+  {
+    "id": "fanmtl",
+    "name": "FanMTL",
+    "site": "https://www.fanmtl.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/fanmtl.js"
+  },
+  {
+    "id": "hiraethtranslation",
+    "name": "HiraethTranslation",
+    "site": "https://hiraethtranslation.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/hiraethtranslation.js"
+  },
+  {
+    "id": "lightnoveltranslations",
+    "name": "Light Novel Translations",
+    "site": "https://lightnovelstranslations.com",
+    "lang": "en",
+    "version": "1.1.0",
+    "url": "plugins/lightnoveltranslations.js"
+  },
+  {
+    "id": "lnori",
+    "name": "Inori",
+    "site": "https://lnori.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/lnori.js"
+  },
+  {
+    "id": "mtlnovel",
+    "name": "MtlNovel",
+    "site": "https://mtlnovel.me",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mtlnovel.js"
+  },
+  {
+    "id": "nobadnovel",
+    "name": "NoBadNovel",
+    "site": "https://www.nobadnovel.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/nobadnovel.js"
+  },
+  {
+    "id": "novelfull-com",
+    "name": "NovelFull",
+    "site": "https://novelfull.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/novelfull-com.js"
+  },
+  {
+    "id": "novellight",
+    "name": "Novel Light",
+    "site": "https://novelight.net",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/novellight.js"
+  },
+  {
+    "id": "ranobes",
+    "name": "Ranobes",
+    "site": "https://ranobes.net",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/ranobes.js"
+  },
+  {
+    "id": "readfromnet",
+    "name": "ReadFrom.Net",
+    "site": "https://readfrom.net",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/readfromnet.js"
+  },
+  {
+    "id": "readhive",
+    "name": "ReadHive",
+    "site": "https://readhive.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/readhive.js"
+  },
+  {
+    "id": "sonicmtl",
+    "name": "SonicMTL",
+    "site": "https://www.sonicmtl.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/sonicmtl.js"
+  },
+  {
+    "id": "wattpad",
+    "name": "Wattpad",
+    "site": "https://www.wattpad.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/wattpad.js"
+  },
+  {
+    "id": "wuxiabox",
+    "name": "WuxiaBox",
+    "site": "https://www.wuxiabox.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/wuxiabox.js"
+  },
+  {
+    "id": "wuxiaclick",
+    "name": "WuxiaClick",
+    "site": "https://wuxia.click",
+    "lang": "en",
+    "version": "2.0.0",
+    "url": "plugins/wuxiaclick.js"
+  }
+]

@@ -1,0 +1,79 @@
+# NovelForge plugins
+
+Source plugins for [NovelForge](https://github.com/AbhinavXT/NovelForge), the
+Android novel reader. Each plugin is one JavaScript file that tells the app
+how to list, search and read a website.
+
+NovelForge already ships these plugins inside the app. This repository is
+where updates come from: when a site changes and a plugin is fixed here,
+installed copies update without waiting for a new app release.
+
+## Using it
+
+NovelForge 1.9.0 and later use this repository by default. To add it by
+hand, open **Settings → Source plugins → Add**, and enter:
+
+```
+https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
+```
+
+## Plugins
+
+| Plugin | Site | Version |
+|---|---|---|
+| FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.0.0 |
+| FreeWebNovel | [freewebnovel.com](https://freewebnovel.com) | 1.0.0 |
+| HiraethTranslation | [hiraethtranslation.com](https://hiraethtranslation.com) | 1.0.0 |
+| Inori | [lnori.com](https://lnori.com) | 1.0.0 |
+| LibRead | [libread.com](https://libread.com) | 1.0.0 |
+| Light Novel Translations | [lightnovelstranslations.com](https://lightnovelstranslations.com) | 1.1.0 |
+| MtlNovel | [mtlnovel.me](https://mtlnovel.me) | 1.0.0 |
+| NoBadNovel | [www.nobadnovel.com](https://www.nobadnovel.com) | 1.0.0 |
+| Novel Light | [novelight.net](https://novelight.net) | 1.0.0 |
+| NovelFull | [novelfull.net](https://novelfull.net) | 1.0.0 |
+| NovelFull | [novelfull.com](https://novelfull.com) | 1.0.0 |
+| PawRead | [pawread.com](https://pawread.com) | 1.0.0 |
+| Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.1.0 |
+| Ranobes | [ranobes.net](https://ranobes.net) | 1.0.0 |
+| ReadFrom.Net | [readfrom.net](https://readfrom.net) | 1.0.0 |
+| ReadHive | [readhive.org](https://readhive.org) | 1.0.0 |
+| ReadNovelFull | [readnovelfull.com](https://readnovelfull.com) | 1.0.0 |
+| Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.0.0 |
+| SonicMTL | [www.sonicmtl.com](https://www.sonicmtl.com) | 1.0.0 |
+| Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.0.0 |
+| WTR-Lab | [wtr-lab.com](https://wtr-lab.com) | 1.1.0 |
+| WuxiaBox | [www.wuxiabox.com](https://www.wuxiabox.com) | 1.0.0 |
+| WuxiaClick | [wuxia.click](https://wuxia.click) | 2.0.0 |
+
+## Writing or fixing a plugin
+
+The plugin API is documented in NovelForge's
+[docs/PLUGINS.md](https://github.com/AbhinavXT/NovelForge/blob/main/docs/PLUGINS.md).
+In short: a plugin assigns an object with `id`, `name`, `version`, `site`
+and four functions (`popularNovels`, `searchNovels`, `parseNovel`,
+`parseChapter`) to `module.exports`. Code is synchronous and runs in Rhino
+(ES5 plus `let`/`const`, arrow functions and template literals; no classes,
+no `async`).
+
+When you change a plugin:
+
+1. Bump `version` in the script **and** in `index.json`. Installed copies
+   only update when the version goes up.
+2. Run the same check CI runs:
+   ```
+   curl -fsSLo rhino.jar https://repo1.maven.org/maven2/org/mozilla/rhino/1.7.15/rhino-1.7.15.jar
+   java -jar rhino.jar -opt -1 -version 200 tools/check.js
+   ```
+3. Open a pull request. CI checks that every plugin loads, matches its
+   `index.json` entry, and that changed plugins have a higher version.
+
+Never change a plugin's `id`: it is part of every novel id saved in users'
+libraries.
+
+The plugins NovelForge bundles are published from the app repository with
+`scripts/publish-plugins.py`, so a fix made here should also land in
+`app/src/main/assets/plugins/` there before the next app release.
+
+## License
+
+GPL-3.0, like NovelForge. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

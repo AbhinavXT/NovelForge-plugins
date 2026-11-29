@@ -5,7 +5,10 @@
     "site": "https://www.royalroad.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/royalroad.js"
+    "url": "plugins/royalroad.js",
+    "sha256": "5febec40754d74a4114fa12b9a596142d1d27bb6e9abdd12d0e409e1f941d00f",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "readnovelfull",
@@ -13,7 +16,10 @@
     "site": "https://readnovelfull.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/readnovelfull.js"
+    "url": "plugins/readnovelfull.js",
+    "sha256": "202dc9b2f7655bf4e26200ea2ad9a7809a8c8a72e6698d633214b7040a3c461e",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "freewebnovel",
@@ -21,7 +27,10 @@
     "site": "https://freewebnovel.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/freewebnovel.js"
+    "url": "plugins/freewebnovel.js",
+    "sha256": "f849ac9e71fad9d23357757384c8e24576bbb8b9686e9f80c385dad67da210f1",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "libread",
@@ -29,7 +38,10 @@
     "site": "https://libread.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/libread.js"
+    "url": "plugins/libread.js",
+    "sha256": "66e7bd78d2fba3356fcb597c5ba31e0e274989edc68a914998ea0c9684106ab3",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "novelfull-net",
@@ -37,7 +49,10 @@
     "site": "https://novelfull.net",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/novelfull.js"
+    "url": "plugins/novelfull.js",
+    "sha256": "d0389c6a1e56d01b61eedc991b2f14043b1918be68ae719b17c7248bf1c258c3",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "pawread",
@@ -45,7 +60,10 @@
     "site": "https://pawread.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/pawread.js"
+    "url": "plugins/pawread.js",
+    "sha256": "cc2f5fc53fe929ee68185f3d2c8a3066ca942afaefa545d6ae39f9ac75b4b45a",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "primordialtranslation",
@@ -53,7 +71,10 @@
     "site": "https://primodialtranslation.com",
     "lang": "en",
     "version": "1.1.0",
-    "url": "plugins/primordialtranslation.js"
+    "url": "plugins/primordialtranslation.js",
+    "sha256": "a46cd401645be0a415aa9410ed01c40d4718ab875a7bae59f5d7bef6b2d0f27e",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "wtrlab",
@@ -61,7 +82,10 @@
     "site": "https://wtr-lab.com",
     "lang": "en",
     "version": "1.1.0",
-    "url": "plugins/wtrlab.js"
+    "url": "plugins/wtrlab.js",
+    "sha256": "78ffce6bc69ce35497088b5f2e0c794c81e0e8e61e700488cc1b7d22dd0538de",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "fanmtl",
@@ -69,7 +93,10 @@
     "site": "https://www.fanmtl.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/fanmtl.js"
+    "url": "plugins/fanmtl.js",
+    "sha256": "42e97dee7847f491af3373b069fb9f46b1b5b3fe1e870ab8c22bb52b2bc417ec",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "hiraethtranslation",
@@ -77,7 +104,10 @@
     "site": "https://hiraethtranslation.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/hiraethtranslation.js"
+    "url": "plugins/hiraethtranslation.js",
+    "sha256": "61ccbc07d30abb785f3f0085127be69f22c027229e8bc1735a3e91db8227bcff",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "lightnoveltranslations",
@@ -85,7 +115,10 @@
     "site": "https://lightnovelstranslations.com",
     "lang": "en",
     "version": "1.1.0",
-    "url": "plugins/lightnoveltranslations.js"
+    "url": "plugins/lightnoveltranslations.js",
+    "sha256": "64067d0020c148ce1821b973180242059376171f0aeecda7671542bb55ce710c",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "lnori",
@@ -93,7 +126,10 @@
     "site": "https://lnori.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/lnori.js"
+    "url": "plugins/lnori.js",
+    "sha256": "2581a3108c7c112c3784de9e2e793b748031ce7167ff3885485daab6198a89ed",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "mtlnovel",
@@ -101,7 +137,10 @@
     "site": "https://mtlnovel.me",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/mtlnovel.js"
+    "url": "plugins/mtlnovel.js",
+    "sha256": "dec13e93a008dfd176ad2ce2e51ab13ab71f4605f741f8d7027edff6701e63ce",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "nobadnovel",
@@ -109,7 +148,10 @@
     "site": "https://www.nobadnovel.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/nobadnovel.js"
+    "url": "plugins/nobadnovel.js",
+    "sha256": "4828f2efb85816d0070be7636e0fd1839061cf059240b546421f267454063ef6",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "novelfull-com",
@@ -117,7 +159,10 @@
     "site": "https://novelfull.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/novelfull-com.js"
+    "url": "plugins/novelfull-com.js",
+    "sha256": "5c6f36433b2d3d9f262f39a450b211102147881a3422cab067850abeaa42e44a",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "novellight",
@@ -125,7 +170,10 @@
     "site": "https://novelight.net",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/novellight.js"
+    "url": "plugins/novellight.js",
+    "sha256": "197e5e85ae9c5435fa44cb868ff55750a5477764f4494f06729e0abe685c2550",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "ranobes",
@@ -133,7 +181,10 @@
     "site": "https://ranobes.net",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/ranobes.js"
+    "url": "plugins/ranobes.js",
+    "sha256": "3816f657a53e5fda4c912f20c049000b5ec01cac3cc2141cf62750053e7818d0",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "readfromnet",
@@ -141,7 +192,10 @@
     "site": "https://readfrom.net",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/readfromnet.js"
+    "url": "plugins/readfromnet.js",
+    "sha256": "878fa07d32398aa9aedc225b34a529a5f36a1fc9b82640ac0a703a30b3f5aaa0",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "readhive",
@@ -149,7 +203,10 @@
     "site": "https://readhive.org",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/readhive.js"
+    "url": "plugins/readhive.js",
+    "sha256": "ce6ca53f16ca6080cbffdfd2deee681ba9a002ea490599f21ddb34a724e15de5",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "sonicmtl",
@@ -157,7 +214,10 @@
     "site": "https://www.sonicmtl.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/sonicmtl.js"
+    "url": "plugins/sonicmtl.js",
+    "sha256": "a98cacad6766664a674e6b4c0c234aa8e8282d2ad63e48db6e7b772401bda80b",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "wattpad",
@@ -165,7 +225,10 @@
     "site": "https://www.wattpad.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/wattpad.js"
+    "url": "plugins/wattpad.js",
+    "sha256": "8fa6341e015731daad61affc9f439610b4b62835ceab09bbdfc4e626558901a3",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "wuxiabox",
@@ -173,7 +236,10 @@
     "site": "https://www.wuxiabox.com",
     "lang": "en",
     "version": "1.0.0",
-    "url": "plugins/wuxiabox.js"
+    "url": "plugins/wuxiabox.js",
+    "sha256": "b837bae0134f8854c180704c2154dc99e8e6f65bf7051754a19dd2c7a5846271",
+    "nsfw": false,
+    "api": 1
   },
   {
     "id": "wuxiaclick",
@@ -181,6 +247,9 @@
     "site": "https://wuxia.click",
     "lang": "en",
     "version": "2.0.0",
-    "url": "plugins/wuxiaclick.js"
+    "url": "plugins/wuxiaclick.js",
+    "sha256": "d5b1c1bc1292096d7b090591055329e7a278cd2056a8b3eedad0907e39416688",
+    "nsfw": false,
+    "api": 1
   }
 ]

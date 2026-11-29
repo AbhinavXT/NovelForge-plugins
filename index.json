@@ -251,5 +251,16 @@
     "sha256": "d5b1c1bc1292096d7b090591055329e7a278cd2056a8b3eedad0907e39416688",
     "nsfw": false,
     "api": 1
+  },
+  {
+    "id": "mangadex",
+    "name": "MangaDex",
+    "site": "https://mangadex.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mangadex.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "736229f42ddbb9ef398dfa14768761296b0010a464d9b0a958f6dd33c03f5e2f"
   }
 ]

@@ -53,7 +53,6 @@ module.exports = {
   lang: "en",
   api: 3,
   contentType: "manga",
-  nsfw: true,
   rateLimitMs: 500,
 
   filters: {

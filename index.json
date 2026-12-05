@@ -301,11 +301,11 @@
     "name": "Asura Scans",
     "site": "https://asurascans.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/asurascans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "bfcd60d6e015e525a6d06b2679c76ab83846b5f8ca6e7961b2391eefa07cd883"
+    "sha256": "c333a7001c262494ed23ce146f5eb6446404509c691b51dfaf5bb0d20951602f"
   },
   {
     "id": "flamecomics",

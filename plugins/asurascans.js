@@ -69,7 +69,7 @@ function list(page, extra) {
 module.exports = {
   id: "asurascans",
   name: "Asura Scans",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   lang: "en",
   api: 3,
@@ -113,7 +113,15 @@ module.exports = {
 
   parseNovel: function (url) {
     var slug = slugOf(url);
-    var s = api("/series/" + encodeURIComponent(slug)).series;
+    // The API sometimes wraps the body in {"data": ...} (and the series slug may carry the site's
+    // "-xxxxxxxx" suffix), so unwrap defensively and retry once with the plain slug.
+    function series(sl) {
+      var r = api("/series/" + encodeURIComponent(sl));
+      return r && (r.series || (r.data && r.data.series)) || null;
+    }
+    var s = series(slug);
+    if (!s && /-[0-9a-f]{8}$/.test(slug)) { slug = slug.replace(/-[0-9a-f]{8}$/, ""); s = series(slug); }
+    if (!s) throw new Error("Asura Scans returned no series for " + slug);
     var names = [];
     [s.author, s.artist].forEach(function (v) {
       String(v || "").split(",").forEach(function (n) {

@@ -8,6 +8,13 @@
 // cdn.flamecomics.xyz and need no Referer. Sends the honest User-Agent "NovelForge".
 
 var SITE = "https://flamecomics.xyz";
+
+// Site address (mirror pattern): library URLs stay on SITE; only the fetches below use the address from settings.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
 var CDN = "https://cdn.flamecomics.xyz/uploads/images/series/";
 var UA = { "User-Agent": "NovelForge" };
 var PAGE_SIZE = 20;
@@ -16,7 +23,7 @@ var buildId = null;
 var browseCache = null; // the catalogue, valid for the current buildId
 
 function readBuildId() {
-  var html = fetchText(SITE + "/", { headers: UA });
+  var html = fetchText(base() + "/", { headers: UA });
   var m = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html);
   var id = m && JSON.parse(m[1]).buildId;
   if (!id) throw new Error("Flame Comics: could not find the site build id");
@@ -29,7 +36,7 @@ function readBuildId() {
 function data(path, query) {
   for (var attempt = 0; attempt < 2; attempt++) {
     var id = (attempt === 0 && buildId) || readBuildId();
-    var r = fetch(SITE + "/_next/data/" + id + "/" + path + ".json" + (query ? "?" + query : ""), { headers: UA });
+    var r = fetch(base() + "/_next/data/" + id + "/" + path + ".json" + (query ? "?" + query : ""), { headers: UA });
     if (r.status === 404 && attempt === 0) continue; // stale build id after a deploy
     if (!r.ok) throw new Error("Flame Comics HTTP " + r.status + " for " + path);
     return r.json().pageProps;
@@ -74,11 +81,15 @@ var STATUS = { ongoing: "Ongoing", completed: "Completed", hiatus: "Hiatus", dro
 module.exports = {
   id: "flamecomics",
   name: "Flame Comics",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of Flame Comics if it moves to a new domain (default https://flamecomics.xyz). Your library is kept; the image server is unchanged." }
+  ],
   rateLimitMs: 500,
 
   filters: {

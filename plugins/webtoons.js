@@ -15,7 +15,18 @@
 
 var SITE = "https://www.webtoons.com";
 var BASE = SITE + "/en";
-var HEADERS = { "Referer": SITE + "/" };
+
+// Site address (mirror pattern): library URLs stay on SITE; pages are fetched from the address in settings
+// and links read back from it are mapped to SITE again. The mobile episode API host (m.webtoons.com) and
+// the image host are not remapped.
+function siteBase() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = siteBase(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = siteBase(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+function headers() { return { "Referer": siteBase() + "/" }; }
 var MOBILE = "https://m.webtoons.com";
 var PAGE_SIZE = 1000;    // episodes per API request
 var MAX_REQUESTS = 6;    // safety bound on cursor follow-ups
@@ -38,7 +49,7 @@ var CATEGORIES = [
   { label: "Originals: Completed", value: "originals/complete?sortOrder=MANA" }
 ];
 
-function html(url) { return fetchHtml(url, { headers: HEADERS }); }
+function html(url) { return fetchHtml(host(url), { headers: headers() }); }
 
 function withPage(path, page) {
   if (page <= 1) return BASE + "/" + path;
@@ -57,7 +68,7 @@ function clean(u) { return u ? String(u).replace(/\?type=.*$/, "") : null; }
 function cards(doc) {
   var out = [], seen = {};
   doc.select("ul.webtoon_list li a, ul.challenge_lst li a, ul.card_lst li a").forEach(function (a) {
-    var href = a.absUrl("href") || a.attr("href") || "";
+    var href = canon(a.absUrl("href") || a.attr("href") || "");
     var m = /^(.*\/list\?title_no=\d+)/.exec(href);
     if (!m || seen[m[1]]) return;
     var t = a.selectFirst(".title, .subj");
@@ -108,11 +119,15 @@ function listPage(path, page) {
 module.exports = {
   id: "webtoons",
   name: "WEBTOON",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of the WEBTOON website if it moves to a new domain (default https://www.webtoons.com). Your library is kept; the episode list server and image server are unchanged." }
+  ],
   rateLimitMs: 400,
 
   filters: { categories: CATEGORIES },
@@ -187,6 +202,6 @@ module.exports = {
       if (u && pages.indexOf(u) < 0) pages.push(u);
     });
     if (!pages.length) throw new Error("This episode has no readable images (it may be locked, paid or removed).");
-    return { headers: HEADERS, pages: pages };
+    return { headers: headers(), pages: pages };
   }
 };

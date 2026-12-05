@@ -8,8 +8,17 @@
 // skipped. The site is the single constant below: it changes domain from time to time.
 
 var SITE = "https://www.manganato.gg";
+
+// Site address (mirror pattern): library URLs stay on SITE; fetches use the address from settings and
+// links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 var UA = { "User-Agent": "NovelForge" };
-var REFERER = SITE + "/";
 
 var GENRES = [
   ["Action", "action"], ["Adventure", "adventure"], ["Comedy", "comedy"], ["Drama", "drama"],
@@ -28,7 +37,7 @@ function clean(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(
 function item(el) {
   var a = el.selectFirst("h3 a") || el.selectFirst("a[href*='/manga/']");
   if (!a) return null;
-  var href = a.absUrl("href");
+  var href = canon(a.absUrl("href"));
   if (!href || href.indexOf("/manga/") < 0) return null;
   var img = el.selectFirst("img");
   var cover = img ? (img.absUrl("data-src") || img.absUrl("src")) : null;
@@ -55,10 +64,10 @@ function parseList(doc) {
 }
 
 function getDoc(url) {
-  var r = fetch(url, { headers: UA });
+  var r = fetch(host(url), { headers: UA });
   if (r.status === 404) return null;
   if (!r.ok) throw new Error("Manganato HTTP " + r.status + " for " + url);
-  return parseHtml(r.text(), url);
+  return parseHtml(r.text(), host(url));
 }
 
 function browse(page, genre, type, state) {
@@ -92,11 +101,15 @@ function mdPlain(t) {
 module.exports = {
   id: "manganato",
   name: "Manganato",
-  version: "1.0.1",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of Manganato if it moves to a new domain (default https://www.manganato.gg). Your library is kept; image servers are unchanged." }
+  ],
   rateLimitMs: 500,
 
   filters: {
@@ -144,7 +157,7 @@ module.exports = {
     }
     if (genres.length) summary = (summary ? summary + "\n\n" : "") + "Genres: " + genres.join(", ");
 
-    var r = fetch(SITE + "/api/manga/" + slug + "/chapters?limit=-1&offset=0", { headers: UA });
+    var r = fetch(base() + "/api/manga/" + slug + "/chapters?limit=-1&offset=0", { headers: UA });
     if (!r.ok) throw new Error("Manganato HTTP " + r.status + " for the chapter list");
     var data = r.json();
     var list = (data && data.data && data.data.chapters) || [];
@@ -176,6 +189,6 @@ module.exports = {
       if (s && pages.indexOf(s) < 0) pages.push(s);
     });
     if (!pages.length) throw new Error("Manganato returned no pages for this chapter");
-    return { headers: { "User-Agent": "NovelForge", "Referer": REFERER }, pages: pages };
+    return { headers: { "User-Agent": "NovelForge", "Referer": base() + "/" }, pages: pages };
   }
 };

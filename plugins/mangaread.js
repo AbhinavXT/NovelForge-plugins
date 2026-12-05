@@ -10,6 +10,16 @@
 // Chapter images are on the same site and need no Referer. No paid or locked chapters were found.
 
 var SITE = "https://www.mangaread.org";
+
+// Site address (mirror pattern): library URLs stay on SITE; fetches use the address from settings and
+// links read back from the mirror are mapped to SITE again.
+function siteBase() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = siteBase(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = siteBase(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 var POST_TYPE = "wp-manga";            // the theme's post type, used by search
 var CATALOG_PATH = "/manga/";          // series archive; series live under the same prefix
 var UA = { "User-Agent": "NovelForge" };
@@ -49,7 +59,7 @@ function cards(doc, cardSel) {
   doc.select(cardSel).forEach(function (c) {
     var a = c.selectFirst(".post-title a") || c.selectFirst("h3 a, h5 a");
     if (!a) return;
-    var href = a.absUrl("href");
+    var href = canon(a.absUrl("href"));
     var name = clean(a.text());
     if (!href || !name) return;
     out.push({ name: name, url: href, cover: imgUrl(c.selectFirst("img")) });
@@ -58,10 +68,10 @@ function cards(doc, cardSel) {
 }
 
 function fetchPage(url) {
-  var r = fetch(url, { headers: UA });
+  var r = fetch(host(url), { headers: UA });
   if (r.status === 404) return null; // past the last page
   if (!r.ok) throw new Error("MangaRead HTTP " + r.status + " for " + url);
-  return parseHtml(r.text(), url);
+  return parseHtml(r.text(), host(url));
 }
 
 function catalog(page, order) {
@@ -97,7 +107,7 @@ function chapterList(root, seriesUrl) {
   root.select("li.wp-manga-chapter").forEach(function (li) {
     var a = li.selectFirst("a");
     if (!a) return;
-    var href = a.absUrl("href");
+    var href = canon(a.absUrl("href"));
     if (!href || href.charAt(href.length - 1) === "#") return;
     // Paid / locked chapters in Madara sites carry a premium class or a coin icon: skip them.
     if (li.hasClass("premium") || li.hasClass("locked") || li.selectFirst(".premium-block, .coin, .icon-lock")) return;
@@ -113,14 +123,14 @@ function chapterList(root, seriesUrl) {
 function loadChapters(doc, url) {
   var base = url.replace(/\/+$/, "");
   var list = [];
-  var r = fetch(base + "/ajax/chapters/", { method: "POST", headers: UA, body: "" });
+  var r = fetch(host(base + "/ajax/chapters/"), { method: "POST", headers: UA, body: "" });
   if (r.ok) list = chapterList(parseHtml(r.text(), url), url);
   if (!list.length) {
     // Older Madara: POST admin-ajax with the manga's post id.
     var idEl = doc.selectFirst("[data-post], #manga-chapters-holder");
     var id = idEl && (idEl.attr("data-post") || idEl.attr("data-id"));
     if (id) {
-      var r2 = fetch(SITE + "/wp-admin/admin-ajax.php", { method: "POST", headers: UA, body: { action: "manga_get_chapters", manga: id } });
+      var r2 = fetch(host(SITE + "/wp-admin/admin-ajax.php"), { method: "POST", headers: UA, body: { action: "manga_get_chapters", manga: id } });
       if (r2.ok) list = chapterList(parseHtml(r2.text(), url), url);
     }
   }
@@ -140,11 +150,15 @@ function mapStatus(s) {
 module.exports = {
   id: "mangaread",
   name: "MangaRead",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of MangaRead if it moves to a new domain (default https://www.mangaread.org). Your library is kept; the chapter pages are served by the site itself, so they follow this address too." }
+  ],
   rateLimitMs: 500,
 
   filters: {
@@ -202,6 +216,6 @@ module.exports = {
       if (u && /^https?:/i.test(u) && pages.indexOf(u) < 0) pages.push(u);
     });
     if (!pages.length) throw new Error("MangaRead returned no pages for this chapter (it may be locked)");
-    return { headers: { "User-Agent": "NovelForge", "Referer": SITE + "/" }, pages: pages };
+    return { headers: { "User-Agent": "NovelForge", "Referer": siteBase() + "/" }, pages: pages };
   }
 };

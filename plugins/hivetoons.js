@@ -8,6 +8,15 @@
 
 var SITE = "https://hivetoons.org";
 var API = "https://api.hivetoons.org";
+
+// API address setting: this plugin only talks to the site's JSON API (the site's HTML is never fetched), so
+// the setting changes the API base. Novel and chapter URLs stay on SITE, so the library is unaffected.
+function apiBase() {
+  var d = String(prefs.get("domain", API) || "").trim().replace(/\/+$/, "");
+  if (!d) return API;
+  if (!/^https?:\/\//i.test(d)) d = "https://" + d;
+  return d;
+}
 var PER_PAGE = 20;
 var UA = { "User-Agent": "NovelForge", "Accept": "application/json" };
 var STATUS = { ONGOING: "Ongoing", COMING_SOON: "Ongoing", MASS_RELEASED: "Ongoing", COMPLETED: "Completed", CANCELLED: "Dropped", DROPPED: "Dropped" };
@@ -19,7 +28,7 @@ function api(path, params) {
     if (v == null || v === "") return;
     q.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
   });
-  var r = fetch(API + path + (q.length ? "?" + q.join("&") : ""), { headers: UA });
+  var r = fetch(apiBase() + path + (q.length ? "?" + q.join("&") : ""), { headers: UA });
   if (r.status === 429) throw new Error("Hive Toons is rate limiting this connection (HTTP 429). Wait a minute and retry.");
   if (!r.ok) throw new Error("Hive Toons HTTP " + r.status + " for " + path);
   return r.json();
@@ -61,11 +70,15 @@ function list(page, params) {
 module.exports = {
   id: "hivetoons",
   name: "Hive Toons",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "API address", default: API,
+      summary: "Address of the Hive Toons data server (default https://api.hivetoons.org). Change it if the site moves to a new domain; your library is kept. Cover and page image servers are unchanged." }
+  ],
   rateLimitMs: 300,
 
   filters: {

@@ -7,6 +7,16 @@
 // Chapters are listed oldest first.
 
 var SITE = "https://weebcentral.com";
+
+// Site address (mirror pattern): URLs kept in the library stay canonical (SITE); only fetches use the
+// address from settings, and links read back from a mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 var PAGE_SIZE = 32;
 var UA = { "User-Agent": "NovelForge" };
 
@@ -18,7 +28,7 @@ function list(page, f) {
     text: f.text || "", sort: f.sort || "Popularity", order: f.sort === "Alphabet" ? "Ascending" : "Descending",
     official: "Any", display_mode: "Full Display", limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE
   };
-  var url = SITE + "/search/data?" + encodeForm(q);
+  var url = host(SITE + "/search/data?" + encodeForm(q));
   if (f.type) url += "&included_type=" + encodeURIComponent(f.type);
   if (f.tag) url += "&included_tag=" + encodeURIComponent(f.tag);
   var doc = fetchHtml(url, { headers: UA });
@@ -28,7 +38,7 @@ function list(page, f) {
     if (!link) return;
     var img = a.selectFirst("img");
     var name = img && img.attr("alt") ? String(img.attr("alt")).replace(/ cover$/, "") : link.text();
-    out.push({ name: name, url: link.absUrl("href"), cover: img ? img.absUrl("src") : null });
+    out.push({ name: name, url: canon(link.absUrl("href")), cover: img ? img.absUrl("src") : null });
   });
   return out;
 }
@@ -50,11 +60,15 @@ function links(li) {
 module.exports = {
   id: "weebcentral",
   name: "Weeb Central",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of Weeb Central if it moves to a new domain (default https://weebcentral.com). Your library is kept; image servers are unchanged." }
+  ],
   rateLimitMs: 500,
 
   filters: {
@@ -90,7 +104,7 @@ module.exports = {
   },
 
   parseNovel: function (url) {
-    var doc = fetchHtml(url, { headers: UA });
+    var doc = fetchHtml(host(url), { headers: UA });
     var h1 = doc.selectFirst("h1");
     var cover = doc.selectFirst("meta[property=og:image]");
     var desc = row(doc, "Description");
@@ -100,12 +114,12 @@ module.exports = {
     // The series page only shows the latest chapters; this fragment has all of them, newest first.
     var m = /\/series\/([0-9A-Za-z]+)/.exec(String(url));
     if (!m) throw new Error("not a Weeb Central series URL: " + url);
-    var cl = fetchHtml(SITE + "/series/" + m[1] + "/full-chapter-list", { headers: UA });
+    var cl = fetchHtml(host(SITE + "/series/" + m[1] + "/full-chapter-list"), { headers: UA });
     var chapters = [];
     cl.select("a[href*=/chapters/]").forEach(function (a) {
       var span = a.selectFirst("span.grow > span");
       var name = (span ? span.text() : a.text()).trim();
-      var ch = { name: name, url: a.absUrl("href") };
+      var ch = { name: name, url: canon(a.absUrl("href")) };
       var n = /(?:Chapter|Ch\.?)\s*(\d+(?:\.\d+)?)/i.exec(name);
       if (n) ch.number = parseFloat(n[1]);
       chapters.push(ch);
@@ -125,7 +139,7 @@ module.exports = {
   parseChapter: function (url) {
     var m = /\/chapters\/([0-9A-Za-z]+)/.exec(String(url));
     if (!m) throw new Error("not a Weeb Central chapter URL: " + url);
-    var doc = fetchHtml(SITE + "/chapters/" + m[1] + "/images?is_prev=False&current_page=1&reading_style=long_strip", { headers: UA });
+    var doc = fetchHtml(host(SITE + "/chapters/" + m[1] + "/images?is_prev=False&current_page=1&reading_style=long_strip"), { headers: UA });
     var pages = [];
     doc.select("img[src]").forEach(function (i) {
       var s = i.absUrl("src");

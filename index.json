@@ -297,28 +297,6 @@
     "sha256": "402b2fdcd71779953f785fb67f38670131ffbc73266b653c0242c5b1d1196744"
   },
   {
-    "id": "mangakakalot",
-    "name": "MangaKakalot",
-    "site": "https://www.mangakakalot.gg",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/mangakakalot.js",
-    "nsfw": true,
-    "api": 3,
-    "sha256": "eeb59aa00b0155e21d238f9df9dfd76c17fe1851e776f9e09382d71bd41dfcaa"
-  },
-  {
-    "id": "natomanga",
-    "name": "Natomanga",
-    "site": "https://www.natomanga.com",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/natomanga.js",
-    "nsfw": true,
-    "api": 3,
-    "sha256": "730e38e3dc760133a2ceeb9aebee2c80a3ef55601bec44e4eefc7cea8c00e329"
-  },
-  {
     "id": "asurascans",
     "name": "Asura Scans",
     "site": "https://asurascans.com",

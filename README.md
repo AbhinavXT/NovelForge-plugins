@@ -31,12 +31,10 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | LibRead | [libread.com](https://libread.com) | 1.0.0 |
 | Light Novel Translations | [lightnovelstranslations.com](https://lightnovelstranslations.com) | 1.1.0 |
 | MangaDex | [mangadex.org](https://mangadex.org) | 1.0.0 |
-| MangaKakalot | [www.mangakakalot.gg](https://www.mangakakalot.gg) | 1.0.0 |
 | Manganato | [www.manganato.gg](https://www.manganato.gg) | 1.0.0 |
 | Mangapill | [mangapill.com](https://mangapill.com) | 1.0.0 |
 | MangaRead | [www.mangaread.org](https://www.mangaread.org) | 1.0.0 |
 | MtlNovel | [mtlnovel.me](https://mtlnovel.me) | 1.0.0 |
-| Natomanga | [www.natomanga.com](https://www.natomanga.com) | 1.0.0 |
 | NoBadNovel | [www.nobadnovel.com](https://www.nobadnovel.com) | 1.0.0 |
 | Novel Light | [novelight.net](https://novelight.net) | 1.0.0 |
 | NovelFull | [novelfull.com](https://novelfull.com) | 1.0.0 |

@@ -1,0 +1,5 @@
+[
+  { "id": "manhuaplus", "name": "ManhuaPlus", "site": "https://manhuaplus.com", "lang": "en", "nsfw": false,
+    "catalogPath": "/manga/", "imgSelector": ".reading-content img",
+    "notes": ["Free; chapters inline on the series page; chapter images are plain <img src> on cdn.manhuaplus.com."] }
+]

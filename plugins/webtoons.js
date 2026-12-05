@@ -1,21 +1,24 @@
-// WEBTOON English (https://www.webtoons.com/en), HTML only. Needs NovelForge plugin API 3 (manga sources).
+// WEBTOON English (https://www.webtoons.com/en). Needs NovelForge plugin API 3 (manga sources).
 //
 // Covers official free WEBTOON Originals and Canvas. Lists come from the public ranking, search
-// and episode-list pages (no mobile or signed API). Episodes are read from the public viewer
-// page (img[data-url]); an episode with no images (paid, Daily Pass or fast-pass locked, or
-// otherwise unavailable) is skipped from the list when it is marked locked and fails with a
-// clear message if opened anyway. Nothing is bypassed.
+// and series pages (HTML). The episode list comes from the unsigned JSON endpoint the mobile site
+// itself calls (m.webtoons.com/api/v1/{webtoon|canvas}/{titleNo}/episodes), which returns every
+// readable episode in one request (pageSize=1000, followed by a cursor only if a series is longer).
+// It lists only episodes a signed-out visitor can read, so paid, Daily Pass and fast-pass
+// episodes are not included (a series that went Daily Pass, like Lore Olympus, shows just its free
+// episodes). Episodes are read from the public viewer page (img[data-url]); one with no images
+// fails with a clear message. Nothing is signed or bypassed.
 //
 // Notes: the image host (webtoon-phinf.pstatic.net) answers 403 without
-// "Referer: https://www.webtoons.com/", so parseChapter returns that header. Each series list page
-// shows 10 episodes, so a long series costs one request per 10 episodes (paced by rateLimitMs).
+// "Referer: https://www.webtoons.com/", so parseChapter returns that header.
 // Some titles are mature; the site may hide some from signed-out visitors.
 
 var SITE = "https://www.webtoons.com";
 var BASE = SITE + "/en";
 var HEADERS = { "Referer": SITE + "/" };
-var PER_PAGE = 10;       // episodes per list page
-var MAX_PAGES = 120;     // safety bound (1200 episodes) when the site gives no episode count
+var MOBILE = "https://m.webtoons.com";
+var PAGE_SIZE = 1000;    // episodes per API request
+var MAX_REQUESTS = 6;    // safety bound on cursor follow-ups
 
 // "path|kind": ranking pages hold 30 titles; the Canvas "all" list is paginated.
 var CATEGORIES = [
@@ -64,6 +67,31 @@ function cards(doc) {
     seen[m[1]] = true;
     out.push({ name: name, url: m[1], cover: img ? clean(img.absUrl("src") || img.attr("src")) : null });
   });
+  return out;
+}
+
+// Free episodes via the public mobile JSON endpoint: one request normally, a cursor only for very long series.
+function episodes(no, kind) {
+  var out = [], seen = {}, cursor = 0;
+  for (var i = 0; i < MAX_REQUESTS; i++) {
+    var r = fetch(MOBILE + "/api/v1/" + kind + "/" + no + "/episodes?pageSize=" + PAGE_SIZE + (cursor ? "&cursor=" + cursor : ""),
+      { headers: { "Referer": MOBILE + "/" } });
+    if (!r.ok) return out;
+    var d = r.json();
+    var list = d && d.success && d.result && d.result.episodeList;
+    if (!list || !list.length) break;
+    list.forEach(function (e) {
+      if (seen[e.episodeNo] || !e.viewerLink) return;
+      seen[e.episodeNo] = true;
+      out.push({
+        name: e.episodeTitle || "Episode " + e.episodeNo,
+        url: String(e.viewerLink).indexOf("http") === 0 ? e.viewerLink : SITE + e.viewerLink,
+        number: e.episodeNo
+      });
+    });
+    cursor = d.result.nextCursor;
+    if (!cursor) break;
+  }
   return out;
 }
 
@@ -133,38 +161,18 @@ module.exports = {
     if (dt.indexOf("HIATUS") >= 0) status = "Hiatus";
     var sum = doc.selectFirst("#_asideDetail p.summary");
     var og = doc.selectFirst("meta[property=og:image]");
-    var cnt = doc.selectFirst(".episode_count");
-    var total = cnt ? parseInt(cnt.text().replace(/[^0-9]/g, ""), 10) : 0;
-    var pages = total ? Math.min(Math.ceil(total / PER_PAGE) + 1, MAX_PAGES) : MAX_PAGES;
-
-    var byNo = {}, order = [];
-    function take(d) {
-      var added = 0;
-      d.select("li._episodeItem").forEach(function (li) {
-        var a = li.selectFirst("a.detail_list_link, a");
-        var n = li.attr("data-episode-no");
-        if (!a || !n || byNo[n]) return;
-        // Skip locked episodes (Daily Pass, fast pass, coins). Public ones carry none of these markers.
-        if (/class="[^"]*(lock|coin|fast_?pass|daily_?pass|paywall_ep)/i.test(li.outerHtml())) return;
-        var s = li.selectFirst(".subj");
-        byNo[n] = { name: s ? s.text().trim() : "Episode " + n, url: a.absUrl("href") || a.attr("href"), number: parseInt(n, 10) };
-        order.push(n);
-        added++;
-      });
-      return added;
-    }
-    take(doc);
-    for (var p = 2; p <= pages; p++) {
-      if (take(html(base + "&page=" + p)) === 0) break;
-    }
-    var chapters = order.map(function (n) { return byNo[n]; });
+    var kind = /\/canvas\//.test(String(url)) ? "canvas" : "webtoon";
+    var chapters = episodes(no, kind);
+    if (!chapters.length) chapters = episodes(no, kind === "canvas" ? "webtoon" : "canvas");
     chapters.sort(function (x, y) { return x.number - y.number; });
+    var summary = sum ? sum.text().trim() : "";
+    if (genres.length) summary += (summary ? "\n\n" : "") + "Genres: " + genres.join(", ");
 
     return {
       name: name ? name.text().trim() : "",
       cover: og ? clean(og.attr("content")) : null,
       author: authors.join(", "),
-      summary: sum ? sum.text().trim() : "",
+      summary: summary,
       status: status,
       genres: genres,
       chapters: chapters

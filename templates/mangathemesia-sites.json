@@ -1,3 +1,66 @@
 [
-  { "id": "lagoonscans", "name": "Lagoon Scans", "site": "https://lagoonscans.com", "lang": "en", "catalogPath": "/manga/", "nsfw": false, "rateLimitMs": 600 }
+ {
+  "id": "lagoonscans",
+  "name": "Lagoon Scans",
+  "site": "https://lagoonscans.com",
+  "lang": "en",
+  "catalogPath": "/manga/",
+  "nsfw": false,
+  "rateLimitMs": 600
+ },
+ {
+  "id": "asterscans",
+  "name": "Aster Scans",
+  "site": "https://asterscans.com",
+  "lang": "en",
+  "catalogPath": "/manga/",
+  "nsfw": false,
+  "rateLimitMs": 600
+ },
+ {
+  "id": "rackusreads",
+  "name": "Rackus Reads",
+  "site": "https://rackusreads.com",
+  "lang": "en",
+  "catalogPath": "/manga/",
+  "nsfw": false,
+  "rateLimitMs": 600
+ },
+ {
+  "id": "scythescans",
+  "name": "Scythe Scans",
+  "site": "https://scythescans.com",
+  "lang": "en",
+  "catalogPath": "/manga/",
+  "nsfw": false,
+  "rateLimitMs": 600
+ },
+ {
+  "id": "akazascans",
+  "name": "Akaza Scans",
+  "site": "https://akazascans.org",
+  "lang": "en",
+  "catalogPath": "/manga/",
+  "nsfw": false,
+  "rateLimitMs": 600
+ },
+ {
+  "id": "rokaricomics",
+  "name": "Rokari Comics",
+  "site": "https://rokaricomics.com",
+  "lang": "en",
+  "catalogPath": "/manga/",
+  "nsfw": false,
+  "rateLimitMs": 600,
+  "lockedSelector": ".text-gold"
+ },
+ {
+  "id": "thunderscans",
+  "name": "Thunder Scans",
+  "site": "https://en-thunderscans.com",
+  "lang": "en",
+  "catalogPath": "/comics/",
+  "nsfw": false,
+  "rateLimitMs": 600
+ }
 ]

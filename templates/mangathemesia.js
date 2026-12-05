@@ -23,13 +23,13 @@ var SITE = SITE_CONFIG.site;
 
 // Site address (mirror pattern): library URLs stay on SITE; fetches use the address from settings and
 // links read back from the mirror are mapped to SITE again.
-function base() {
+function siteBase() {
   var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
   if (!d) return SITE;
   return /^https?:\/\//i.test(d) ? d : "https://" + d;
 }
-function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
-function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+function host(url) { var b = siteBase(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = siteBase(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 var UA = { "User-Agent": "NovelForge" };
 
 var ORDERS = [["Popular", "popular"], ["Latest update", "update"], ["Newest", "latest"], ["A-Z", "title"], ["Z-A", "titlereverse"]];
@@ -40,8 +40,9 @@ function opts(list) { return list.map(function (p) { return { label: p[0], value
 function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
 function enc(s) { return encodeURIComponent(s); }
 
-function getDoc(url) {
+function getDoc(url, soft) {
   var res = fetch(host(url), { headers: UA });
+  if (soft && res.status === 404) return null; // past the last page
   if (!res.ok) throw new Error(SITE_CONFIG.name + " HTTP " + res.status + " for " + url);
   return parseHtml(res.text(), host(url));
 }
@@ -75,7 +76,8 @@ function list(page, f) {
   var q = "?page=" + page + "&order=" + enc(f.order || "popular");
   if (f.status) q += "&status=" + enc(f.status);
   if (f.type) q += "&type=" + enc(f.type);
-  return cards(getDoc(SITE + SITE_CONFIG.catalogPath + q));
+  var doc = getDoc(SITE + SITE_CONFIG.catalogPath + q, true);
+  return doc ? cards(doc) : [];
 }
 
 // ---- details ----------------------------------------------------------------
@@ -101,6 +103,22 @@ function isLocked(li) {
   if (/lock|premium|coin/.test(cls)) return true;
   if (SITE_CONFIG.lockedSelector && li.selectFirst(SITE_CONFIG.lockedSelector)) return true;
   return !!li.selectFirst(".fa-lock, .lock, .premium, [class*=chapter-lock], [class*=lock-icon]");
+}
+
+// The balanced {...} object starting at index i of text (string-aware), or null.
+function jsonObject(text, i) {
+  if (i < 0) return null;
+  var depth = 0, inStr = false;
+  for (var k = i; k < text.length; k++) {
+    var ch = text.charAt(k);
+    if (inStr) {
+      if (ch === "\\") k++;
+      else if (ch === '"') inStr = false;
+    } else if (ch === '"') inStr = true;
+    else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) return text.substring(i, k + 1);
+  }
+  return null;
 }
 
 // ---- exports ----------------------------------------------------------------
@@ -135,7 +153,8 @@ module.exports = {
 
   searchNovels: function (query, page) {
     var path = page > 1 ? "/page/" + page + "/" : "/";
-    return cards(getDoc(SITE + path + "?s=" + enc(query)));
+    var doc = getDoc(SITE + path + "?s=" + enc(query), true);
+    return doc ? cards(doc) : [];
   },
 
   parseNovel: function (url) {
@@ -160,6 +179,13 @@ module.exports = {
       chapters.push(ch);
     });
     chapters.reverse(); // the site lists newest first; the app wants oldest first
+    var seenCh = {};
+    chapters = chapters.filter(function (c) { if (seenCh[c.url]) return false; seenCh[c.url] = true; return true; });
+    if (chapters.length && chapters.every(function (c) { return typeof c.number === "number"; })) {
+      chapters = chapters.map(function (c, i) { return { c: c, i: i }; })
+        .sort(function (a, b) { return a.c.number - b.c.number || a.i - b.i; })
+        .map(function (x) { return x.c; });
+    }
 
     return {
       name: clean(h1.text()),
@@ -167,7 +193,7 @@ module.exports = {
       author: author.join(", "),
       summary: summary + (genres.length ? "\n\nGenres: " + genres.join(", ") : ""),
       status: /ongoing/.test(status) ? "Ongoing" : /complete/.test(status) ? "Completed" : /hiatus/.test(status) ? "Hiatus"
-        : /cancel|drop/.test(status) ? "Cancelled" : "Unknown",
+        : /cancel|drop/.test(status) ? "Dropped" : "Unknown",
       chapters: chapters
     };
   },
@@ -179,17 +205,17 @@ module.exports = {
     var pages = [];
     function add(u) {
       u = String(u || "").replace(/\\\//g, "/").trim();
-      if (/^https?:\/\//i.test(u) && pages.indexOf(u) < 0) pages.push(u);
+      if (/^https?:\/\//i.test(u) && !/\.gif(\?|#|$)/i.test(u) && !/\/(banners?|ads?|advert\w*)\//i.test(u) && pages.indexOf(u) < 0) pages.push(u);
     }
 
     // 1. ts_reader.run({... "sources":[{"source":"Server 1","images":[...]}] ...})
     var at = html.indexOf("ts_reader.run(");
     if (at >= 0) {
-      var m = /"images"\s*:\s*\[([^\]]*)\]/.exec(html.substring(at));
-      if (m) {
-        var re = /"((?:[^"\\]|\\.)*)"/g, s;
-        while ((s = re.exec(m[1]))) add(s[1]);
-      }
+      var obj = jsonObject(html, html.indexOf("{", at));
+      var data = null;
+      try { data = obj ? JSON.parse(obj) : null; } catch (e) { data = null; }
+      var src = data && data.sources && data.sources[0];
+      if (src && src.images) src.images.forEach(add);
     }
     // 2. plain images in the reader area (lazy attributes first)
     if (!pages.length) {
@@ -199,6 +225,6 @@ module.exports = {
       });
     }
     if (!pages.length) throw new Error(SITE_CONFIG.name + " returned no pages for this chapter");
-    return { headers: { "User-Agent": "NovelForge", "Referer": SITE + "/" }, pages: pages };
+    return { headers: { "User-Agent": "NovelForge", "Referer": siteBase() + "/" }, pages: pages };
   }
 };

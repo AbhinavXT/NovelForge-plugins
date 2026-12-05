@@ -9,6 +9,14 @@
 
 var SITE = "https://mangadex.org";
 var API = "https://api.mangadex.org";
+
+// API address setting: this plugin only talks to the MangaDex API (the site's HTML is never fetched), so the
+// setting changes the API base. Title and chapter URLs stay on SITE, so the library is unaffected.
+function apiBase() {
+  var d = String(prefs.get("domain", API) || "").trim().replace(/\/+$/, "");
+  if (!d) return API;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
 var COVERS = "https://uploads.mangadex.org/covers/";
 var UA = { "User-Agent": "NovelForge", "Accept": "application/json" };
 var PAGE_SIZE = 20;     // list endpoints
@@ -125,7 +133,7 @@ function qs(params) {
 }
 
 function api(path, params) {
-  var r = fetch(API + path + (params ? "?" + qs(params) : ""), { headers: UA });
+  var r = fetch(apiBase() + path + (params ? "?" + qs(params) : ""), { headers: UA });
   if (r.status === 429) throw new Error("MangaDex is rate limiting this connection (HTTP 429). Wait a minute and retry.");
   if (!r.ok) throw new Error("MangaDex HTTP " + r.status + " for " + path);
   return r.json();
@@ -191,7 +199,7 @@ function list(page, extra) {
 module.exports = {
   id: "mangadex",
   name: "MangaDex",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
@@ -202,7 +210,9 @@ module.exports = {
     { key: "language", type: "select", title: "Chapter language", default: "en", options: opts(LANGS) },
     { key: "dataSaver", type: "switch", title: "Data saver", summary: "Smaller, compressed pages", default: false },
     { key: "allowErotica", type: "switch", title: "Allow erotica", summary: "Show titles rated erotica (18+)", default: false },
-    { key: "allowPornographic", type: "switch", title: "Allow pornographic", summary: "Show titles rated pornographic (18+)", default: false }
+    { key: "allowPornographic", type: "switch", title: "Allow pornographic", summary: "Show titles rated pornographic (18+)", default: false },
+    { key: "domain", type: "text", title: "API address", default: API,
+      summary: "Address of the MangaDex data server (default https://api.mangadex.org). Change it if MangaDex moves to a new domain; your library is kept. Cover and page image servers are unchanged." }
   ],
 
   // The host offers one list each for category, order and tag; demographic and

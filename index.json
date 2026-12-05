@@ -262,5 +262,137 @@
     "nsfw": true,
     "api": 3,
     "sha256": "736229f42ddbb9ef398dfa14768761296b0010a464d9b0a958f6dd33c03f5e2f"
+  },
+  {
+    "id": "weebcentral",
+    "name": "Weeb Central",
+    "site": "https://weebcentral.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/weebcentral.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "49a2b63ab9fc7802c62c0852c5b28c18f0469a6bc86429d5930cf0ff6ccc03ff"
+  },
+  {
+    "id": "mangapill",
+    "name": "Mangapill",
+    "site": "https://mangapill.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mangapill.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "d7293584fcb4461209bdbb85b37801d0723299fc8deb4a63492ee6fac83b3653"
+  },
+  {
+    "id": "manganato",
+    "name": "Manganato",
+    "site": "https://www.manganato.gg",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/manganato.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "402b2fdcd71779953f785fb67f38670131ffbc73266b653c0242c5b1d1196744"
+  },
+  {
+    "id": "mangakakalot",
+    "name": "MangaKakalot",
+    "site": "https://www.mangakakalot.gg",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mangakakalot.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "eeb59aa00b0155e21d238f9df9dfd76c17fe1851e776f9e09382d71bd41dfcaa"
+  },
+  {
+    "id": "natomanga",
+    "name": "Natomanga",
+    "site": "https://www.natomanga.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/natomanga.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "730e38e3dc760133a2ceeb9aebee2c80a3ef55601bec44e4eefc7cea8c00e329"
+  },
+  {
+    "id": "asurascans",
+    "name": "Asura Scans",
+    "site": "https://asurascans.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/asurascans.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "bfcd60d6e015e525a6d06b2679c76ab83846b5f8ca6e7961b2391eefa07cd883"
+  },
+  {
+    "id": "flamecomics",
+    "name": "Flame Comics",
+    "site": "https://flamecomics.xyz",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/flamecomics.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "8edcc7b044714c0af89c7140b0d26df6d52728fefd21db56c6ad05f734c4cb62"
+  },
+  {
+    "id": "hivetoons",
+    "name": "Hive Toons",
+    "site": "https://hivetoons.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/hivetoons.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "59336214fcdb1d59dc0742e87a52597381a9e690fb13f98fb3b9066de311b4fd"
+  },
+  {
+    "id": "vortexscans",
+    "name": "Vortex Scans",
+    "site": "https://vortexscans.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/vortexscans.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "14b76ad9b16e01cc254a38ddc13d7cf8fb23beb7af5cbadcc49ca52999b123bb"
+  },
+  {
+    "id": "rizzfables",
+    "name": "Rizz Fables",
+    "site": "https://rizzfables.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/rizzfables.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "fde65dfa1ebfb1c2d021da32b5c0d9893feafde5b18a3d7ed96a96a8ba00d9b9"
+  },
+  {
+    "id": "mangaread",
+    "name": "MangaRead",
+    "site": "https://www.mangaread.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mangaread.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "34ef9b57bbf288a7242bc739eef0818a74f3cb8756465fb5972d4b1693937ca8"
+  },
+  {
+    "id": "webtoons",
+    "name": "WEBTOON",
+    "site": "https://www.webtoons.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/webtoons.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "7108ad52bbadccec5dafe57c427e03d9b287724f32960c9f0c8364fd118a1c9f"
   }
 ]

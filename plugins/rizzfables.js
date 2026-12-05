@@ -11,10 +11,20 @@
 // found on the site. All of the site-specific bits are the constants below.
 
 var SITE = "https://rizzfables.com";
+
+// Site address (mirror pattern): library URLs stay on SITE; fetches use the address from settings and
+// links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 var SERIES_PATH = "/series/r2311170-";   // series URL prefix; the slug follows
 var LIST_API = SITE + "/Index/filter_series";
 var SEARCH_API = SITE + "/Index/live_search";
-var IMAGES = SITE + "/assets/images/";
+var IMAGES = "/assets/images/";
 var PAGE_SIZE = 20;
 var UA = { "User-Agent": "NovelForge" };
 var FORM = { "User-Agent": "NovelForge", "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Accept": "application/json" };
@@ -36,11 +46,11 @@ function slug(title) {
 }
 
 function item(r) {
-  return { name: r.title, url: SITE + SERIES_PATH + slug(r.title), cover: r.image_url ? IMAGES + r.image_url : null };
+  return { name: r.title, url: SITE + SERIES_PATH + slug(r.title), cover: r.image_url ? base() + IMAGES + r.image_url : null };
 }
 
 function post(url, body) {
-  var r = fetch(url, { method: "POST", headers: FORM, body: body });
+  var r = fetch(host(url), { method: "POST", headers: FORM, body: body });
   if (!r.ok) throw new Error("Rizz Fables HTTP " + r.status);
   var j = r.json();
   return Array.isArray(j) ? j : [];
@@ -76,11 +86,15 @@ function imptdt(doc, label) {
 module.exports = {
   id: "rizzfables",
   name: "Rizz Fables",
-  version: "1.0.1",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of Rizz Fables if it moves to a new domain (default https://rizzfables.com). Your library is kept; the chapter image server is unchanged." }
+  ],
   rateLimitMs: 500,
 
   filters: {
@@ -113,10 +127,10 @@ module.exports = {
   },
 
   parseNovel: function (url) {
-    var res = fetch(url, { headers: UA });
+    var res = fetch(host(url), { headers: UA });
     if (!res.ok) throw new Error("Rizz Fables HTTP " + res.status + " for " + url);
     var html = res.text();
-    var doc = parseHtml(html, url);
+    var doc = parseHtml(html, host(url));
     var h1 = doc.selectFirst("h1.entry-title");
     if (!h1) throw new Error("Not a Rizz Fables series page: " + url);
     var img = doc.selectFirst(".thumb img");
@@ -131,7 +145,7 @@ module.exports = {
       var num = li.selectFirst(".chapternum");
       var name = clean(num ? num.text() : "Chapter " + li.attr("data-num"));
       var n = parseFloat(li.attr("data-num"));
-      var ch = { name: name, url: a.absUrl("href") };
+      var ch = { name: name, url: canon(a.absUrl("href")) };
       if (!isNaN(n)) ch.number = n;
       chapters.push(ch);
     });
@@ -148,7 +162,7 @@ module.exports = {
   },
 
   parseChapter: function (url) {
-    var doc = fetchHtml(url, { headers: UA });
+    var doc = fetchHtml(host(url), { headers: UA });
     var pages = [];
     doc.select("#readerarea img").forEach(function (img) {
       var u = img.absUrl("src") || img.absUrl("data-src");

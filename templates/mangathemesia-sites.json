@@ -1,0 +1,3 @@
+[
+  { "id": "lagoonscans", "name": "Lagoon Scans", "site": "https://lagoonscans.com", "lang": "en", "catalogPath": "/manga/", "nsfw": false, "rateLimitMs": 600 }
+]

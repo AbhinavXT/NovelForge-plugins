@@ -345,11 +345,11 @@
     "name": "Rizz Fables",
     "site": "https://rizzfables.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/rizzfables.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "fde65dfa1ebfb1c2d021da32b5c0d9893feafde5b18a3d7ed96a96a8ba00d9b9"
+    "sha256": "3033bc3ec3d4d64da8a6e1fc13cfdb7b91bf43c733612a88155af5ac9bd0899a"
   },
   {
     "id": "mangaread",

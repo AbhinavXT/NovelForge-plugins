@@ -76,7 +76,7 @@ function imptdt(doc, label) {
 module.exports = {
   id: "rizzfables",
   name: "Rizz Fables",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   lang: "en",
   api: 3,
@@ -152,7 +152,9 @@ module.exports = {
     var pages = [];
     doc.select("#readerarea img").forEach(function (img) {
       var u = img.absUrl("src") || img.absUrl("data-src");
-      if (u && pages.indexOf(u) < 0) pages.push(u);
+      // Every chapter also embeds one promo banner from cdn.rizzfables.com, a host that answers HTTP 526
+      // (invalid certificate) and would fail the whole chapter download; real pages live on the other CDN.
+      if (u && !/^https?:\/\/cdn\.rizzfables\.com\//i.test(u) && pages.indexOf(u) < 0) pages.push(u);
     });
     if (!pages.length) throw new Error("Rizz Fables returned no pages for this chapter");
     return { headers: { "User-Agent": "NovelForge" }, pages: pages };

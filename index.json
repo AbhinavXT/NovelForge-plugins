@@ -257,120 +257,120 @@
     "name": "MangaDex",
     "site": "https://mangadex.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/mangadex.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "736229f42ddbb9ef398dfa14768761296b0010a464d9b0a958f6dd33c03f5e2f"
+    "sha256": "1dc5ef8e4cb74ea828afa5fbe50b7b24356ffb6ca3cb3c74e6260353066e13ae"
   },
   {
     "id": "weebcentral",
     "name": "Weeb Central",
     "site": "https://weebcentral.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/weebcentral.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "49a2b63ab9fc7802c62c0852c5b28c18f0469a6bc86429d5930cf0ff6ccc03ff"
+    "sha256": "8aa26724b9b913ddd306e51f0aec67b340fb5d4e55f5ab23851200f7b57bcb60"
   },
   {
     "id": "mangapill",
     "name": "Mangapill",
     "site": "https://mangapill.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/mangapill.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "d7293584fcb4461209bdbb85b37801d0723299fc8deb4a63492ee6fac83b3653"
+    "sha256": "c4cec81f4b7a04ac68910fffd21816928307e9591b19afa853cdd5013e462447"
   },
   {
     "id": "manganato",
     "name": "Manganato",
     "site": "https://www.manganato.gg",
     "lang": "en",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "url": "plugins/manganato.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "a46ae00badc3fb85624113e4a99a538a4ed19786f388eba73380da1b2be14e52"
+    "sha256": "036eb255e329645eb51c6ccd6f1d3f2023d69bc763cca9233c1becb3f8eae3bc"
   },
   {
     "id": "asurascans",
     "name": "Asura Scans",
     "site": "https://asurascans.com",
     "lang": "en",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "url": "plugins/asurascans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "c333a7001c262494ed23ce146f5eb6446404509c691b51dfaf5bb0d20951602f"
+    "sha256": "afdcc309c0c8efd0002de4605abecab9c83d469cf8b71dbf6a92d720cd78385f"
   },
   {
     "id": "flamecomics",
     "name": "Flame Comics",
     "site": "https://flamecomics.xyz",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/flamecomics.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "8edcc7b044714c0af89c7140b0d26df6d52728fefd21db56c6ad05f734c4cb62"
+    "sha256": "7291f5785f3a0f5b27848de6de3cd083d5c38d8359772c61483fad6eb8e292f4"
   },
   {
     "id": "hivetoons",
     "name": "Hive Toons",
     "site": "https://hivetoons.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/hivetoons.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "59336214fcdb1d59dc0742e87a52597381a9e690fb13f98fb3b9066de311b4fd"
+    "sha256": "5b844192877fe09ab4311f7da4157e28aeb45f6091ad07b60af0c27906e817fc"
   },
   {
     "id": "vortexscans",
     "name": "Vortex Scans",
     "site": "https://vortexscans.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/vortexscans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "14b76ad9b16e01cc254a38ddc13d7cf8fb23beb7af5cbadcc49ca52999b123bb"
+    "sha256": "4367b1c56a2628157525c75d687f00fc6a21a7e33f827b9b941c684bc4910c35"
   },
   {
     "id": "rizzfables",
     "name": "Rizz Fables",
     "site": "https://rizzfables.com",
     "lang": "en",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "url": "plugins/rizzfables.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "3033bc3ec3d4d64da8a6e1fc13cfdb7b91bf43c733612a88155af5ac9bd0899a"
+    "sha256": "6301070041c511d909b142d8fe8c25abff84a38ee84b86826e02063c2ce974e9"
   },
   {
     "id": "mangaread",
     "name": "MangaRead",
     "site": "https://www.mangaread.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/mangaread.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "34ef9b57bbf288a7242bc739eef0818a74f3cb8756465fb5972d4b1693937ca8"
+    "sha256": "1052ad171783659e87a3e6292cab1f5cc333dabb400abc4f0d9040840544cc3c"
   },
   {
     "id": "webtoons",
     "name": "WEBTOON",
     "site": "https://www.webtoons.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/webtoons.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "7108ad52bbadccec5dafe57c427e03d9b287724f32960c9f0c8364fd118a1c9f"
+    "sha256": "e8cdf0dca353fafec47e16fd99317f83595812544677cc76cc6fb8d1cb24d7fc"
   }
 ]

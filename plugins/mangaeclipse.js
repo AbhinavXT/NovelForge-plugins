@@ -17,7 +17,7 @@ var SITE_CONFIG = {
 //   - catalog: <catalogPath>page/N/?m_orderby=..   (a .page-item-detail card per series)
 //   - search and filters: /page/N/?s=..&post_type=wp-manga&status[]=..   (.c-tabs-item__content cards)
 //   - details: the series page; chapters inline (li.wp-manga-chapter), else POST <series>/ajax/chapters/,
-//     else the admin-ajax "manga_get_chapters" action
+//     else (only if that request fails) the admin-ajax "manga_get_chapters" action
 //   - chapter pages: the images inside .reading-content (lazy attributes resolved)
 
 var SITE = SITE_CONFIG.site;
@@ -70,6 +70,17 @@ function imgUrl(img) {
     if (best) return best;
   }
   return null;
+}
+
+// Ads, banners, spacers and placeholders that sit inside the reader container.
+function isJunkPage(img, u) {
+  if (/\.gif(\?|#|$)/i.test(u) || /^data:/i.test(u)) return true;
+  if (/(^|[\/_.-])(ads?|banner|banners|advert|sponsor|logo|placeholder|blank|spacer)([\/_.-]|$)/i.test(u)) return true;
+  var cls = String(img.attr("class") || "") + " " + String(img.attr("id") || "");
+  if (/\b(ads?|banner|advert|sponsor|adsbygoogle)\b/i.test(cls)) return true;
+  var w = parseInt(img.attr("width"), 10), h = parseInt(img.attr("height"), 10);
+  if (w > 0 && h > 0 && (w <= 5 || h <= 5)) return true;
+  return false;
 }
 
 function cards(doc, cardSel) {
@@ -151,9 +162,9 @@ function loadChapters(doc, url) {
   if (list.length) return list;
   var base = url.replace(/\/+$/, "");
   var r = fetch(host(base + "/ajax/chapters/"), { method: "POST", headers: UA, body: "" });
-  if (r.ok) list = chapterList(parseHtml(r.text(), host(url)));
-  if (!list.length) {
-    // Older Madara: POST admin-ajax with the manga's post id.
+  if (r.ok) return chapterList(parseHtml(r.text(), host(url)));
+  {
+    // Older Madara (the path endpoint failed): POST admin-ajax with the manga's post id.
     var idEl = doc.selectFirst("[data-post], #manga-chapters-holder, input.rating-post-id");
     var id = idEl && (idEl.attr("data-post") || idEl.attr("data-id") || idEl.attr("value"));
     if (id) {
@@ -176,6 +187,7 @@ function mapStatus(s) {
 module.exports = {
   id: SITE_CONFIG.id,
   name: NAME,
+  nsfw: !!SITE_CONFIG.nsfw,
   version: "1.0.0",
   site: SITE,
   lang: SITE_CONFIG.lang || "en",
@@ -244,7 +256,7 @@ module.exports = {
     var pages = [];
     doc.select(IMG_SELECTOR).forEach(function (img) {
       var u = imgUrl(img);
-      if (u && /^https?:/i.test(u) && pages.indexOf(u) < 0) pages.push(u);
+      if (u && /^https?:/i.test(u) && !isJunkPage(img, u) && pages.indexOf(u) < 0) pages.push(u);
     });
     if (!pages.length) throw new Error(NAME + " returned no pages for this chapter (it may be locked)");
     return { headers: { "User-Agent": "NovelForge", "Referer": siteBase() + "/" }, pages: pages };

@@ -9,6 +9,16 @@
 // manga (type), in the site's own order.
 
 var SITE = "https://mangapill.com";
+
+// Site address (mirror pattern): URLs kept in the library stay canonical (SITE); only fetches use the
+// address from settings, and links read back from a mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 var UA = { "User-Agent": "NovelForge" };
 
 var STATUS = { "publishing": "Ongoing", "finished": "Completed", "on hiatus": "Hiatus", "discontinued": "Dropped", "not yet published": "Upcoming" };
@@ -16,15 +26,15 @@ var STATUS = { "publishing": "Ongoing", "finished": "Completed", "on hiatus": "H
 function list(page, q, type, genre) {
   var url = SITE + "/search?q=" + encodeURIComponent(q || "") + "&type=" + encodeURIComponent(type || "") +
     "&status=" + (genre ? "&genre=" + encodeURIComponent(genre) : "") + "&page=" + page;
-  var doc = fetchHtml(url, { headers: UA });
+  var doc = fetchHtml(host(url), { headers: UA });
   var covers = {};
   doc.select("a.relative.block[href^=/manga/]").forEach(function (a) {
     var img = a.selectFirst("img");
-    if (img) covers[a.absUrl("href")] = img.absUrl("data-src") || img.absUrl("src");
+    if (img) covers[canon(a.absUrl("href"))] = img.absUrl("data-src") || img.absUrl("src");
   });
   var seen = {}, out = [];
   doc.select("a.mb-2[href^=/manga/]").forEach(function (a) {
-    var u = a.absUrl("href");
+    var u = canon(a.absUrl("href"));
     var t = a.selectFirst("div");
     if (seen[u] || !t) return;
     seen[u] = true;
@@ -48,11 +58,15 @@ function field(doc, label) {
 module.exports = {
   id: "mangapill",
   name: "Mangapill",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of Mangapill if it moves to a new domain (default https://mangapill.com). Your library is kept; image servers are unchanged." }
+  ],
   rateLimitMs: 500,
 
   filters: {
@@ -83,7 +97,7 @@ module.exports = {
   },
 
   parseNovel: function (url) {
-    var doc = fetchHtml(url, { headers: UA });
+    var doc = fetchHtml(host(url), { headers: UA });
     var h1 = doc.selectFirst("h1");
     var cover = doc.selectFirst("meta[property=og:image]");
     var p = doc.selectFirst("p.text--secondary");
@@ -96,7 +110,7 @@ module.exports = {
     var chapters = [];
     doc.select("#chapters a[href^=/chapters/]").forEach(function (a) {
       var name = (a.attr("title") || a.text()).trim();
-      var ch = { name: name, url: a.absUrl("href") };
+      var ch = { name: name, url: canon(a.absUrl("href")) };
       var n = /(\d+(?:\.\d+)?)\s*$/.exec(name);
       if (n) ch.number = parseFloat(n[1]);
       chapters.push(ch);
@@ -113,13 +127,13 @@ module.exports = {
   },
 
   parseChapter: function (url) {
-    var doc = fetchHtml(url, { headers: UA });
+    var doc = fetchHtml(host(url), { headers: UA });
     var pages = [];
     doc.select("img.js-page").forEach(function (i) {
       var s = i.absUrl("data-src") || i.absUrl("src");
       if (s) pages.push(s);
     });
     if (!pages.length) throw new Error("Mangapill returned no pages for this chapter");
-    return { headers: { "Referer": SITE + "/", "User-Agent": "NovelForge" }, pages: pages };
+    return { headers: { "Referer": base() + "/", "User-Agent": "NovelForge" }, pages: pages };
   }
 };

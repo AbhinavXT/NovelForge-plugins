@@ -290,11 +290,11 @@
     "name": "Manganato",
     "site": "https://www.manganato.gg",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/manganato.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "402b2fdcd71779953f785fb67f38670131ffbc73266b653c0242c5b1d1196744"
+    "sha256": "a46ae00badc3fb85624113e4a99a538a4ed19786f388eba73380da1b2be14e52"
   },
   {
     "id": "asurascans",

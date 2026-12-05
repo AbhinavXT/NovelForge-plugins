@@ -74,10 +74,25 @@ function slugOf(url) {
   return m[1];
 }
 
+// The site's synopsis is raw markdown: reduce links, images, emphasis, headings and code to plain text.
+function mdPlain(t) {
+  return t
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\(([^)\s]*)[^)]*\)/g, function (m, label) { return label; })
+    .replace(/(\*\*|__)(.+?)\1/g, "$2")
+    .replace(/(^|[^\w*])[*_]([^*_\n]+)[*_](?![\w*])/g, "$1$2")
+    .replace(/~~(.+?)~~/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^\s*>\s?/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "- ")
+    .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 module.exports = {
   id: "manganato",
   name: "Manganato",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   lang: "en",
   api: 3,
@@ -125,7 +140,7 @@ module.exports = {
     if (box) {
       var h = box.selectFirst("h2");
       if (h) h.remove();
-      summary = String(box.wholeText()).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+      summary = mdPlain(String(box.wholeText())).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
     }
     if (genres.length) summary = (summary ? summary + "\n\n" : "") + "Genres: " + genres.join(", ");
 

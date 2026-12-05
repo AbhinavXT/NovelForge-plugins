@@ -12,7 +12,6 @@
 var SITE = "https://www.mangaread.org";
 var POST_TYPE = "wp-manga";            // the theme's post type, used by search
 var CATALOG_PATH = "/manga/";          // series archive; series live under the same prefix
-var PAGE_SIZE_HINT = 12;               // cards per catalog page (informational)
 var UA = { "User-Agent": "NovelForge" };
 
 // [label, slug] from the site's advanced search.

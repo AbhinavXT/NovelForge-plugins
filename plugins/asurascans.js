@@ -132,7 +132,10 @@ module.exports = {
     var chapters = (api("/series/" + encodeURIComponent(slug) + "/chapters").data || [])
       .filter(function (c) { return !c.is_premium && c.page_count !== 0; })
       .map(function (c) {
-        return { name: "Chapter " + c.number, url: SITE + "/comics/" + slug + "/chapter/" + c.number, number: Number(c.number) };
+        var title = String(c.title == null ? "" : c.title).trim();
+        var name = "Chapter " + c.number;
+        if (title && title.toLowerCase() !== name.toLowerCase()) name += " - " + title;
+        return { name: name, url: SITE + "/comics/" + slug + "/chapter/" + c.number, number: Number(c.number) };
       });
     chapters.sort(function (a, b) { return a.number - b.number; });
 

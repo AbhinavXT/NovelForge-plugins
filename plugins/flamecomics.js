@@ -13,6 +13,7 @@ var UA = { "User-Agent": "NovelForge" };
 var PAGE_SIZE = 20;
 
 var buildId = null;
+var browseCache = null; // the catalogue, valid for the current buildId
 
 function readBuildId() {
   var html = fetchText(SITE + "/", { headers: UA });
@@ -20,6 +21,7 @@ function readBuildId() {
   var id = m && JSON.parse(m[1]).buildId;
   if (!id) throw new Error("Flame Comics: could not find the site build id");
   buildId = id;
+  browseCache = null;
   return id;
 }
 
@@ -36,7 +38,9 @@ function data(path, query) {
 
 function normalize(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, ""); }
 
-function cover(s) { return CDN + s.series_id + "/" + s.cover + "?" + s.last_edit; }
+function stamp(v) { return v == null || v === "" ? "" : "?" + v; }
+
+function cover(s) { return CDN + s.series_id + "/" + s.cover + stamp(s.last_edit); }
 
 function item(s) { return { name: s.title, url: SITE + "/series/" + s.series_id, cover: cover(s) }; }
 
@@ -52,7 +56,8 @@ function paged(all, page) {
 }
 
 function catalogue() {
-  var all = (data("browse").series || []).filter(function (s) { return s.series_id != null; });
+  if (!browseCache) browseCache = (data("browse").series || []).filter(function (s) { return s.series_id != null; });
+  var all = browseCache.slice();
   all.sort(function (a, b) { return (a.popularityRank == null ? 1e9 : a.popularityRank) - (b.popularityRank == null ? 1e9 : b.popularityRank); });
   return all;
 }
@@ -99,7 +104,8 @@ module.exports = {
   },
 
   searchNovels: function (query, page) {
-    var q = normalize(query);
+    var q = normalize(query).trim();
+    if (!q) return [];
     return paged(catalogue().filter(function (s) { return normalize(s.title).indexOf(q) >= 0; }), page);
   },
 
@@ -115,14 +121,17 @@ module.exports = {
     var names = [];
     (s.author || []).concat(s.artist || []).forEach(function (n) { if (n && names.indexOf(n) < 0) names.push(n); });
 
-    // The site lists newest first; reading order is oldest first.
+    // The site lists newest first; reading order is oldest first, so reverse the list as is.
     var chapters = (p.chapters || []).map(function (c) {
       var n = parseFloat(c.chapter);
-      var name = "Chapter " + String(n).replace(/\.0+$/, "");
+      var label = isNaN(n) ? String(c.chapter == null ? "" : c.chapter).trim() : String(n).replace(/\.0+$/, "");
+      var name = label ? "Chapter " + label : "Chapter";
       if (c.title && String(c.title).trim()) name += " - " + String(c.title).trim();
-      return { name: name, url: SITE + "/series/" + id + "/" + c.token, number: n };
+      var ch = { name: name, url: SITE + "/series/" + id + "/" + c.token };
+      if (!isNaN(n)) ch.number = n;
+      return ch;
     });
-    chapters.sort(function (a, b) { return a.number - b.number; });
+    chapters.reverse();
 
     return {
       name: s.title,
@@ -144,7 +153,7 @@ module.exports = {
     var base = CDN + m[1] + "/" + m[2] + "/";
     return {
       headers: { "User-Agent": "NovelForge" },
-      pages: keys.map(function (k) { return base + images[k].name + "?" + ch.release_date; })
+      pages: keys.map(function (k) { return base + images[k].name + stamp(ch.release_date); })
     };
   }
 };

@@ -28,9 +28,11 @@ function opts(list) { return list.map(function (p) { return { label: p[0], value
 
 function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
 
-// The site builds series links from titles in its own JavaScript; this is the same rule.
+// The JSON endpoints carry no slug, so series URLs are rebuilt from titles with the site's rule:
+// lowercase, apostrophes dropped, every other run of non-alphanumerics becomes one hyphen.
+// Checked against all 87 links on /series/ (including "Hunter's", "I'm", "Don't ... I'll").
 function slug(title) {
-  return String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-s-/, "s-").replace(/-ll-/, "ll-");
+  return String(title).toLowerCase().replace(/['\u2019`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
 function item(r) {
@@ -83,7 +85,7 @@ module.exports = {
 
   filters: {
     categories: [{ label: "Any type", value: "" }, { label: "Manga", value: "manga" }, { label: "Manhwa", value: "manhwa" },
-      { label: "Manhua", value: "manhua" }, { label: "Comic", value: "comic" }, { label: "Novel", value: "novel" }],
+      { label: "Manhua", value: "manhua" }, { label: "Comic", value: "comic" }],
     orderBys: [{ label: "Popular", value: "popular" }, { label: "Latest update", value: "update" },
       { label: "Newest", value: "latest" }, { label: "Title A-Z", value: "title" }, { label: "Title Z-A", value: "titlereverse" }],
     tags: [{ label: "Any", value: "" },

@@ -4,7 +4,7 @@
 // Needs NovelForge plugin API 3 (manga sources).
 //
 // Notes: page images (hot.planeptune.us) load without a Referer. Nothing on the site is paywalled.
-// Chapters are listed oldest first. The site also hosts adult titles, hence nsfw below.
+// Chapters are listed oldest first.
 
 var SITE = "https://weebcentral.com";
 var PAGE_SIZE = 32;
@@ -55,7 +55,6 @@ module.exports = {
   lang: "en",
   api: 3,
   contentType: "manga",
-  nsfw: true,
   rateLimitMs: 500,
 
   filters: {

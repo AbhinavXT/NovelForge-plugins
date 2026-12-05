@@ -21,26 +21,37 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 
 | Plugin | Site | Version |
 |---|---|---|
+| Asura Scans | [asurascans.com](https://asurascans.com) | 1.0.0 |
 | FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.0.0 |
+| Flame Comics | [flamecomics.xyz](https://flamecomics.xyz) | 1.0.0 |
 | FreeWebNovel | [freewebnovel.com](https://freewebnovel.com) | 1.0.0 |
 | HiraethTranslation | [hiraethtranslation.com](https://hiraethtranslation.com) | 1.0.0 |
+| Hive Toons | [hivetoons.org](https://hivetoons.org) | 1.0.0 |
 | Inori | [lnori.com](https://lnori.com) | 1.0.0 |
 | LibRead | [libread.com](https://libread.com) | 1.0.0 |
 | Light Novel Translations | [lightnovelstranslations.com](https://lightnovelstranslations.com) | 1.1.0 |
+| MangaDex | [mangadex.org](https://mangadex.org) | 1.0.0 |
+| Manganato | [www.manganato.gg](https://www.manganato.gg) | 1.0.0 |
+| Mangapill | [mangapill.com](https://mangapill.com) | 1.0.0 |
+| MangaRead | [www.mangaread.org](https://www.mangaread.org) | 1.0.0 |
 | MtlNovel | [mtlnovel.me](https://mtlnovel.me) | 1.0.0 |
 | NoBadNovel | [www.nobadnovel.com](https://www.nobadnovel.com) | 1.0.0 |
 | Novel Light | [novelight.net](https://novelight.net) | 1.0.0 |
-| NovelFull | [novelfull.net](https://novelfull.net) | 1.0.0 |
 | NovelFull | [novelfull.com](https://novelfull.com) | 1.0.0 |
+| NovelFull | [novelfull.net](https://novelfull.net) | 1.0.0 |
 | PawRead | [pawread.com](https://pawread.com) | 1.0.0 |
 | Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.1.0 |
 | Ranobes | [ranobes.net](https://ranobes.net) | 1.0.0 |
 | ReadFrom.Net | [readfrom.net](https://readfrom.net) | 1.0.0 |
 | ReadHive | [readhive.org](https://readhive.org) | 1.0.0 |
 | ReadNovelFull | [readnovelfull.com](https://readnovelfull.com) | 1.0.0 |
+| Rizz Fables | [rizzfables.com](https://rizzfables.com) | 1.0.0 |
 | Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.0.0 |
 | SonicMTL | [www.sonicmtl.com](https://www.sonicmtl.com) | 1.0.0 |
+| Vortex Scans | [vortexscans.org](https://vortexscans.org) | 1.0.0 |
 | Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.0.0 |
+| WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.0.0 |
+| Weeb Central | [weebcentral.com](https://weebcentral.com) | 1.0.0 |
 | WTR-Lab | [wtr-lab.com](https://wtr-lab.com) | 1.1.0 |
 | WuxiaBox | [www.wuxiabox.com](https://www.wuxiabox.com) | 1.0.0 |
 | WuxiaClick | [wuxia.click](https://wuxia.click) | 2.0.0 |

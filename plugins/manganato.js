@@ -24,11 +24,6 @@ var GENRES = [
 
 function clean(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
 
-function pageOf(doc) {
-  var el = doc.selectFirst("a.page_blue.page_last");
-  return el ? el.attr("href") : null;
-}
-
 // One list entry from a ".list-comic-item-wrap" style block.
 function item(el) {
   var a = el.selectFirst("h3 a") || el.selectFirst("a[href*='/manga/']");
@@ -138,14 +133,14 @@ module.exports = {
     if (!r.ok) throw new Error("Manganato HTTP " + r.status + " for the chapter list");
     var data = r.json();
     var list = (data && data.data && data.data.chapters) || [];
-    var chapters = list.map(function (c, i) {
+    var chapters = list.map(function (c) {
       var n = parseFloat(c.chapter_num);
       var ch = { name: clean(c.chapter_name) || ("Chapter " + c.chapter_num), url: SITE + "/manga/" + slug + "/" + c.chapter_slug };
       if (!isNaN(n)) ch.number = n;
-      return { ch: ch, n: isNaN(n) ? -1 : n, i: i };
+      return ch;
     });
-    // The site lists newest first; the app wants reading order. Stable by number.
-    chapters.sort(function (a, b) { return a.n - b.n || b.i - a.i; });
+    // The site lists newest first; the app wants reading order, so reverse the list as is.
+    chapters.reverse();
 
     return {
       name: name,
@@ -153,7 +148,7 @@ module.exports = {
       author: author,
       summary: summary,
       status: status,
-      chapters: chapters.map(function (x) { return x.ch; })
+      chapters: chapters
     };
   },
 

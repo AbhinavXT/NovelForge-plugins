@@ -45,10 +45,17 @@ function text(html) {
 }
 
 function list(page, params) {
-  params.page = page;
   params.perPage = PER_PAGE;
-  var d = api("/api/query", params);
-  return (d.posts || []).filter(function (p) { return !isNovel(p); }).map(item);
+  // Novels are filtered out; if that empties a non-empty page, look at the next one
+  // (a few at most) so the app does not take the catalogue for finished.
+  for (var tries = 0; tries < 3; tries++) {
+    params.page = page + tries;
+    var d = api("/api/query", params);
+    var posts = d.posts || [];
+    var out = posts.filter(function (p) { return !isNovel(p); }).map(item);
+    if (out.length || !posts.length) return out;
+  }
+  return [];
 }
 
 module.exports = {
@@ -124,6 +131,7 @@ module.exports = {
 
     var summary = text(p.postContent);
     if (p.alternativeTitles) summary += (summary ? "\n\n" : "") + "Alternative names: " + p.alternativeTitles;
+    if (genres.length) summary += (summary ? "\n\n" : "") + "Genres: " + genres.join(", ");
 
     return {
       name: p.postTitle,

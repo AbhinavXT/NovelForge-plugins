@@ -20,6 +20,15 @@
 //   chapter wtr_<rawId>_<order>
 
 var SITE = "https://wtr-lab.com";
+
+// Site address (mirror pattern): library ids and URLs stay on SITE; fetches use the address from
+// settings and links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
 var USER_AGENT = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
 
 // Sentry tracing headers some API routes expect, harvested from the last
@@ -86,12 +95,12 @@ function itemString(arr, i, fallback) {
 
 function fetchPage(url) {
   try {
-    var r = fetch(url, {
+    var r = fetch(host(url), {
       headers: {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
-        "Referer": SITE + "/en"
+        "Referer": base() + "/en"
       }
     });
     if (!r.ok) {
@@ -112,10 +121,10 @@ function fetchPage(url) {
 
 function fetchJson(url) {
   try {
-    var headers = { "User-Agent": USER_AGENT, "Accept": "application/json", "Referer": SITE + "/en" };
+    var headers = { "User-Agent": USER_AGENT, "Accept": "application/json", "Referer": base() + "/en" };
     if (baggage) headers["baggage"] = baggage;
     if (sentryTrace) headers["sentry-trace"] = sentryTrace;
-    var r = fetch(url, { headers: headers });
+    var r = fetch(host(url), { headers: headers });
     if (!r.ok) {
       console.error("JSON request failed: " + r.status + " for " + url);
       return null;
@@ -131,9 +140,9 @@ function fetchJson(url) {
 /** reader/get can answer with a JSON error body and a non-2xx status; read it anyway. */
 function postJson(url, payload, referer) {
   try {
-    var r = fetch(url, {
+    var r = fetch(host(url), {
       method: "POST",
-      headers: { "User-Agent": USER_AGENT, "Accept": "application/json", "Referer": referer, "Content-Type": "application/json" },
+      headers: { "User-Agent": USER_AGENT, "Accept": "application/json", "Referer": host(referer), "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
     var text = r.text();
@@ -151,7 +160,7 @@ function postJson(url, payload, referer) {
 
 function fetchContent(url, referer) {
   try {
-    var r = fetch(url, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json", "Referer": referer } });
+    var r = fetch(host(url), { headers: { "User-Agent": USER_AGENT, "Accept": "application/json", "Referer": host(referer) } });
     if (!r.ok) {
       console.error("content request failed: " + r.status + " for " + url);
       return null;
@@ -233,7 +242,7 @@ function fetchFinder(params) {
 function findEncryptionKey(chapterUrl) {
   var html = fetchPage(chapterUrl);
   if (html == null) return null;
-  var doc = parseHtml(html, chapterUrl);
+  var doc = parseHtml(html, host(chapterUrl));
   var marker = 'TextEncoder().encode("';
   var srcs = [];
   doc.select("head script[src]").forEach(function (s) {
@@ -280,7 +289,7 @@ function translateLines(lines) {
           "Content-Type": "application/json+protobuf",
           // Public web API key of translate.google.com's embedded widget (te_lib); not a secret.
           "X-Goog-API-Key": "AIzaSyATBXajvzQLTDHEQbcpq0Ihe0vWDHmO520",
-          "Referer": SITE + "/"
+          "Referer": base() + "/"
         },
         body: body
       });
@@ -359,8 +368,12 @@ var GENRES = [
 module.exports = {
   id: "wtrlab",
   name: "WTR-Lab",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of WTR-Lab if it moves to a new domain (default https://wtr-lab.com). Your library is kept. Requests and the chapter API go to the new address; the translation service is unchanged." }
+  ],
   lang: "en",
   // The built-in source kept translator/editor credit lines.
   stripCredits: false,

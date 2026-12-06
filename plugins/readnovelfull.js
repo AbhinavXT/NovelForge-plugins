@@ -6,22 +6,34 @@
 
 var SITE = "https://readnovelfull.com";
 
+// Site address (mirror pattern): library ids and URLs stay on SITE; fetches use the address from
+// settings and links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+
 var HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-  "Accept-Language": "en-US,en;q=0.5",
-  "Referer": SITE
+  "Accept-Language": "en-US,en;q=0.5"
 };
 
 /** The page as a Node, or null when the request fails. */
 function get(url) {
   try {
-    var r = fetch(url, { headers: HEADERS });
+    var h = {};
+    for (var k in HEADERS) h[k] = HEADERS[k];
+    h["Referer"] = base();
+    var r = fetch(host(url), { headers: h });
     if (!r.ok) {
       console.error("Request failed: " + r.status + " " + url);
       return null;
     }
-    return parseHtml(r.text(), url);
+    return parseHtml(r.text(), host(url));
   } catch (e) {
     console.error("fetch error: " + e.message);
     return null;
@@ -57,7 +69,7 @@ function parseList(doc) {
     var poster = img ? (img.attr("src") || "").split("t-200x89").join("t-300x439") : null;
     var header = divs[1].selectFirst("h3.novel-title > a");
     if (!header) return;
-    var href = header.absUrl("href") || "";
+    var href = canon(header.absUrl("href")) || "";
     var title = header.text().trim();
     if (!title) return;
     var slug = lastSegment(href);
@@ -92,7 +104,7 @@ function chaptersFrom(links, slug, requireChapterInUrl) {
     var span = link.selectFirst("span");
     var title = span ? span.text().trim() : link.text().trim();
     if (!title) return;
-    var url = link.absUrl("href") || (SITE + (link.attr("href") || ""));
+    var url = canon(link.absUrl("href")) || (SITE + (link.attr("href") || ""));
     if (!url || (requireChapterInUrl && url.indexOf("chapter") < 0)) return;
     var id = "rnf_" + slug + "_" + lastSegment(url);
     if (seen[id]) return;
@@ -132,8 +144,12 @@ var WATERMARKS = [
 module.exports = {
   id: "readnovelfull",
   name: "ReadNovelFull",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of ReadNovelFull if it moves to a new domain (default https://readnovelfull.com). Your library is kept." }
+  ],
   lang: "en",
   // The built-in source kept translator/editor credit lines.
   stripCredits: false,

@@ -14,6 +14,20 @@
 // already in libraries (qwclick_<base64url(novel url)>) are unchanged.
 
 var SITE = "https://wuxia.click";
+
+// Site address (mirror pattern): library URLs stay on SITE; requests use the address from settings.
+function siteBase() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+// A library or mirror URL as a path on the site.
+function pathOf(url) {
+  var u = String(url), b = siteBase();
+  if (u.indexOf(SITE) === 0) return u.slice(SITE.length);
+  if (u.indexOf(b) === 0) return u.slice(b.length);
+  return u;
+}
 var CDN = "https://cdn.wuxiaworld.eu/";
 
 function nextData(html) {
@@ -23,14 +37,14 @@ function nextData(html) {
 }
 
 function getPage(path) {
-  var r = fetch(SITE + path);
+  var r = fetch(siteBase() + path);
   if (!r.ok) throw new Error("HTTP " + r.status + " for " + path);
   return nextData(r.text());
 }
 
 /** A list page, or null past the last page (the site answers 404 there). */
 function getListPage(path) {
-  var r = fetch(SITE + path);
+  var r = fetch(siteBase() + path);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error("HTTP " + r.status + " for " + path);
   return nextData(r.text());
@@ -65,9 +79,13 @@ var STATUS = { ONGOING: "Ongoing", COMPLETED: "Completed", HIATUS: "Hiatus", DRO
 module.exports = {
   id: "wuxiaclick",
   name: "WuxiaClick",
-  version: "2.0.0",
+  version: "2.1.0",
   site: SITE,
   lang: "en",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of WuxiaClick if it moves to a new domain (default https://wuxia.click). Your library is kept; covers come from a separate image server and are unchanged." }
+  ],
 
   filters: {
     categories: [{ label: "All", value: "" }].concat([
@@ -434,7 +452,7 @@ module.exports = {
   },
 
   parseNovel: function (url) {
-    var data = getPage(url.replace(SITE, ""));
+    var data = getPage(pathOf(url));
     var props = data.props.pageProps;
     var n = props.novel;
     if (!n) return null;
@@ -450,7 +468,7 @@ module.exports = {
     add(props.toc);
     (props.toc.ranges || []).forEach(function (range) {
       if (range.page === props.toc.range.page) return;
-      var r = fetch(SITE + "/_next/data/" + data.buildId + "/novel/" + n.slug + ".json?page=" + range.page);
+      var r = fetch(siteBase() + "/_next/data/" + data.buildId + "/novel/" + n.slug + ".json?page=" + range.page);
       var toc = r.ok ? JSON.parse(r.text()).pageProps.toc : getPage("/novel/" + n.slug + "?page=" + range.page).props.pageProps.toc;
       add(toc);
     });
@@ -466,7 +484,7 @@ module.exports = {
   },
 
   parseChapter: function (url) {
-    var data = getPage(url.replace(SITE, "")).props.pageProps.data;
+    var data = getPage(pathOf(url)).props.pageProps.data;
     var paragraphs = data && data.chapter && data.chapter.paragraphs;
     if (!paragraphs || paragraphs.length === 0) return null;
     return paragraphsToHtml(paragraphs);

@@ -4,6 +4,16 @@
 
 var MAIN_URL = "https://www.fanmtl.com";
 
+// Site address (mirror pattern): library ids and URLs stay on MAIN_URL; fetches use the address from
+// settings and links read back from the mirror are mapped to MAIN_URL again.
+function base() {
+  var d = String(prefs.get("domain", MAIN_URL) || "").trim().replace(/\/+$/, "");
+  if (!d) return MAIN_URL;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== MAIN_URL && u.indexOf(MAIN_URL) === 0 ? b + u.slice(MAIN_URL.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== MAIN_URL && u.indexOf(b) === 0 ? MAIN_URL + u.slice(b.length) : u; }
+
 // ── QuickNovel compatibility ─────────────────────────────────────────
 // Mirrors the helpers the Kotlin provider was written against
 // (data/source/nf: MainAPI, NfRequests, NfSourceAdapter), so the port can
@@ -19,6 +29,7 @@ var QN_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KH
  */
 function qnRequest(method, url, opts) {
   opts = opts || {};
+  url = host(url);
   var headers = { "user-agent": QN_USER_AGENT };
   var h = opts.headers || {};
   for (var k in h) if (Object.prototype.hasOwnProperty.call(h, k)) headers[k] = h[k];
@@ -26,7 +37,7 @@ function qnRequest(method, url, opts) {
   var cookie = [];
   for (var ck in c) if (Object.prototype.hasOwnProperty.call(c, ck)) cookie.push(ck + "=" + c[ck] + ";");
   if (cookie.length) headers["Cookie"] = cookie.join(" ");
-  if (opts.referer) headers["referer"] = opts.referer;
+  if (opts.referer) headers["referer"] = host(opts.referer);
   if (opts.params) {
     var q = encodeForm(opts.params);
     if (q) url += (url.indexOf("?") >= 0 ? "&" : "?") + q;
@@ -53,8 +64,11 @@ function qnPost(url, opts) { return qnRequest("POST", url, opts); }
 function fixUrl(url) {
   if (url.indexOf("http") === 0) return url;
   if (url.indexOf("//") === 0) return "https:" + url;
-  return url.charAt(0) === "/" ? MAIN_URL + url : MAIN_URL + "/" + url;
+  return url.charAt(0) === "/" ? base() + url : base() + "/" + url;
 }
+
+/** A novel or chapter link: always the canonical address, so stored ids never change. */
+function fixLink(url) { return canon(fixUrl(url)); }
 
 /** null for null or "" (not for blank), like MainAPI.fixUrlNull. */
 function fixUrlNull(url) {
@@ -151,8 +165,12 @@ function coverOf(el) {
 module.exports = {
   id: "fanmtl",
   name: "FanMTL",
-  version: "1.0.0",
+  version: "1.1.0",
   site: MAIN_URL,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: MAIN_URL,
+      summary: "Address of FanMTL if it moves to a new domain (default https://www.fanmtl.com). Your library is kept." }
+  ],
   lang: "en",
 
   filters: {
@@ -190,7 +208,7 @@ module.exports = {
       var h4 = a.selectFirst("h4.novel-title");
       var title = t.trim() ? t : (h4 ? h4.text() : null);
       if (title == null) return;
-      out.push(qnItem(title, fixUrl(attr(a, "href")), fixUrlNull(coverOf(el))));
+      out.push(qnItem(title, fixLink(attr(a, "href")), fixUrlNull(coverOf(el))));
     });
     return out;
   },
@@ -214,7 +232,7 @@ module.exports = {
       doc.select("li.novel-item").forEach(function (el) {
         var node = el.selectFirst("a[title]");
         if (!node) return;
-        var href = fixUrl(attr(node, "href"));
+        var href = fixLink(attr(node, "href"));
         var t = attr(node, "title");
         var h4 = el.selectFirst("h4.novel-title");
         var title = t.trim() ? t : (h4 ? h4.text() : null);
@@ -255,7 +273,7 @@ module.exports = {
         var link = li.selectFirst("a");
         if (!link) return;
         var strong = link.selectFirst("strong.chapter-title");
-        chapters.push({ name: strong ? strong.text().trim() : "", url: fixUrl(attr(link, "href")) });
+        chapters.push({ name: strong ? strong.text().trim() : "", url: fixLink(attr(link, "href")) });
       });
     }
 

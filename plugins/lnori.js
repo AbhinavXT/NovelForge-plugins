@@ -4,6 +4,16 @@
 
 var MAIN_URL = "https://lnori.com";
 
+// Site address (mirror pattern): library ids and URLs stay on MAIN_URL; fetches use the address from
+// settings and links read back from the mirror are mapped to MAIN_URL again.
+function base() {
+  var d = String(prefs.get("domain", MAIN_URL) || "").trim().replace(/\/+$/, "");
+  if (!d) return MAIN_URL;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== MAIN_URL && u.indexOf(MAIN_URL) === 0 ? b + u.slice(MAIN_URL.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== MAIN_URL && u.indexOf(b) === 0 ? MAIN_URL + u.slice(b.length) : u; }
+
 // ── QuickNovel compatibility ─────────────────────────────────────────
 // Mirrors the helpers the Kotlin provider was written against
 // (data/source/nf: MainAPI, NfRequests, NfSourceAdapter), so the port can
@@ -19,6 +29,7 @@ var QN_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KH
  */
 function qnRequest(method, url, opts) {
   opts = opts || {};
+  url = host(url);
   var headers = { "user-agent": QN_USER_AGENT };
   var h = opts.headers || {};
   for (var k in h) if (Object.prototype.hasOwnProperty.call(h, k)) headers[k] = h[k];
@@ -26,7 +37,7 @@ function qnRequest(method, url, opts) {
   var cookie = [];
   for (var ck in c) if (Object.prototype.hasOwnProperty.call(c, ck)) cookie.push(ck + "=" + c[ck] + ";");
   if (cookie.length) headers["Cookie"] = cookie.join(" ");
-  if (opts.referer) headers["referer"] = opts.referer;
+  if (opts.referer) headers["referer"] = host(opts.referer);
   if (opts.params) {
     var q = encodeForm(opts.params);
     if (q) url += (url.indexOf("?") >= 0 ? "&" : "?") + q;
@@ -53,8 +64,11 @@ function qnPost(url, opts) { return qnRequest("POST", url, opts); }
 function fixUrl(url) {
   if (url.indexOf("http") === 0) return url;
   if (url.indexOf("//") === 0) return "https:" + url;
-  return url.charAt(0) === "/" ? MAIN_URL + url : MAIN_URL + "/" + url;
+  return url.charAt(0) === "/" ? base() + url : base() + "/" + url;
 }
+
+/** A novel or chapter link: always the canonical address, so stored ids never change. */
+function fixLink(url) { return canon(fixUrl(url)); }
 
 /** null for null or "" (not for blank), like MainAPI.fixUrlNull. */
 function fixUrlNull(url) {
@@ -156,14 +170,18 @@ function card(c) {
   if (!h2) return null;
   var img = c.selectFirst("img");
   // The provider passed the src through unchanged.
-  return qnItem(h2.text(), fixUrl(attr(a, "href")), img ? attr(img, "src") : null);
+  return qnItem(h2.text(), fixLink(attr(a, "href")), img ? attr(img, "src") : null);
 }
 
 module.exports = {
   id: "lnori",
   name: "Inori",
-  version: "1.0.0",
+  version: "1.1.0",
   site: MAIN_URL,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: MAIN_URL,
+      summary: "Address of Inori if it moves to a new domain (default https://lnori.com). Your library is kept." }
+  ],
   lang: "en",
 
   filters: {
@@ -363,7 +381,7 @@ module.exports = {
       if (!t) return;
       var a = li.selectFirst("figure > a");
       if (!a) return;
-      chapters.push({ name: t.text(), url: fixUrl(attr(a, "href")) });
+      chapters.push({ name: t.text(), url: fixLink(attr(a, "href")) });
     });
 
     var author = info.selectFirst("header.s-info p");

@@ -7,6 +7,16 @@
 
 var MAIN_URL = "https://ranobes.net";
 
+// Site address (mirror pattern): novel and chapter links stored in the library always stay on MAIN_URL;
+// requests go to the address from settings, and links read back from the mirror are mapped to MAIN_URL again.
+function siteBase() {
+  var d = String(prefs.get("domain", MAIN_URL) || "").trim().replace(/\/+$/, "");
+  if (!d) return MAIN_URL;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = siteBase(), u = String(url); return b !== MAIN_URL && u.indexOf(MAIN_URL) === 0 ? b + u.slice(MAIN_URL.length) : u; }
+function canon(url) { var b = siteBase(), u = String(url); return b !== MAIN_URL && u.indexOf(b) === 0 ? MAIN_URL + u.slice(b.length) : u; }
+
 // ── QuickNovel compatibility ─────────────────────────────────────────
 // Mirrors the helpers the Kotlin provider was written against
 // (data/source/nf: MainAPI, NfRequests, NfSourceAdapter), so the port can
@@ -24,12 +34,12 @@ function qnRequest(method, url, opts) {
   opts = opts || {};
   var headers = { "user-agent": QN_USER_AGENT };
   var h = opts.headers || {};
-  for (var k in h) if (Object.prototype.hasOwnProperty.call(h, k)) headers[k] = h[k];
+  for (var k in h) if (Object.prototype.hasOwnProperty.call(h, k)) headers[k] = /^referer$/i.test(k) ? host(h[k]) : h[k];
   var c = opts.cookies || {};
   var cookie = [];
   for (var ck in c) if (Object.prototype.hasOwnProperty.call(c, ck)) cookie.push(ck + "=" + c[ck] + ";");
   if (cookie.length) headers["Cookie"] = cookie.join(" ");
-  if (opts.referer) headers["referer"] = opts.referer;
+  if (opts.referer) headers["referer"] = host(opts.referer);
   if (opts.params) {
     var q = encodeForm(opts.params);
     if (q) url += (url.indexOf("?") >= 0 ? "&" : "?") + q;
@@ -38,7 +48,7 @@ function qnRequest(method, url, opts) {
   if (opts.data) init.body = opts.data;
   else if (opts.body != null) init.body = opts.body;
   else if (method === "POST") init.body = "";
-  var r = fetch(url, init);
+  var r = fetch(host(url), init);
   var text = r.text();
   return {
     code: r.status,
@@ -54,8 +64,8 @@ function qnGet(url, opts) { return qnRequest("GET", url, opts); }
 function qnPost(url, opts) { return qnRequest("POST", url, opts); }
 
 function fixUrl(url) {
-  if (url.indexOf("http") === 0) return url;
-  if (url.indexOf("//") === 0) return "https:" + url;
+  if (url.indexOf("http") === 0) return canon(url);
+  if (url.indexOf("//") === 0) return canon("https:" + url);
   return url.charAt(0) === "/" ? MAIN_URL + url : MAIN_URL + "/" + url;
 }
 
@@ -82,7 +92,7 @@ function qnItem(name, url, posterUrl, latestChapter) {
   return {
     name: name,
     url: url,
-    cover: posterUrl || null,
+    cover: posterUrl ? host(posterUrl) : null,
     summary: latestChapter != null ? "Latest: " + latestChapter : ""
   };
 }
@@ -93,7 +103,7 @@ function qnNovel(name, chapters, info) {
   return {
     name: name,
     author: info.author != null ? info.author : "",
-    cover: info.posterUrl || null,
+    cover: info.posterUrl ? host(info.posterUrl) : null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
     chapters: chapters
@@ -186,9 +196,13 @@ function chapterHtml(url) {
 module.exports = {
   id: "ranobes",
   name: "Ranobes",
-  version: "1.0.0",
+  version: "1.1.0",
   site: MAIN_URL,
   lang: "en",
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: MAIN_URL,
+      summary: "Address of Ranobes if it moves to a new domain (default https://ranobes.net). Your library is kept; covers and chapter text are served by the site itself, so they follow this address too." }
+  ],
   rateLimitMs: 500,
 
   filters: {
@@ -314,7 +328,7 @@ module.exports = {
       var s = attr(img, "src");
       if (s.trim()) {
         var fixed = fixUrlNull(s);
-        if (fixed != null) img.attr("src", fixed);
+        if (fixed != null) img.attr("src", host(fixed));
       }
     });
     return chapter.title + chapter.content.html();

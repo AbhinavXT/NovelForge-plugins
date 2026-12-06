@@ -7,6 +7,16 @@
 
 var SITE = "https://novelfull.net";
 
+// Site address (mirror pattern): library ids and URLs stay on SITE; fetches use the address from
+// settings and links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { if (url == null) return url; var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+
 // The site needs a mobile user agent.
 var HEADERS = {
   "User-Agent": "Mozilla/5.0 (Linux; Android 13; SM-A205U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Mobile Safari/537.36",
@@ -17,12 +27,12 @@ var HEADERS = {
 /** The page as a Node, or null when the request fails. */
 function get(url) {
   try {
-    var r = fetch(url, { headers: HEADERS });
+    var r = fetch(host(url), { headers: HEADERS });
     if (!r.ok) {
       console.error("Request failed: " + r.status + " " + url);
       return null;
     }
-    return parseHtml(r.text(), url);
+    return parseHtml(r.text(), host(url));
   } catch (e) {
     console.error("fetch error: " + e.message);
     return null;
@@ -60,7 +70,7 @@ function item(titleEl, imgEl) {
   if (!title) return null;
   var href = titleEl.attr("href") || "";
   if (!href.trim()) return null;
-  var url = fixUrl(href);
+  var url = canon(fixUrl(href));
   var slug = slugOf(url);
   if (!slug) return null;
   return {
@@ -68,7 +78,7 @@ function item(titleEl, imgEl) {
     name: title,
     url: url,
     author: "Unknown",
-    cover: imgEl ? fixUrlNull(imgEl.attr("src")) : null,
+    cover: imgEl ? host(fixUrlNull(imgEl.attr("src"))) : null,
     summary: ""
   };
 }
@@ -76,8 +86,12 @@ function item(titleEl, imgEl) {
 module.exports = {
   id: "novelfull-net",
   name: "NovelFull",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of NovelFull if it moves to a new domain (default https://novelfull.net). Your library is kept." }
+  ],
   lang: "en",
   // The built-in source kept translator/editor credit lines.
   stripCredits: false,
@@ -153,7 +167,7 @@ module.exports = {
     var img = doc.selectFirst("div.book img");
     if (img) {
       var src = img.attr("src");
-      cover = fixUrlNull(src && src.trim() ? src : img.attr("data-src"));
+      cover = host(fixUrlNull(src && src.trim() ? src : img.attr("data-src")));
     }
 
     var descEl = doc.selectFirst("div.desc-text");
@@ -175,7 +189,7 @@ module.exports = {
           var chapterUrl = c.attr("value");
           if (!chapterUrl || !chapterUrl.trim()) chapterUrl = c.attr("href");
           if (!chapterUrl || !chapterUrl.trim()) return;
-          chapterUrl = fixUrl(chapterUrl);
+          chapterUrl = canon(fixUrl(chapterUrl));
           chapters.push({
             id: "nfn_" + slug + "_" + slugOf(chapterUrl),
             number: index + 1,

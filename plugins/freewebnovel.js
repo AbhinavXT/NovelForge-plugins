@@ -9,25 +9,36 @@ var SITE = "https://freewebnovel.com";
 var PREFIX = "fwn";
 var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.93 Safari/537.36";
 
+// Site address (mirror pattern): library ids and URLs stay on SITE; fetches use the address from
+// settings and links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+
+
 /** Chapter watermarks: [text, ignoreCase]. */
 var WATERMARKS = [["New novel chapters are published on Freewebnovel.com.", false], ["The source of this content is Freewebnᴏvel.com.", false], ["☞ We are moving Freewebnovel.com to Libread.com, Please visit libread.com for more chapters! ☜", false], ["freewebnovel.com", true]];
 
 /** The page as a Node, or null when the request fails. */
 function get(url) {
   try {
-    var r = fetch(url, {
+    var r = fetch(host(url), {
       headers: {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
-        "Referer": SITE
+        "Referer": base()
       }
     });
     if (!r.ok) {
       console.error("Request failed: " + r.status + " " + url);
       return null;
     }
-    return parseHtml(r.text(), url);
+    return parseHtml(r.text(), host(url));
   } catch (e) {
     console.error("fetch error: " + e.message);
     return null;
@@ -60,7 +71,7 @@ function itemFrom(h3, coverSrc) {
   if (!title) return null;
   var href = h3.attr("href") || "";
   if (!href.trim()) return null;
-  var url = fixUrl(href);
+  var url = canon(fixUrl(href));
   var slug = slugOf(url);
   if (!slug) return null;
   return { id: PREFIX + "_" + slug, name: title, url: url, author: "Unknown", cover: fixUrlNull(coverSrc), summary: "" };
@@ -88,8 +99,12 @@ function escapeRegExp(s) {
 module.exports = {
   id: "freewebnovel",
   name: "FreeWebNovel",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of FreeWebNovel if it moves to a new domain (default https://freewebnovel.com). Your library is kept." }
+  ],
   lang: "en",
   // The built-in source kept translator/editor credit lines.
   stripCredits: false,
@@ -127,11 +142,11 @@ module.exports = {
   searchNovels: function (query) {
     var r;
     try {
-      r = fetch(SITE + "/search", {
+      r = fetch(base() + "/search", {
         method: "POST",
         headers: {
           "User-Agent": USER_AGENT,
-          "Referer": SITE,
+          "Referer": base(),
           "X-Requested-With": "XMLHttpRequest",
           "Content-Type": "application/x-www-form-urlencoded",
           "Accept": "*/*"
@@ -146,7 +161,7 @@ module.exports = {
       console.error("Search request failed: " + r.status);
       return [];
     }
-    var doc = parseHtml(r.text(), SITE);
+    var doc = parseHtml(r.text(), base());
     var novels = [];
     doc.select("div.li-row > div.li > div.con").forEach(function (item) {
       var h3 = item.selectFirst("div.txt > h3.tit > a");
@@ -191,7 +206,7 @@ module.exports = {
       if (!a) return;
       var name = a.text().trim();
       if (!name) return;
-      var chapterUrl = fixUrl(a.attr("href") || "");
+      var chapterUrl = canon(fixUrl(a.attr("href") || ""));
       chapters.push({ id: PREFIX + "_" + slug + "_" + slugOf(chapterUrl), number: index + 1, name: name, url: chapterUrl });
     });
 

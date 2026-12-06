@@ -6,6 +6,17 @@
 
 var SITE = "https://www.royalroad.com";
 
+// Site address (mirror pattern): library ids and URLs stay on SITE; fetches use the address from
+// settings and links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+
+
 var HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
@@ -15,12 +26,12 @@ var HEADERS = {
 /** The page as a Node, or null when the request fails. */
 function get(url) {
   try {
-    var r = fetch(url, { headers: HEADERS });
+    var r = fetch(host(url), { headers: HEADERS });
     if (!r.ok) {
       console.error("Request failed: " + r.status + " " + url);
       return null;
     }
-    return parseHtml(r.text(), url);
+    return parseHtml(r.text(), host(url));
   } catch (e) {
     console.error("fetch error: " + e.message);
     return null;
@@ -52,7 +63,7 @@ function parseNovelList(doc) {
     if (!titleEl) return;
     var title = titleEl.text().trim();
     if (!title) return;
-    var url = titleEl.absUrl("href") || "";
+    var url = canon(titleEl.absUrl("href")) || "";
     var id = fictionId(url);
     if (!id) return;
     var authorEl = item.selectFirst(".author");
@@ -87,7 +98,7 @@ function parseChapters(doc, novelId) {
     if (!link) return;
     var title = link.text().trim();
     if (!title) return;
-    var url = link.absUrl("href");
+    var url = canon(link.absUrl("href"));
     if (!url || seen[url]) return;
     seen[url] = true;
     chapters.push({
@@ -101,7 +112,7 @@ function parseChapters(doc, novelId) {
   // No chapter table: fall back to any chapter link on the page.
   if (chapters.length === 0) {
     doc.select("a[href*=/chapter/]").forEach(function (link, index) {
-      var url = link.absUrl("href") || "";
+      var url = canon(link.absUrl("href")) || "";
       if (seen[url]) return;
       seen[url] = true;
       var title = link.text().trim();
@@ -120,8 +131,12 @@ function parseChapters(doc, novelId) {
 module.exports = {
   id: "royalroad",
   name: "Royal Road",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of Royal Road if it moves to a new domain (default https://www.royalroad.com). Your library is kept." }
+  ],
   lang: "en",
   // The built-in source kept translator/editor credit lines.
   stripCredits: false,

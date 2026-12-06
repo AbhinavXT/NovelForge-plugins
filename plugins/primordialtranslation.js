@@ -8,22 +8,34 @@
 
 var SITE = "https://primodialtranslation.com";
 
+// Site address (mirror pattern): library ids and URLs stay on SITE; fetches use the address from
+// settings and links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+
 var HEADERS = {
   "User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-  "Accept-Language": "en-US,en;q=0.5",
-  "Referer": SITE
+  "Accept-Language": "en-US,en;q=0.5"
 };
 
 /** The page as a Node, or null when the request fails. */
 function get(url) {
   try {
-    var r = fetch(url, { headers: HEADERS });
+    var h = {};
+    for (var k in HEADERS) h[k] = HEADERS[k];
+    h["Referer"] = base();
+    var r = fetch(host(url), { headers: h });
     if (!r.ok) {
       console.error("Request failed: " + r.status + " " + url);
       return null;
     }
-    return parseHtml(r.text(), url);
+    return parseHtml(r.text(), host(url));
   } catch (e) {
     console.error("fetch error: " + e.message);
     return null;
@@ -56,7 +68,7 @@ function imgUrl(img) {
 function card(el, seen) {
   var link = el.selectFirst("a[href*=/series/]") || el.selectFirst(".tt a, .bigor a, h2 a, h3 a, .ntitle a") || el.selectFirst("a[title]");
   if (!link) return null;
-  var href = link.absUrl("href") || "";
+  var href = canon(link.absUrl("href") || "");
   if (!href || href.indexOf("/series/") < 0) return null;
   var title = (link.attr("title") || "").trim() ? link.attr("title").trim() : link.text().trim();
   if (!title) return null;
@@ -139,8 +151,12 @@ function firstNumber(s) {
 module.exports = {
   id: "primordialtranslation",
   name: "Primordial Translation",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of Primordial Translation if it moves to a new domain (default https://primodialtranslation.com). Your library is kept." }
+  ],
   lang: "en",
   // The built-in source kept translator/editor credit lines.
   stripCredits: false,
@@ -157,7 +173,7 @@ module.exports = {
     var novels = [];
     var seen = {};
     doc.select("a[href*=/series/]").forEach(function (link) {
-      var href = link.absUrl("href") || "";
+      var href = canon(link.absUrl("href") || "");
       if (href === SITE + "/series/" || seen[href]) return;
       if (href.indexOf(SITE + "/series/") !== 0) return;
       // Listing-mode switch and RSS feed, not novels.
@@ -222,7 +238,7 @@ module.exports = {
       var label = link.selectFirst(".chapternum, .epl-num, span");
       var name = label ? label.text().trim() : link.text().trim();
       if (!name) return;
-      var chapterUrl = link.absUrl("href");
+      var chapterUrl = canon(link.absUrl("href"));
       if (!chapterUrl) return;
       var id = "pt_" + slug + "_" + slugOf(chapterUrl);
       if (seen[id]) return;

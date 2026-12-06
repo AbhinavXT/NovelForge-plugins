@@ -7,6 +7,16 @@
 
 var SITE = "https://pawread.com";
 
+// Site address (mirror pattern): library ids and URLs stay on SITE; fetches use the address from
+// settings and links read back from the mirror are mapped to SITE again.
+function base() {
+  var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
+  if (!d) return SITE;
+  return /^https?:\/\//i.test(d) ? d : "https://" + d;
+}
+function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
+
 var HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -16,12 +26,12 @@ var HEADERS = {
 /** The page as a Node, or null when the request fails. */
 function get(url) {
   try {
-    var r = fetch(url, { headers: HEADERS });
+    var r = fetch(host(url), { headers: HEADERS });
     if (!r.ok) {
       console.error("Request failed: " + r.status + " " + url);
       return null;
     }
-    return parseHtml(r.text(), url);
+    return parseHtml(r.text(), host(url));
   } catch (e) {
     console.error("fetch error: " + e.message);
     return null;
@@ -54,7 +64,7 @@ function parseList(doc, dedupe) {
     if (!title) return;
     var href = node.attr("href") || "";
     if (!href.trim()) return;
-    var url = fixUrl(href);
+    var url = canon(fixUrl(href));
     var slug = slugOf(url);
     if (!slug || (dedupe && seen[slug])) return;
     seen[slug] = true;
@@ -74,8 +84,12 @@ function parseList(doc, dedupe) {
 module.exports = {
   id: "pawread",
   name: "PawRead",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
+  preferences: [
+    { key: "domain", type: "text", title: "Site address", default: SITE,
+      summary: "Address of PawRead if it moves to a new domain (default https://pawread.com). Your library is kept." }
+  ],
   lang: "en",
   // The built-in source kept translator/editor credit lines.
   stripCredits: false,

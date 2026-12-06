@@ -15,7 +15,7 @@ function base() {
   if (!d) return SITE;
   return /^https?:\/\//i.test(d) ? d : "https://" + d;
 }
-function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function host(url) { if (url == null) return url; var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
 function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.93 Safari/537.36";
 
@@ -73,7 +73,7 @@ function itemFrom(h3, coverSrc) {
   var url = canon(fixUrl(href));
   var slug = slugOf(url);
   if (!slug) return null;
-  return { id: PREFIX + "_" + slug, name: title, url: url, author: "Unknown", cover: fixUrlNull(coverSrc), summary: "" };
+  return { id: PREFIX + "_" + slug, name: title, url: url, author: "Unknown", cover: host(fixUrlNull(coverSrc)), summary: "" };
 }
 
 function parseListing(doc) {
@@ -188,7 +188,7 @@ module.exports = {
     var cover = null;
     var imgs = doc.select("div.pic > img");
     for (var i = 0; i < imgs.length; i++) {
-      if (imgs[i].attr("src") != null) { cover = fixUrlNull(imgs[i].attr("src")); break; }
+      if (imgs[i].attr("src") != null) { cover = host(fixUrlNull(imgs[i].attr("src"))); break; }
     }
 
     var s3 = doc.selectFirst("span.s1.s3");

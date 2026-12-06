@@ -37,7 +37,7 @@ function qnRequest(method, url, opts) {
   var cookie = [];
   for (var ck in c) if (Object.prototype.hasOwnProperty.call(c, ck)) cookie.push(ck + "=" + c[ck] + ";");
   if (cookie.length) headers["Cookie"] = cookie.join(" ");
-  if (opts.referer) headers["referer"] = opts.referer;
+  if (opts.referer) headers["referer"] = host(opts.referer);
   if (opts.params) {
     var q = encodeForm(opts.params);
     if (q) url += (url.indexOf("?") >= 0 ? "&" : "?") + q;

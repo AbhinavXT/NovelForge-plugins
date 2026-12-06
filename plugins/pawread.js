@@ -14,7 +14,7 @@ function base() {
   if (!d) return SITE;
   return /^https?:\/\//i.test(d) ? d : "https://" + d;
 }
-function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function host(url) { if (url == null) return url; var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
 function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 
 var HEADERS = {
@@ -74,7 +74,7 @@ function parseList(doc, dedupe) {
       name: title,
       url: url,
       author: "Unknown",
-      cover: img ? fixUrlNull(img.attr("src")) : null,
+      cover: img ? host(fixUrlNull(img.attr("src"))) : null,
       summary: ""
     });
   });
@@ -144,7 +144,7 @@ module.exports = {
     var coverDiv = board.selectFirst(">.col-md-3>div");
     var style = coverDiv ? (coverDiv.attr("style") || "") : "";
     var m = /image:url\((.*)\)/.exec(style);
-    var cover = m ? fixUrlNull(m[1]) : null;
+    var cover = m ? host(fixUrlNull(m[1])) : null;
 
     var desc = doc.selectFirst("#simple-des");
 

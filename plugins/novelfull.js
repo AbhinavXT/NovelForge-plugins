@@ -14,7 +14,7 @@ function base() {
   if (!d) return SITE;
   return /^https?:\/\//i.test(d) ? d : "https://" + d;
 }
-function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
+function host(url) { if (url == null) return url; var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
 function canon(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(b) === 0 ? SITE + u.slice(b.length) : u; }
 
 // The site needs a mobile user agent.
@@ -78,7 +78,7 @@ function item(titleEl, imgEl) {
     name: title,
     url: url,
     author: "Unknown",
-    cover: imgEl ? fixUrlNull(imgEl.attr("src")) : null,
+    cover: imgEl ? host(fixUrlNull(imgEl.attr("src"))) : null,
     summary: ""
   };
 }
@@ -167,7 +167,7 @@ module.exports = {
     var img = doc.selectFirst("div.book img");
     if (img) {
       var src = img.attr("src");
-      cover = fixUrlNull(src && src.trim() ? src : img.attr("data-src"));
+      cover = host(fixUrlNull(src && src.trim() ? src : img.attr("data-src")));
     }
 
     var descEl = doc.selectFirst("div.desc-text");

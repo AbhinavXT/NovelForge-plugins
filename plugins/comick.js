@@ -7,7 +7,7 @@
 // is a setting; novel and chapter URLs stay on SITE, so the library is unaffected.
 //
 // Endpoints: /v1.0/search (list, search), /comic/{slug}/ (details), /comic/{hid}/chapters (chapters),
-// /chapter/{hid}/get_images (pages). Images come from the CDN named in each page entry
+// /chapter/{hid}/get_images, else /chapter/{hid} (pages). Images come from the CDN named in each page entry
 // (default https://meo.comick.pictures); no Referer is needed. Adult titles (erotica, pornographic) are
 // hidden unless "Show adult titles" is on. The details and chapter endpoints sit behind Cloudflare, which
 // the app's hidden-WebView solver clears; the search and list endpoints are open.
@@ -186,13 +186,24 @@ module.exports = {
     var m = /\/([^\/?#]+?)-chapter-[^\/?#]*$/.exec(String(url));
     if (!m) throw new Error("not a Comick chapter URL: " + url);
     var hid = m[1];
-    var imgs = api("/chapter/" + encodeURIComponent(hid) + "/get_images");
-    if (!Array.isArray(imgs)) imgs = (imgs && (imgs.images || (imgs.chapter && imgs.chapter.md_images))) || [];
     var pages = [];
-    imgs.forEach(function (x) {
-      var u = x && (x.url || (x.b2key ? CDN + "/" + x.b2key : null));
-      if (u) pages.push(String(u).replace(/ /g, "%20"));
-    });
+    // The pages endpoint has changed shape over time: a bare array from get_images, or an object holding
+    // images / md_images (also under "chapter") from /chapter/{hid}. Try both, accept any known shape.
+    var paths = ["/chapter/" + encodeURIComponent(hid) + "/get_images", "/chapter/" + encodeURIComponent(hid)];
+    for (var i = 0; i < paths.length && !pages.length; i++) {
+      var d;
+      try { d = api(paths[i], { tachiyomi: "true" }); } catch (e) { if (i === paths.length - 1) throw e; continue; }
+      var imgs = Array.isArray(d) ? d : [];
+      if (!Array.isArray(d) && d) {
+        var c = d.chapter || d;
+        imgs = c.images || c.md_images || d.images || d.md_images || d.pages || [];
+      }
+      if (!Array.isArray(imgs)) imgs = [];
+      imgs.forEach(function (x) {
+        var u = typeof x === "string" ? x : x && (x.url || (x.b2key ? CDN + "/" + x.b2key : null));
+        if (u) pages.push(String(u).replace(/ /g, "%20"));
+      });
+    }
     if (!pages.length) throw new Error("Comick returned no pages for this chapter");
     return { headers: { "User-Agent": "NovelForge" }, pages: pages };
   }

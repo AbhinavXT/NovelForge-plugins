@@ -68,7 +68,29 @@ function loadBook(id) {
   if (!r.ok) return null;
   var doc = parseHtml(r.text(), host(htmlUrl(id)));
   doc.select(".pg-boilerplate, #pg-header, #pg-footer, .pagenum, script, style, table.toc, .toc").forEach(function (n) { n.remove(); });
+  keepDropCaps(doc);
   return doc;
+}
+
+/**
+ * Drop caps are often an <img alt="H"> (sometimes inside span.letra / .dropcap) followed by the rest of the
+ * word as text; Jsoup's text() ignores images, so "HAPPY" would read "APPY". Turn such an image into its
+ * alt letter. Only a single-letter alt sitting directly before text is touched, so figures are unaffected.
+ */
+function keepDropCaps(doc) {
+  doc.select("p img[alt], div img[alt]").forEach(function (img) {
+    var alt = clean(img.attr("alt"));
+    if (!/^[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]$/.test(alt)) return;
+    var holder = img.parent();
+    var tag = holder ? holder.tagName().toLowerCase() : "";
+    var cls = holder ? (holder.attr("class") || "") : "";
+    var inCap = tag === "span" && (/letra|drop|cap|initial|first/i.test(cls) || clean(holder.text()) === "");
+    var direct = tag === "p" && img.prev() === null;
+    if (!inCap && !direct) return;
+    var span = parseHtml("<span>" + alt.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>", "https://www.gutenberg.org/").selectFirst("span");
+    if (span) img.replaceWith(span);
+  });
+  // Drop caps written as text in a styled span ("<span class=dropcap>H</span>APPY") already read correctly.
 }
 
 /** Splits the book at headings: [{ name, paras: [text] }]. */
@@ -120,7 +142,7 @@ var LANGS = [
 module.exports = {
   id: "gutenberg",
   name: "Project Gutenberg",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   api: 2,
   lang: "en",

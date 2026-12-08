@@ -539,17 +539,6 @@
     "sha256": "4d4039a617634b65615a0df26c258dea934559e6cb076e96073ec0f15d29c610"
   },
   {
-    "id": "comick",
-    "name": "Comick",
-    "site": "https://comick.dev",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/comick.js",
-    "nsfw": false,
-    "api": 3,
-    "sha256": "1e2fc2d3886638755faf72c62096ed7bbe10e1dcad8525ce4619d16dee74f7b7"
-  },
-  {
     "id": "cubari",
     "name": "Cubari",
     "site": "https://cubari.moe",

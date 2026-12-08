@@ -67,7 +67,7 @@ function loadBook(id) {
   var r = fetch(host(htmlUrl(id)), { headers: HEADERS });
   if (!r.ok) return null;
   var doc = parseHtml(r.text(), host(htmlUrl(id)));
-  doc.select(".pg-boilerplate, #pg-header, #pg-footer, .pagenum, script, style, table.toc, .toc").forEach(function (n) { n.remove(); });
+  doc.select(".pg-boilerplate, #pg-header, #pg-footer, .pagenum, script, style, table.toc, .toc, h1 .caption, h2 .caption, h3 .caption").forEach(function (n) { n.remove(); });
   keepDropCaps(doc);
   return doc;
 }

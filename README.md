@@ -65,7 +65,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Tritinia Scans | [tritinia.org](https://tritinia.org) | 1.1.0 |
 | Vortex Scans | [vortexscans.org](https://vortexscans.org) | 1.1.0 |
 | Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.1.0 |
-| WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.1.0 |
+| WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.2.0 |
 | Weeb Central | [weebcentral.com](https://weebcentral.com) | 1.2.0 |
 | WTR-Lab | [wtr-lab.com](https://wtr-lab.com) | 1.2.0 |
 | WuxiaBox | [www.wuxiabox.com](https://www.wuxiabox.com) | 1.1.0 |

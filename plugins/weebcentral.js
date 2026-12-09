@@ -143,6 +143,26 @@ module.exports = {
     };
   },
 
+  // "Related Series" (sequels, side stories) first, then the page's "Recommendations" carousel.
+  relatedNovels: function (url) {
+    var doc = fetchHtml(host(url), { headers: UA });
+    var out = [], seen = {};
+    function add(name, a, img) {
+      var u = canon(a.absUrl("href"));
+      var id = /\/series\/([0-9A-Za-z]+)/.exec(u); // the same series can appear with and without its slug
+      if (!id || !name || seen[id[1]]) return;
+      seen[id[1]] = true;
+      out.push({ name: name, url: u, cover: img ? img.absUrl("src") : null });
+    }
+    var related = row(doc, "Related Series(s)");
+    if (related) related.select("a[href*=/series/]").forEach(function (a) { add(a.text().trim(), a, null); });
+    doc.select("li.glide__slide a[href*=/series/]").forEach(function (a) {
+      var img = a.selectFirst("img");
+      add(img && img.attr("alt") ? String(img.attr("alt")).replace(/ cover$/, "") : a.text().trim(), a, img);
+    });
+    return out;
+  },
+
   parseChapter: function (url) {
     var m = /\/chapters\/([0-9A-Za-z]+)/.exec(String(url));
     if (!m) throw new Error("not a Weeb Central chapter URL: " + url);

@@ -318,6 +318,13 @@ module.exports = {
     };
   },
 
+  // Titles MangaDex links to this one (sequel, spin-off, same franchise...), one extra details request.
+  relatedNovels: function (url) {
+    var ids = rel(api("/manga/" + idOf(url)).data, "manga").map(function (r) { return r.id; }).slice(0, PAGE_SIZE);
+    if (!ids.length) return [];
+    return (api("/manga", { ids: ids, limit: PAGE_SIZE, includes: ["cover_art"], contentRating: ratings() }).data || []).map(item);
+  },
+
   parseChapter: function (url) {
     var d = api("/at-home/server/" + idOf(url));
     var files = (prefs.get("dataSaver", false) ? d.chapter.dataSaver : d.chapter.data) || [];

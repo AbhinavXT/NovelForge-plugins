@@ -261,7 +261,7 @@
     "url": "plugins/mangadex.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "c6400cfb958c40d3dbb12c16a3d4ba9202a3354504e32df1cc558c82f56b61ad"
+    "sha256": "576eefd65787b2ce3b85fd3f589c924bc42bde5bcce1b1194334407bf66f79de"
   },
   {
     "id": "weebcentral",
@@ -272,7 +272,7 @@
     "url": "plugins/weebcentral.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "e849a39bf6cec87e979574be403c587ae664db6f3fc0b80ff0d21fb7d49a07b0"
+    "sha256": "3196e1b6663f938c513badf6ea73132ce57bd51a686f9c05058e0980eb72c5ab"
   },
   {
     "id": "mangapill",
@@ -367,11 +367,11 @@
     "name": "WEBTOON",
     "site": "https://www.webtoons.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/webtoons.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "e8cdf0dca353fafec47e16fd99317f83595812544677cc76cc6fb8d1cb24d7fc"
+    "sha256": "16e4d088144dc21b7707a26e4362696a92b3ec3e1b94c7b332a786694b8daa25"
   },
   {
     "id": "manhuaplus",

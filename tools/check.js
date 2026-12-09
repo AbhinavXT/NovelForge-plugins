@@ -102,6 +102,82 @@ for (var f = 0; f < files.length; f++) {
   if (/\.js$/.test(name) && !listed["plugins/" + name]) fail("plugins/" + name, "not listed in index.json");
 }
 
+// ---- fixture cases ---------------------------------------------------------
+// fixtures/cases.json lists parse checks that run a plugin against saved pages or JSON (no network):
+//   { "plugin": "royalroad", "fn": "parseNovel", "url": "...", "pages": { "<url>": "fixtures/x.html" },
+//     "genres": ["Action"], "related": ["Name"] }
+// They need jsoup on the classpath (see README); without it they are skipped.
+function runFixtureCases() {
+  var cases;
+  try { cases = JSON.parse(readFile("fixtures/cases.json")); } catch (e) { return; }
+  var Jsoup;
+  try { Jsoup = Packages.org.jsoup.Jsoup; Jsoup.parse("<p>x</p>"); } catch (e) { print("fixture cases skipped: jsoup is not on the classpath"); return; }
+
+  function wrap(el) {
+    if (el === null || el === undefined) return null;
+    return {
+      select: function (q) { var out = []; var it = el.select(q).iterator(); while (it.hasNext()) out.push(wrap(it.next())); return out; },
+      selectFirst: function (q) { return wrap(el.selectFirst(q)); },
+      text: function () { return String(el.text()); },
+      ownText: function () { return String(el.ownText()); },
+      wholeText: function () { return String(el.wholeText()); },
+      html: function () { return String(el.html()); },
+      attr: function (k) { return String(el.attr(k)); },
+      absUrl: function (k) { return String(el.absUrl(k)); },
+      hasClass: function (c) { return !!el.hasClass(c); },
+      parent: function () { return wrap(el.parent()); },
+      next: function () { return wrap(el.nextElementSibling()); },
+      remove: function () { el.remove(); }
+    };
+  }
+  function parse(html, base) { return wrap(Jsoup.parse(String(html), String(base || ""))); }
+
+  cases.forEach(function (c, i) {
+    var where = "fixtures/cases.json[" + i + "] (" + c.plugin + "." + c.fn + ")";
+    function page(url) {
+      var f = c.pages[String(url)];
+      if (!f) throw new Error("no fixture page for " + url);
+      return readFile(f);
+    }
+    var res = function (url) {
+      var body = page(url);
+      return { ok: true, status: 200, text: function () { return body; }, json: function () { return JSON.parse(body); } };
+    };
+    var globals = {
+      fetch: function (url) { return res(url); },
+      fetchText: function (url) { return page(url); },
+      fetchHtml: function (url) { return parse(page(url), url); },
+      parseHtml: parse,
+      encodeForm: function (o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(o[k]); }).join("&"); },
+      escapeHtml: String, paragraphsToHtml: String, aesGcmDecrypt: String
+    };
+    try {
+      var src = readFile("plugins/" + c.plugin + ".js");
+      var names = ["module", "exports", "console", "prefs"].concat(Object.keys(globals));
+      var fn = new Function(names.join(","), src + "\n;return module.exports;");
+      var module = { exports: {} };
+      var quiet = function () {};
+      var prefs = { get: function (k, d) { return d; } };
+      var exp = fn.apply(null, [module, module.exports, { log: quiet, info: quiet, warn: quiet, error: quiet }, prefs].concat(Object.keys(globals).map(function (k) { return globals[k]; })));
+      var out = exp[c.fn](c.url);
+      if (c.genres) {
+        var got = JSON.stringify(out.genres);
+        if (got !== JSON.stringify(c.genres)) fail(where, "genres " + got + ", expected " + JSON.stringify(c.genres));
+      }
+      if (c.related) {
+        var names2 = out.map(function (n) { return n.name; });
+        if (JSON.stringify(names2) !== JSON.stringify(c.related)) fail(where, "related " + JSON.stringify(names2) + ", expected " + JSON.stringify(c.related));
+        out.forEach(function (n) { if (!n.url) fail(where, "related item without url: " + n.name); });
+      }
+      if (c.genres === undefined && c.related === undefined) fail(where, "case checks nothing");
+    } catch (e) {
+      fail(where, "threw " + e);
+    }
+  });
+  print("fixture cases: " + cases.length);
+}
+runFixtureCases();
+
 if (errors.length) {
   print(errors.length + " problem(s):");
   errors.forEach(function (e) { print("  " + e); });

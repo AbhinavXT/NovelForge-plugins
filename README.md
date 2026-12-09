@@ -21,8 +21,8 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 
 | Plugin | Site | Version |
 |---|---|---|
-| Akaza Scans | [akazascans.org](https://akazascans.org) | 1.0.0 |
-| Aster Scans | [asterscans.com](https://asterscans.com) | 1.0.0 |
+| Akaza Scans | [akazascans.org](https://akazascans.org) | 1.1.0 |
+| Aster Scans | [asterscans.com](https://asterscans.com) | 1.1.0 |
 | Asura Scans | [asurascans.com](https://asurascans.com) | 1.1.0 |
 | FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.1.0 |
 | Flame Comics | [flamecomics.xyz](https://flamecomics.xyz) | 1.1.0 |
@@ -30,39 +30,39 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | HiraethTranslation | [hiraethtranslation.com](https://hiraethtranslation.com) | 1.1.0 |
 | Hive Toons | [hivetoons.org](https://hivetoons.org) | 1.1.0 |
 | Inori | [lnori.com](https://lnori.com) | 1.1.0 |
-| KS Group Scans | [ksgroupscans.com](https://ksgroupscans.com) | 1.0.0 |
-| Lagoon Scans | [lagoonscans.com](https://lagoonscans.com) | 1.0.0 |
-| LH Translation | [lhtranslation.net](https://lhtranslation.net) | 1.0.0 |
+| KS Group Scans | [ksgroupscans.com](https://ksgroupscans.com) | 1.1.0 |
+| Lagoon Scans | [lagoonscans.com](https://lagoonscans.com) | 1.1.0 |
+| LH Translation | [lhtranslation.net](https://lhtranslation.net) | 1.1.0 |
 | LibRead | [libread.com](https://libread.com) | 1.1.0 |
 | Light Novel Translations | [lightnovelstranslations.com](https://lightnovelstranslations.com) | 1.2.0 |
 | MangaDex | [mangadex.org](https://mangadex.org) | 1.1.0 |
-| MangaEclipse | [mangaeclipse.com](https://mangaeclipse.com) | 1.0.0 |
+| MangaEclipse | [mangaeclipse.com](https://mangaeclipse.com) | 1.1.0 |
 | Manganato | [www.manganato.gg](https://www.manganato.gg) | 1.1.0 |
 | Mangapill | [mangapill.com](https://mangapill.com) | 1.1.0 |
 | MangaRead | [www.mangaread.org](https://www.mangaread.org) | 1.1.0 |
-| Mangasushi | [mangasushi.org](https://mangasushi.org) | 1.0.0 |
-| ManhuaPlus | [manhuaplus.com](https://manhuaplus.com) | 1.0.0 |
-| ManhwaReads | [manhwareads.com](https://manhwareads.com) | 1.0.0 |
+| Mangasushi | [mangasushi.org](https://mangasushi.org) | 1.1.0 |
+| ManhuaPlus | [manhuaplus.com](https://manhuaplus.com) | 1.1.0 |
+| ManhwaReads | [manhwareads.com](https://manhwareads.com) | 1.1.0 |
 | MtlNovel | [mtlnovel.me](https://mtlnovel.me) | 1.1.0 |
 | NoBadNovel | [www.nobadnovel.com](https://www.nobadnovel.com) | 1.1.0 |
 | Novel Light | [novelight.net](https://novelight.net) | 1.1.0 |
 | NovelFull | [novelfull.com](https://novelfull.com) | 1.1.0 |
-| NovelFull | [novelfull.net](https://novelfull.net) | 1.0.0 |
+| NovelFull | [novelfull.net](https://novelfull.net) | 1.1.0 |
 | PawRead | [pawread.com](https://pawread.com) | 1.1.0 |
 | Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.2.0 |
-| Rackus Reads | [rackusreads.com](https://rackusreads.com) | 1.0.0 |
+| Rackus Reads | [rackusreads.com](https://rackusreads.com) | 1.1.0 |
 | Ranobes | [ranobes.net](https://ranobes.net) | 1.1.0 |
 | ReadFrom.Net | [readfrom.net](https://readfrom.net) | 1.1.0 |
 | ReadHive | [readhive.org](https://readhive.org) | 1.1.0 |
 | ReadNovelFull | [readnovelfull.com](https://readnovelfull.com) | 1.1.0 |
 | Rizz Fables | [rizzfables.com](https://rizzfables.com) | 1.1.0 |
-| Rokari Comics | [rokaricomics.com](https://rokaricomics.com) | 1.0.0 |
+| Rokari Comics | [rokaricomics.com](https://rokaricomics.com) | 1.1.0 |
 | Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.1.0 |
-| S2Manga | [s2read.com](https://s2read.com) | 1.0.0 |
-| Scythe Scans | [scythescans.com](https://scythescans.com) | 1.0.0 |
+| S2Manga | [s2read.com](https://s2read.com) | 1.1.0 |
+| Scythe Scans | [scythescans.com](https://scythescans.com) | 1.1.0 |
 | SonicMTL | [www.sonicmtl.com](https://www.sonicmtl.com) | 1.1.0 |
-| Thunder Scans | [en-thunderscans.com](https://en-thunderscans.com) | 1.0.0 |
-| Tritinia Scans | [tritinia.org](https://tritinia.org) | 1.0.0 |
+| Thunder Scans | [en-thunderscans.com](https://en-thunderscans.com) | 1.1.0 |
+| Tritinia Scans | [tritinia.org](https://tritinia.org) | 1.1.0 |
 | Vortex Scans | [vortexscans.org](https://vortexscans.org) | 1.1.0 |
 | Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.1.0 |
 | WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.1.0 |
@@ -89,6 +89,12 @@ When you change a plugin:
    ```
    curl -fsSLo rhino.jar https://repo1.maven.org/maven2/org/mozilla/rhino/1.7.15/rhino-1.7.15.jar
    java -jar rhino.jar -opt -1 -version 200 tools/check.js
+   ```
+   To also run the fixture cases in `fixtures/cases.json` (saved pages fed to
+   `parseNovel` / `relatedNovels`), put jsoup on the classpath:
+   ```
+   curl -fsSLo jsoup.jar https://repo1.maven.org/maven2/org/jsoup/jsoup/1.17.2/jsoup-1.17.2.jar
+   java -cp rhino.jar:jsoup.jar org.mozilla.javascript.tools.shell.Main -opt -1 -version 200 tools/check.js
    ```
 3. Open a pull request. CI checks that every plugin loads, matches its
    `index.json` entry, and that changed plugins have a higher version.

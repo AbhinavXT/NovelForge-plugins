@@ -28,8 +28,15 @@ jobs:
             https://repo1.maven.org/maven2/org/mozilla/rhino/1.7.15/rhino-1.7.15.jar
           echo "2427fdcbc149ca0a25ccfbb7c71b01f39ad42708773a47816cd2342861766b63  $RUNNER_TEMP/rhino.jar" | sha256sum -c -
 
-      - name: Check every plugin loads and matches index.json
-        run: java -jar "$RUNNER_TEMP/rhino.jar" -opt -1 -version 200 tools/check.js
+      # jsoup is the HTML parser NovelForge gives plugins; the fixture cases in fixtures/cases.json need it.
+      - name: Download jsoup 1.17.2
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/jsoup.jar" \
+            https://repo1.maven.org/maven2/org/jsoup/jsoup/1.17.2/jsoup-1.17.2.jar
+          echo "f60b33b38e9d7ac93eaaa68a6c70f706bb99036494b2e2add2bfee11d09ac6f5  $RUNNER_TEMP/jsoup.jar" | sha256sum -c -
+
+      - name: Check every plugin loads, matches index.json and parses its fixtures
+        run: java -cp "$RUNNER_TEMP/rhino.jar:$RUNNER_TEMP/jsoup.jar" org.mozilla.javascript.tools.shell.Main -opt -1 -version 200 tools/check.js
 
       # Installed copies only update when the version goes up, so a changed
       # script must come with a higher version.

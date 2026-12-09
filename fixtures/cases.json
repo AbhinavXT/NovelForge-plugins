@@ -1,0 +1,8 @@
+[
+  { "plugin": "mangasushi", "fn": "parseNovel", "url": "https://mangasushi.org/manga/game-of-familia/",
+    "pages": { "https://mangasushi.org/manga/game-of-familia/": "fixtures/madara/series.html" },
+    "genres": ["Action", "Adventure", "Drama"] },
+  { "plugin": "asterscans", "fn": "parseNovel", "url": "https://asterscans.com/manga/ever-after/",
+    "pages": { "https://asterscans.com/manga/ever-after/": "fixtures/mangathemesia/series.html" },
+    "genres": ["destiny", "drama", "first love"] }
+]

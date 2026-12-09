@@ -175,6 +175,12 @@ function loadChapters(doc, url) {
   return list;
 }
 
+function cleanGenres(list) {
+  var out = [];
+  list.forEach(function (g) { g = clean(g); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 function mapStatus(s) {
   s = String(s || "").toLowerCase().replace(/[^a-z]/g, "");
   if (s === "ongoing") return "Ongoing";
@@ -188,7 +194,7 @@ module.exports = {
   id: SITE_CONFIG.id,
   name: NAME,
   nsfw: !!SITE_CONFIG.nsfw,
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: SITE_CONFIG.lang || "en",
   api: 3,
@@ -227,8 +233,10 @@ module.exports = {
       desc.select("h1, h2, h3, h4").forEach(function (h) { h.remove(); }); // "A brief description of ..." heading
       summary = desc.select("p").map(function (p) { return clean(p.text()); }).filter(function (t) { return t; }).join("\n\n") || clean(desc.text());
     }
-    var genres = field(doc, "genre");
-    if (genres) summary += (summary ? "\n\n" : "") + "Genres: " + genres;
+    var genreText = field(doc, "genre");
+    if (genreText) summary += (summary ? "\n\n" : "") + "Genres: " + genreText;
+    var genreLinks = doc.select(".genres-content a").map(function (a) { return a.text(); });
+    var genres = cleanGenres(genreLinks.length ? genreLinks : genreText.split(","));
 
     var chapters = loadChapters(doc, url);
     // Sites list newest first: oldest first for the app. Where every title carries a number, order by it
@@ -246,6 +254,7 @@ module.exports = {
       author: field(doc, "author"),
       summary: summary,
       status: mapStatus(field(doc, "status")),
+      genres: genres,
       chapters: chapters
     };
   },

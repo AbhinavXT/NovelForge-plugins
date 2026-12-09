@@ -367,11 +367,11 @@
     "name": "WEBTOON",
     "site": "https://www.webtoons.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/webtoons.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "e8cdf0dca353fafec47e16fd99317f83595812544677cc76cc6fb8d1cb24d7fc"
+    "sha256": "b4ab79b3e9b75f68860961813c0e92dcbbda61937c8392f61dffc243b52326c8"
   },
   {
     "id": "manhuaplus",
@@ -537,5 +537,192 @@
     "nsfw": false,
     "api": 3,
     "sha256": "4d4039a617634b65615a0df26c258dea934559e6cb076e96073ec0f15d29c610"
+  },
+  {
+    "id": "cubari",
+    "name": "Cubari",
+    "site": "https://cubari.moe",
+    "lang": "all",
+    "version": "1.0.0",
+    "url": "plugins/cubari.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "e9c5761126869b6df0b5149531788c4a2a9c14ceb1f8620fe6159d921be4cfd0"
+  },
+  {
+    "id": "genesisstudio",
+    "name": "Genesis Studio",
+    "site": "https://genesistudio.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/genesisstudio.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "44eb39aae61dc47521e62fd41b142a45ec48c8fc773a6bf08b0bdc1724aadf2a"
+  },
+  {
+    "id": "goodnovel",
+    "name": "GoodNovel",
+    "site": "https://www.goodnovel.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/goodnovel.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "fc2adea217e7284f07e795955ff44285b085b290f6473686e908cec87f444542"
+  },
+  {
+    "id": "gutenberg",
+    "name": "Project Gutenberg",
+    "site": "https://www.gutenberg.org",
+    "lang": "en",
+    "version": "1.0.1",
+    "url": "plugins/gutenberg.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "8fbc3a790ea6ff5d0043bb7d967fe9c3c3cdfbd8dffeda9fe56359cafd3d7d6d"
+  },
+  {
+    "id": "internetarchive-comics",
+    "name": "Internet Archive Comics",
+    "site": "https://archive.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/internetarchive-comics.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "af92fce35616e5732cb69f20d4675a05a34cce5ae000e6328c5bd6410de50698"
+  },
+  {
+    "id": "kakuyomu",
+    "name": "Kakuyomu",
+    "site": "https://kakuyomu.jp",
+    "lang": "ja",
+    "version": "1.0.0",
+    "url": "plugins/kakuyomu.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "031fb84547d854594ade75435cc77d2174796c1528f59adf6e42b46c14b2b935"
+  },
+  {
+    "id": "mangakatana",
+    "name": "MangaKatana",
+    "site": "https://mangakatana.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mangakatana.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "23f19b031404dfbedab55893c180829be3de7313289d2282e32b29d0c25501f0"
+  },
+  {
+    "id": "mangatown",
+    "name": "MangaTown",
+    "site": "https://www.mangatown.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mangatown.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "99e3e66364c886a2de0210908d13aed0a9b8e371490d2911111225a3f4f29a53"
+  },
+  {
+    "id": "manhuagui",
+    "name": "Manhuagui",
+    "site": "https://www.manhuagui.com",
+    "lang": "zh",
+    "version": "1.0.0",
+    "url": "plugins/manhuagui.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "3340d65924885fb009e8018ada385dbff15a67f64bc26fb3c2803ceb0aa4a5de"
+  },
+  {
+    "id": "mvlempyr",
+    "name": "MVLeMPyr",
+    "site": "https://www.mvlempyr.io",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/mvlempyr.js",
+    "nsfw": false,
+    "api": 1,
+    "sha256": "ce419a4856d1ac1072d5be40a05a16dbff9e9f1e59a660707b49fd24bfdddd33"
+  },
+  {
+    "id": "omegascans",
+    "name": "Omega Scans",
+    "site": "https://omegascans.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/omegascans.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "6ce0883c6a155ec4806bc2e432d52e256b322177d10483b54c0d124493dbcc10"
+  },
+  {
+    "id": "standardebooks",
+    "name": "Standard Ebooks",
+    "site": "https://standardebooks.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/standardebooks.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "7cd6f0745ed6b44be0ba199ec7253ba84fc7d33b4232cb4a0cc42e47e89c770d"
+  },
+  {
+    "id": "syosetsu",
+    "name": "Syosetsu",
+    "site": "https://ncode.syosetu.com",
+    "lang": "ja",
+    "version": "1.0.0",
+    "url": "plugins/syosetsu.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "75329c0c1e13d1448a1daee8143a8454a5cc5d1e58b55435dae66e74cbe447b5"
+  },
+  {
+    "id": "toomics",
+    "name": "Toomics",
+    "site": "https://global.toomics.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/toomics.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "0301fb9071abfa9ee04d7b63b10f87302624e088e294c21a2c3555a2f194fa08"
+  },
+  {
+    "id": "wikisource",
+    "name": "Wikisource",
+    "site": "https://en.wikisource.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/wikisource.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "35a9e4aac1b0c5981b3f8dea50e0557dac27dc5358339ee20e50ca1ce3a54510"
+  },
+  {
+    "id": "wuxiaspot",
+    "name": "Wuxiaspot",
+    "site": "https://www.wuxiaspot.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/wuxiaspot.js",
+    "nsfw": false,
+    "api": 1,
+    "sha256": "d2bca89c03b3f5e634f9af04276f93d83b491417f0db1362da882bf65bb90d2e"
+  },
+  {
+    "id": "wuxiaworld",
+    "name": "Wuxiaworld",
+    "site": "https://www.wuxiaworld.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/wuxiaworld.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "b04163a2f8cd0277731f3eb3f5262a19075e90dc78c977a31423e51aa8a9c0a4"
   }
 ]

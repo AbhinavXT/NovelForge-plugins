@@ -183,6 +183,17 @@ function item(m) {
   return { name: title(m.attributes), url: SITE + "/title/" + m.id, cover: cover(m, 256) };
 }
 
+// Genre and theme tags (the other groups are content warnings and formats).
+function genresOf(attrs) {
+  var out = [];
+  (attrs.tags || []).forEach(function (t) {
+    var g = t.attributes && t.attributes.group;
+    var n = String(pick(t.attributes && t.attributes.name)).trim();
+    if ((g === "genre" || g === "theme") && n && out.indexOf(n) < 0) out.push(n);
+  });
+  return out;
+}
+
 // ---- catalog ---------------------------------------------------------------
 
 function list(page, extra) {
@@ -199,7 +210,7 @@ function list(page, extra) {
 module.exports = {
   id: "mangadex",
   name: "MangaDex",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
   lang: "en",
   api: 3,
@@ -302,6 +313,7 @@ module.exports = {
       author: names.join(", "),
       summary: pick(a.description),
       status: STATUS[a.status] || "Unknown",
+      genres: genresOf(a),
       chapters: chapters
     };
   },

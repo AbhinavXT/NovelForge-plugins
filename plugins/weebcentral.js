@@ -57,10 +57,16 @@ function links(li) {
   return li ? li.select("a").map(function (a) { return a.text().trim(); }).filter(function (t) { return t; }) : [];
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "weebcentral",
   name: "Weeb Central",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
   lang: "en",
   api: 3,
@@ -132,6 +138,7 @@ module.exports = {
       author: links(row(doc, "Author(s)")).join(", "),
       summary: p ? p.text().trim() : "",
       status: STATUS[status] || "Unknown",
+      genres: uniqueTrimmed(links(row(doc, "Tags(s)"))),
       chapters: chapters
     };
   },

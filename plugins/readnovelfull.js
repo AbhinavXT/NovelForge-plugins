@@ -141,10 +141,16 @@ var WATERMARKS = [
   "Find authorized novels in Webnovel，faster updates, better experience，Please click www.webnovel.com for visiting."
 ];
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "readnovelfull",
   name: "ReadNovelFull",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -211,6 +217,9 @@ module.exports = {
     var status = statusText.indexOf("completed") >= 0 ? "Completed"
       : statusText.indexOf("ongoing") >= 0 ? "Ongoing" : "Unknown";
 
+    var genreMeta = infoMeta(doc, "Genre:");
+    var genres = uniqueTrimmed(genreMeta ? genreMeta.select("a").map(function (a) { return a.text(); }) : []);
+
     var chapters;
     if (novelId) {
       // Full list from the AJAX archive, keyed by the numeric novel id.
@@ -229,6 +238,7 @@ module.exports = {
       cover: coverEl ? coverEl.absUrl("src") : null,
       summary: text(doc.selectFirst("div.desc-text")) || "",
       status: status,
+      genres: genres,
       chapters: chapters
     };
   },

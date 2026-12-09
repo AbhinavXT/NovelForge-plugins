@@ -83,10 +83,16 @@ function item(titleEl, imgEl) {
   };
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "novelfull-net",
   name: "NovelFull",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -170,6 +176,9 @@ module.exports = {
       cover = host(fixUrlNull(src && src.trim() ? src : img.attr("data-src")));
     }
 
+    var genreInfo = info("Genre:");
+    var genres = uniqueTrimmed(genreInfo ? genreInfo.select("a").map(function (a) { return a.text(); }) : []);
+
     var descEl = doc.selectFirst("div.desc-text");
 
     var statusInfo = info("Status:");
@@ -206,6 +215,7 @@ module.exports = {
       author: author,
       cover: cover,
       summary: descEl ? descEl.text().trim() : "",
+      genres: genres,
       status: status,
       chapters: chapters
     };

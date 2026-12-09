@@ -35,10 +35,10 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | LH Translation | [lhtranslation.net](https://lhtranslation.net) | 1.1.0 |
 | LibRead | [libread.com](https://libread.com) | 1.1.0 |
 | Light Novel Translations | [lightnovelstranslations.com](https://lightnovelstranslations.com) | 1.2.0 |
-| MangaDex | [mangadex.org](https://mangadex.org) | 1.1.0 |
+| MangaDex | [mangadex.org](https://mangadex.org) | 1.2.0 |
 | MangaEclipse | [mangaeclipse.com](https://mangaeclipse.com) | 1.1.0 |
-| Manganato | [www.manganato.gg](https://www.manganato.gg) | 1.1.0 |
-| Mangapill | [mangapill.com](https://mangapill.com) | 1.1.0 |
+| Manganato | [www.manganato.gg](https://www.manganato.gg) | 1.2.0 |
+| Mangapill | [mangapill.com](https://mangapill.com) | 1.2.0 |
 | MangaRead | [www.mangaread.org](https://www.mangaread.org) | 1.1.0 |
 | Mangasushi | [mangasushi.org](https://mangasushi.org) | 1.1.0 |
 | ManhuaPlus | [manhuaplus.com](https://manhuaplus.com) | 1.1.0 |
@@ -46,18 +46,18 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | MtlNovel | [mtlnovel.me](https://mtlnovel.me) | 1.1.0 |
 | NoBadNovel | [www.nobadnovel.com](https://www.nobadnovel.com) | 1.1.0 |
 | Novel Light | [novelight.net](https://novelight.net) | 1.1.0 |
-| NovelFull | [novelfull.com](https://novelfull.com) | 1.1.0 |
-| NovelFull | [novelfull.net](https://novelfull.net) | 1.1.0 |
+| NovelFull | [novelfull.com](https://novelfull.com) | 1.2.0 |
+| NovelFull | [novelfull.net](https://novelfull.net) | 1.2.0 |
 | PawRead | [pawread.com](https://pawread.com) | 1.1.0 |
 | Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.2.0 |
 | Rackus Reads | [rackusreads.com](https://rackusreads.com) | 1.1.0 |
 | Ranobes | [ranobes.net](https://ranobes.net) | 1.1.0 |
 | ReadFrom.Net | [readfrom.net](https://readfrom.net) | 1.1.0 |
 | ReadHive | [readhive.org](https://readhive.org) | 1.1.0 |
-| ReadNovelFull | [readnovelfull.com](https://readnovelfull.com) | 1.1.0 |
+| ReadNovelFull | [readnovelfull.com](https://readnovelfull.com) | 1.2.0 |
 | Rizz Fables | [rizzfables.com](https://rizzfables.com) | 1.1.0 |
 | Rokari Comics | [rokaricomics.com](https://rokaricomics.com) | 1.1.0 |
-| Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.1.0 |
+| Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.2.0 |
 | S2Manga | [s2read.com](https://s2read.com) | 1.1.0 |
 | Scythe Scans | [scythescans.com](https://scythescans.com) | 1.1.0 |
 | SonicMTL | [www.sonicmtl.com](https://www.sonicmtl.com) | 1.1.0 |
@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Vortex Scans | [vortexscans.org](https://vortexscans.org) | 1.1.0 |
 | Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.1.0 |
 | WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.1.0 |
-| Weeb Central | [weebcentral.com](https://weebcentral.com) | 1.1.0 |
+| Weeb Central | [weebcentral.com](https://weebcentral.com) | 1.2.0 |
 | WTR-Lab | [wtr-lab.com](https://wtr-lab.com) | 1.2.0 |
 | WuxiaBox | [www.wuxiabox.com](https://www.wuxiabox.com) | 1.1.0 |
 | WuxiaClick | [wuxia.click](https://wuxia.click) | 2.1.0 |

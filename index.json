@@ -4,9 +4,9 @@
     "name": "Royal Road",
     "site": "https://www.royalroad.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/royalroad.js",
-    "sha256": "eb40b069028ee09927856646a7047e3b16cea89702c1cda12c5f4230bfe690d4",
+    "sha256": "0ba8b1755f623aa24edffe6294cb33acfc33944a68845fdfd6d3e5f4aef6a7e0",
     "nsfw": false,
     "api": 1
   },
@@ -15,9 +15,9 @@
     "name": "ReadNovelFull",
     "site": "https://readnovelfull.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/readnovelfull.js",
-    "sha256": "d99bff55944acd71a09cabf5fdc02e0af1a14d73873bd84cddd4d7f3e81a3d17",
+    "sha256": "bddf4c5ac7ed00d028d69ee3e6edb92624129b6aa778d0b71efb650021c7d976",
     "nsfw": false,
     "api": 1
   },
@@ -48,9 +48,9 @@
     "name": "NovelFull",
     "site": "https://novelfull.net",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/novelfull.js",
-    "sha256": "661375068394d8c3651f104953bd1643f188029026732006d3940ac9b9bd779a",
+    "sha256": "1ab276d5367e1deb05cf9c8ea5ac4cc46eb58ce2f2ac59a4c6f66686f8108a9c",
     "nsfw": false,
     "api": 1
   },
@@ -158,9 +158,9 @@
     "name": "NovelFull",
     "site": "https://novelfull.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/novelfull-com.js",
-    "sha256": "5693d1057ddf360fb4b32e99ab9bd5e5a2bbd6f07d26af083b6efe3c2696f5e7",
+    "sha256": "a941d61754d2f402a9fd0baf8d031765502c9164ac3b4a8b17dcb143a8fd43cc",
     "nsfw": false,
     "api": 1
   },
@@ -257,44 +257,44 @@
     "name": "MangaDex",
     "site": "https://mangadex.org",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/mangadex.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "1dc5ef8e4cb74ea828afa5fbe50b7b24356ffb6ca3cb3c74e6260353066e13ae"
+    "sha256": "c6400cfb958c40d3dbb12c16a3d4ba9202a3354504e32df1cc558c82f56b61ad"
   },
   {
     "id": "weebcentral",
     "name": "Weeb Central",
     "site": "https://weebcentral.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/weebcentral.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "8aa26724b9b913ddd306e51f0aec67b340fb5d4e55f5ab23851200f7b57bcb60"
+    "sha256": "e849a39bf6cec87e979574be403c587ae664db6f3fc0b80ff0d21fb7d49a07b0"
   },
   {
     "id": "mangapill",
     "name": "Mangapill",
     "site": "https://mangapill.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/mangapill.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "c4cec81f4b7a04ac68910fffd21816928307e9591b19afa853cdd5013e462447"
+    "sha256": "00200931bf0bc72abf6e1b8044072b6b0bee54672337a83bec46a72b659f7410"
   },
   {
     "id": "manganato",
     "name": "Manganato",
     "site": "https://www.manganato.gg",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/manganato.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "036eb255e329645eb51c6ccd6f1d3f2023d69bc763cca9233c1becb3f8eae3bc"
+    "sha256": "f3068cc8faa8ea7315ea8dabe986de7522b0441114e6fea5dddc3dac0d819427"
   },
   {
     "id": "asurascans",

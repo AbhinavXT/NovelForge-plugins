@@ -104,7 +104,7 @@ for (var f = 0; f < files.length; f++) {
 
 // ---- fixture cases ---------------------------------------------------------
 // fixtures/cases.json lists parse checks that run a plugin against saved pages or JSON (no network):
-//   { "plugin": "royalroad", "fn": "parseNovel", "url": "...", "pages": { "<url>": "fixtures/x.html" },
+//   { "plugin": "royalroad", "fn": "parseNovel", "url": "...", "pages": { "<url or URL prefix>": "fixtures/x.html" },
 //     "genres": ["Action"], "related": ["Name"] }
 // They need jsoup on the classpath (see README); without it they are skipped.
 function runFixtureCases() {
@@ -135,7 +135,9 @@ function runFixtureCases() {
   cases.forEach(function (c, i) {
     var where = "fixtures/cases.json[" + i + "] (" + c.plugin + "." + c.fn + ")";
     function page(url) {
-      var f = c.pages[String(url)];
+      // The longest fixture key that prefixes the requested URL wins, so query strings need not be spelled out.
+      var f = null, best = -1;
+      Object.keys(c.pages).forEach(function (k) { if (String(url).indexOf(k) === 0 && k.length > best) { f = c.pages[k]; best = k.length; } });
       if (!f) throw new Error("no fixture page for " + url);
       return readFile(f);
     }

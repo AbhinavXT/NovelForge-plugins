@@ -102,6 +102,7 @@ function qnNovel(name, chapters, info) {
     author: info.author != null ? info.author : "",
     cover: info.posterUrl ? host(info.posterUrl) : null,
     summary: info.synopsis != null ? info.synopsis : "",
+    genres: info.genres || [],
     status: info.status || "Unknown",
     chapters: chapters
   };
@@ -157,10 +158,16 @@ function posterOf(img) {
   return fixUrlNull(src == null ? null : fullPosterFix(src));
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "novelfull-com",
   name: "NovelFull",
-  version: "1.1.0",
+  version: "1.2.0",
   site: MAIN_URL,
   lang: "en",
   preferences: [
@@ -251,6 +258,7 @@ module.exports = {
       for (var i = 0; i < infoDivs.length; i++) if (infoDivs[i].text().indexOf(label) >= 0) return infoDivs[i];
       return null;
     }
+    var genreInfo = info("Genre:");
     var authorInfo = info("Author:");
     var authorA = authorInfo ? authorInfo.selectFirst("a") : null;
 
@@ -262,6 +270,7 @@ module.exports = {
 
     return qnNovel(nameEl.text(), chapters, {
       author: authorA ? authorA.text() : null,
+      genres: uniqueTrimmed(genreInfo ? genreInfo.select("a").map(function (a) { return a.text(); }) : []),
       posterUrl: fixUrlNull(src != null && src.trim() ? src : (img ? img.attr("data-src") : null)),
       synopsis: desc ? desc.text() : null,
       status: qnStatus(statusA ? statusA.text() : null)

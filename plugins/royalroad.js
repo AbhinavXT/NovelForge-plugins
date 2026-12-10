@@ -128,10 +128,16 @@ function parseChapters(doc, novelId) {
   return chapters;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "royalroad",
   name: "Royal Road",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -255,6 +261,7 @@ module.exports = {
       cover: coverEl ? coverEl.absUrl("src") : null,
       summary: description,
       status: status,
+      genres: uniqueTrimmed(doc.select("span.tags a.fiction-tag").map(function (a) { return a.text(); })),
       chapters: parseChapters(doc, id)
     };
   },

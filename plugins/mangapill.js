@@ -55,10 +55,25 @@ function field(doc, label) {
   return "";
 }
 
+// The links after the "Genres" label on the series page.
+function genreLinks(doc) {
+  var ls = doc.select("label.text-secondary");
+  for (var i = 0; i < ls.length; i++) {
+    if (ls[i].text().trim() === "Genres" && ls[i].parent()) return ls[i].parent().select("a").map(function (a) { return a.text(); });
+  }
+  return [];
+}
+
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "mangapill",
   name: "Mangapill",
-  version: "1.1.0",
+  version: "1.2.0",
   site: SITE,
   lang: "en",
   api: 3,
@@ -122,6 +137,7 @@ module.exports = {
       cover: cover ? cover.attr("content") : null,
       summary: summary,
       status: STATUS[field(doc, "Status")] || "Unknown",
+      genres: uniqueTrimmed(genreLinks(doc)),
       chapters: chapters
     };
   },

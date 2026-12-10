@@ -4,9 +4,9 @@
     "name": "Royal Road",
     "site": "https://www.royalroad.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/royalroad.js",
-    "sha256": "eb40b069028ee09927856646a7047e3b16cea89702c1cda12c5f4230bfe690d4",
+    "sha256": "0ba8b1755f623aa24edffe6294cb33acfc33944a68845fdfd6d3e5f4aef6a7e0",
     "nsfw": false,
     "api": 1
   },
@@ -15,9 +15,9 @@
     "name": "ReadNovelFull",
     "site": "https://readnovelfull.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/readnovelfull.js",
-    "sha256": "d99bff55944acd71a09cabf5fdc02e0af1a14d73873bd84cddd4d7f3e81a3d17",
+    "sha256": "bddf4c5ac7ed00d028d69ee3e6edb92624129b6aa778d0b71efb650021c7d976",
     "nsfw": false,
     "api": 1
   },
@@ -48,9 +48,9 @@
     "name": "NovelFull",
     "site": "https://novelfull.net",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/novelfull.js",
-    "sha256": "661375068394d8c3651f104953bd1643f188029026732006d3940ac9b9bd779a",
+    "sha256": "1ab276d5367e1deb05cf9c8ea5ac4cc46eb58ce2f2ac59a4c6f66686f8108a9c",
     "nsfw": false,
     "api": 1
   },
@@ -158,9 +158,9 @@
     "name": "NovelFull",
     "site": "https://novelfull.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/novelfull-com.js",
-    "sha256": "5693d1057ddf360fb4b32e99ab9bd5e5a2bbd6f07d26af083b6efe3c2696f5e7",
+    "sha256": "a941d61754d2f402a9fd0baf8d031765502c9164ac3b4a8b17dcb143a8fd43cc",
     "nsfw": false,
     "api": 1
   },
@@ -257,44 +257,44 @@
     "name": "MangaDex",
     "site": "https://mangadex.org",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/mangadex.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "1dc5ef8e4cb74ea828afa5fbe50b7b24356ffb6ca3cb3c74e6260353066e13ae"
+    "sha256": "576eefd65787b2ce3b85fd3f589c924bc42bde5bcce1b1194334407bf66f79de"
   },
   {
     "id": "weebcentral",
     "name": "Weeb Central",
     "site": "https://weebcentral.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/weebcentral.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "8aa26724b9b913ddd306e51f0aec67b340fb5d4e55f5ab23851200f7b57bcb60"
+    "sha256": "3196e1b6663f938c513badf6ea73132ce57bd51a686f9c05058e0980eb72c5ab"
   },
   {
     "id": "mangapill",
     "name": "Mangapill",
     "site": "https://mangapill.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/mangapill.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "c4cec81f4b7a04ac68910fffd21816928307e9591b19afa853cdd5013e462447"
+    "sha256": "00200931bf0bc72abf6e1b8044072b6b0bee54672337a83bec46a72b659f7410"
   },
   {
     "id": "manganato",
     "name": "Manganato",
     "site": "https://www.manganato.gg",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "url": "plugins/manganato.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "036eb255e329645eb51c6ccd6f1d3f2023d69bc763cca9233c1becb3f8eae3bc"
+    "sha256": "f3068cc8faa8ea7315ea8dabe986de7522b0441114e6fea5dddc3dac0d819427"
   },
   {
     "id": "asurascans",
@@ -367,176 +367,176 @@
     "name": "WEBTOON",
     "site": "https://www.webtoons.com",
     "lang": "en",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "url": "plugins/webtoons.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "b4ab79b3e9b75f68860961813c0e92dcbbda61937c8392f61dffc243b52326c8"
+    "sha256": "0ca27ae7ec8a1ba60a5ccd9328c1551c8c8044cdd81fd969118de6100c4b5bfb"
   },
   {
     "id": "manhuaplus",
     "name": "ManhuaPlus",
     "site": "https://manhuaplus.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/manhuaplus.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "c8017353e9068d3b3e539c44ffe684e9ee60526cb62692a9bd6d9c44ab919d98"
+    "sha256": "5293be87f05b45d6af427cd9cccc819ec96fbfb06ef7df62c9cab07f51a47ac6"
   },
   {
     "id": "mangasushi",
     "name": "Mangasushi",
     "site": "https://mangasushi.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/mangasushi.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "40528df37fdf1a9b138029fa3dad44ebf0271f2a1aa4b7d4865544548ee4a047"
+    "sha256": "51036829af049600379866912ff9c7fa827cbc0c8596c30160e318cfbb6b04b4"
   },
   {
     "id": "s2manga",
     "name": "S2Manga",
     "site": "https://s2read.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/s2manga.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "b617946f127ea7a9133a54754c404bd48f52db603ca045d09ad413f9ab329c38"
+    "sha256": "c6ed22a8e3386b8c9520f31730e2b00ac15ea6a98790c2bd37ecbb9cc17e3835"
   },
   {
     "id": "lhtranslation",
     "name": "LH Translation",
     "site": "https://lhtranslation.net",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/lhtranslation.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "c8ece3691cb3bad8f7d7d5d1f317a40a33c6f24d22249b68918bb309a55eca06"
+    "sha256": "00a5376e3fa04ba26581284eef7d25bad6060c8f38d6abbd9709318559573fe2"
   },
   {
     "id": "manhwareads",
     "name": "ManhwaReads",
     "site": "https://manhwareads.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/manhwareads.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "2cd066b1de950959c63dd689448180e62b1ad84e2b8fe39cefc17eb327f4ccdf"
+    "sha256": "fd3cfe7e8730901ba844f82e55132d11951e87f66625f32793fd1b78ebb00c6d"
   },
   {
     "id": "ksgroupscans",
     "name": "KS Group Scans",
     "site": "https://ksgroupscans.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/ksgroupscans.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "fb2cbfcae2139229a77e14358da7ef9de5353739d1686ebe678e58a9f5e99e02"
+    "sha256": "7ed0a791fc2634172afce9f049ef1a8c804c14ae25ac1f8ba66a84b3d9107737"
   },
   {
     "id": "mangaeclipse",
     "name": "MangaEclipse",
     "site": "https://mangaeclipse.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/mangaeclipse.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "306baf7600fe1b6d2b28adeb8eb432e3fb2bceee92306dd82331f60b359a4ef0"
+    "sha256": "5aa8a4a546e2e9b531643809de1e7ed26bcbda4cd582cf95a0b54f113d9ad3e4"
   },
   {
     "id": "tritinia",
     "name": "Tritinia Scans",
     "site": "https://tritinia.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/tritinia.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "a43870b3dcb3a447a1b0d3e43fd92cf80439eb34f2f217488de356a25e0fb7d0"
+    "sha256": "6721f03d3c6512eee0be7b3b3d418f0b8cfeca39fd3869e67f2764181779cc92"
   },
   {
     "id": "lagoonscans",
     "name": "Lagoon Scans",
     "site": "https://lagoonscans.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/lagoonscans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "0dad3345fd6fbeae44041ecbf5a3b62df03ec90c3e8b9c1a2454cb4c8efbb58c"
+    "sha256": "7d7dacd2c4b762773a56e58fabdae42e0d7126a9e048dbf5147e36840491b14f"
   },
   {
     "id": "asterscans",
     "name": "Aster Scans",
     "site": "https://asterscans.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/asterscans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "4ddd85e8417ce3892e60a857260eefc36a0ffb18cb2d4634aa72893b380ab359"
+    "sha256": "0244b6e20d571fb41b4d6e31347e081ee8daf63aacf1fa9988ba9d96a99016ce"
   },
   {
     "id": "rackusreads",
     "name": "Rackus Reads",
     "site": "https://rackusreads.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/rackusreads.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "7f0d977fc18749b8d41a3d40b55cf76ccba767f3cd1c50b8a8fb0029b8165919"
+    "sha256": "d6ac58d551681353c130c042e20ab96d794c55eea3746d7d163ef19e88d7a36c"
   },
   {
     "id": "scythescans",
     "name": "Scythe Scans",
     "site": "https://scythescans.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/scythescans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "1443dacd90ed6179a0dbc392fc079f9d8bd42e73bce936d7d4daf2a9657e1271"
+    "sha256": "5f22d1c3d21d31c7ff5c68456392512d79163cc5ac3459cfa7c3dc9f5ffbae3b"
   },
   {
     "id": "akazascans",
     "name": "Akaza Scans",
     "site": "https://akazascans.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/akazascans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "658e32b0815ac33debafea163ff0564bf18f14019e1eb9173e27137c8bafd17c"
+    "sha256": "b474ccc45fcd3b26260730b4f94ea58a24ee90c0ce13fd0629f501d488eb72d5"
   },
   {
     "id": "rokaricomics",
     "name": "Rokari Comics",
     "site": "https://rokaricomics.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/rokaricomics.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "d2172083b64e06abf14c2d6e41e8ac4314cec22a6b8b95c5d25574684d8d37b9"
+    "sha256": "285aba1694e249d7cc2063ff4036966a6e61b67736dfb33eae928f7135a585ad"
   },
   {
     "id": "thunderscans",
     "name": "Thunder Scans",
     "site": "https://en-thunderscans.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/thunderscans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "4d4039a617634b65615a0df26c258dea934559e6cb076e96073ec0f15d29c610"
+    "sha256": "291db3e91621af718a272fd4e43afbbff78f90326bd0326ca4c97db47c1d92e2"
   },
   {
     "id": "cubari",

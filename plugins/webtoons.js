@@ -119,7 +119,7 @@ function listPage(path, page) {
 module.exports = {
   id: "webtoons",
   name: "WEBTOON",
-  version: "1.2.0",
+  version: "1.3.0",
   site: SITE,
   lang: "en",
   api: 3,
@@ -192,6 +192,21 @@ module.exports = {
       genres: genres,
       chapters: chapters
     };
+  },
+
+  // The "You may also like" block of the series page.
+  relatedNovels: function (url) {
+    var doc = html(String(url).replace(/[?#].*$/, "") + "?title_no=" + titleNo(url));
+    var out = [], seen = {};
+    doc.select(".detail_other ul.lst_type1 li a[href*=title_no]").forEach(function (a) {
+      var m = /^(.*\/list\?title_no=\d+)/.exec(canon(a.absUrl("href")));
+      var t = a.selectFirst(".subj");
+      var img = a.selectFirst("img");
+      if (!m || !t || seen[m[1]]) return;
+      seen[m[1]] = true;
+      out.push({ name: t.text().trim(), url: m[1], cover: img ? clean(img.absUrl("src")) : null });
+    });
+    return out;
   },
 
   parseChapter: function (url) {

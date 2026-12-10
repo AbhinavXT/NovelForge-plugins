@@ -108,6 +108,12 @@ function isLocked(li) {
   return !!li.selectFirst(".fa-lock, .lock, .premium, [class*=chapter-lock], [class*=lock-icon]");
 }
 
+function cleanGenres(list) {
+  var out = [];
+  list.forEach(function (g) { g = clean(g); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 // The balanced {...} object starting at index i of text (string-aware), or null.
 function jsonObject(text, i) {
   if (i < 0) return null;
@@ -129,7 +135,7 @@ function jsonObject(text, i) {
 module.exports = {
   id: SITE_CONFIG.id,
   name: SITE_CONFIG.name,
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: SITE_CONFIG.lang || "en",
   api: 3,
@@ -165,8 +171,7 @@ module.exports = {
     var h1 = doc.selectFirst("h1.entry-title");
     if (!h1) throw new Error("Not a " + SITE_CONFIG.name + " series page: " + url);
     var desc = doc.selectFirst(".entry-content[itemprop=description]") || doc.selectFirst("[itemprop=description]");
-    var genres = doc.select(".seriestugenre a, .mgen a").map(function (a) { return clean(a.text()); })
-      .filter(function (x, i, arr) { return x && arr.indexOf(x) === i; });
+    var genres = cleanGenres(doc.select(".seriestugenre a, .mgen a").map(function (a) { return a.text(); }));
     var author = [fact(doc, "Author"), fact(doc, "Artist")].filter(function (x, i, a) { return x && x !== "-" && a.indexOf(x) === i; });
     var status = fact(doc, "Status").toLowerCase();
     var summary = desc ? clean(desc.select("p").map(function (p) { return clean(p.text()); }).filter(function (x) { return x; }).join("\n\n") || desc.text()) : "";
@@ -195,6 +200,7 @@ module.exports = {
       cover: imgUrl(doc.selectFirst(".thumb img")),
       author: author.join(", "),
       summary: summary + (genres.length ? "\n\nGenres: " + genres.join(", ") : ""),
+      genres: genres,
       status: /ongoing/.test(status) ? "Ongoing" : /complete/.test(status) ? "Completed" : /hiatus/.test(status) ? "Hiatus"
         : /cancel|drop/.test(status) ? "Dropped" : "Unknown",
       chapters: chapters

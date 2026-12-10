@@ -1,6 +1,6 @@
 // WEBTOON English (https://www.webtoons.com/en). Needs NovelForge plugin API 3 (manga sources).
 //
-// Covers official free WEBTOON Originals and Canvas. Lists come from the public ranking, search
+// Covers official free WEBTOON Originals and Canvas (Canvas list pages come in two layouts, both are read). Lists come from the public ranking, search
 // and series pages (HTML). The episode list comes from the unsigned JSON endpoint the mobile site
 // itself calls (m.webtoons.com/api/v1/{webtoon|canvas}/{titleNo}/episodes), which returns every
 // readable episode in one request (pageSize=1000, followed by a cursor only if a series is longer).
@@ -67,7 +67,7 @@ function clean(u) { return u ? String(u).replace(/\?type=.*$/, "") : null; }
 // Cards on ranking/search/list pages: <a href=".../list?title_no=N"> with .title/.subj and an img.
 function cards(doc) {
   var out = [], seen = {};
-  doc.select("ul.webtoon_list li a, ul.challenge_lst li a, ul.card_lst li a").forEach(function (a) {
+  doc.select("ul.webtoon_list li a, ul.challenge_lst li a, .challenge_lst li a, a.challenge_item, ul.card_lst li a").forEach(function (a) {
     var href = canon(a.absUrl("href") || a.attr("href") || "");
     var m = /^(.*\/list\?title_no=\d+)/.exec(href);
     if (!m || seen[m[1]]) return;
@@ -119,7 +119,7 @@ function listPage(path, page) {
 module.exports = {
   id: "webtoons",
   name: "WEBTOON",
-  version: "1.2.0",
+  version: "1.3.0",
   site: SITE,
   lang: "en",
   api: 3,

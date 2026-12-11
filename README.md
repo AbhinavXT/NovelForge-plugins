@@ -22,6 +22,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Plugin | Site | Version |
 |---|---|---|
 | Akaza Scans | [akazascans.org](https://akazascans.org) | 1.1.0 |
+| Archive of Our Own | [archiveofourown.org](https://archiveofourown.org) | 1.0.0 |
 | Aster Scans | [asterscans.com](https://asterscans.com) | 1.1.0 |
 | Asura Scans | [asurascans.com](https://asurascans.com) | 1.1.0 |
 | Comick | [comick.dev](https://comick.dev) | 1.0.0 |

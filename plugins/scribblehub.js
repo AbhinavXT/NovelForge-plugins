@@ -56,6 +56,7 @@ module.exports = {
   version: "1.0.0",
   site: SITE,
   api: 2,
+  browserFetch: true,
   lang: "en",
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,

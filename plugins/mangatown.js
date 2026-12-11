@@ -68,10 +68,16 @@ function browse(page, genre, order, status) {
   return doc ? parseList(doc) : [];
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "mangatown",
   name: "MangaTown",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   lang: "en",
   api: 3,
@@ -156,6 +162,7 @@ module.exports = {
       author: author.join(", "),
       summary: summary,
       status: status,
+      genres: uniqueTrimmed(genres),
       chapters: chapters
     };
   },

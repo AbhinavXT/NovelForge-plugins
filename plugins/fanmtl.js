@@ -98,6 +98,12 @@ function qnItem(name, url, posterUrl, latestChapter) {
   };
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 /** newStreamResponse(name, url, chapters) as NfSourceAdapter shows it. */
 function qnNovel(name, chapters, info) {
   info = info || {};
@@ -107,6 +113,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl || null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -165,7 +172,7 @@ function coverOf(el) {
 module.exports = {
   id: "fanmtl",
   name: "FanMTL",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: MAIN_URL,
@@ -281,7 +288,8 @@ module.exports = {
       author: authorEl ? authorEl.text() : null,
       posterUrl: fixUrlNull(cover),
       synopsis: synopsis,
-      status: qnStatus(statusEl ? statusEl.text() : null)
+      status: qnStatus(statusEl ? statusEl.text() : null),
+      genres: uniqueTrimmed(doc.select("div.categories a.property-item, div.tags a.tag").map(function (a) { return a.text(); }))
     });
   },
 

@@ -102,6 +102,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl ? host(info.posterUrl) : null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -151,10 +152,16 @@ function required(v, what) {
   return String(v);
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "readhive",
   name: "ReadHive",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   lang: "en",
   preferences: [
@@ -264,7 +271,8 @@ module.exports = {
     return qnNovel(h1.text(), chapters, {
       posterUrl: fixUrlNull(img ? img.attr("src") : null),
       synopsis: doc.select(SERIES + " div.mb-4 > p").map(function (p) { return p.text(); }).join("\n"),
-      author: author ? author.text() : ""
+      author: author ? author.text() : "",
+      genres: uniqueTrimmed(doc.select("main a[href^=\"/genre/\"]").map(function (a) { return a.text(); }))
     });
   },
 

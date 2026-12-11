@@ -24,6 +24,12 @@ var HEADERS = {
 
 function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = clean(g); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 function getHtml(url) { return fetchHtml(host(url), { headers: HEADERS }); }
 
 /** The Apollo cache of a page: an object keyed by "Type:id". */
@@ -73,7 +79,7 @@ function listUrl(query, order, page) {
 module.exports = {
   id: "kakuyomu",
   name: "Kakuyomu",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   api: 2,
   lang: "ja",
@@ -141,6 +147,7 @@ module.exports = {
       author: authorOf(st, w),
       summary: summary.trim(),
       status: status,
+      genres: uniqueTrimmed(w.tagLabels || []),
       chapters: chapters
     };
   },

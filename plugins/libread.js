@@ -95,10 +95,16 @@ function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "libread",
   name: "LibRead",
-  version: "1.1.0",
+  version: "1.1.1",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -216,6 +222,7 @@ module.exports = {
       cover: cover,
       summary: textOrNull(doc.selectFirst("div.inner")) || "",
       status: status,
+      genres: uniqueTrimmed(doc.select("span.glyphicon-th-list + div.right a").map(function (a) { return a.text(); })),
       chapters: chapters
     };
   },

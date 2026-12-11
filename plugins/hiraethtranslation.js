@@ -107,6 +107,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl || null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -181,10 +182,16 @@ function chapterLinks(doc, selector) {
   });
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "hiraethtranslation",
   name: "HiraethTranslation",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: MAIN_URL,
@@ -240,6 +247,7 @@ module.exports = {
       author: authorEl ? authorEl.text() : null,
       posterUrl: fixUrlNull(qnAttr(doc.select("div.summary_image > a > img.img-responsive"), "src")),
       synopsis: synopsisEl ? synopsisEl.text() : null,
+      genres: uniqueTrimmed(doc.select("div.genres-content a").map(function (a) { return a.text(); })),
       status: qnStatus(statusHeader ? statusHeader.text() : null)
     });
   },

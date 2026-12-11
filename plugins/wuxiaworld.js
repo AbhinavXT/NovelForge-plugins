@@ -175,10 +175,16 @@ function slugOf(url) {
   return m ? m[1] : String(url);
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "wuxiaworld",
   name: "Wuxiaworld",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   api: 2,
   lang: "en",
@@ -214,6 +220,12 @@ module.exports = {
       });
     }
     if (!found) throw new Error("Novel not found: " + slug);
+    // The catalog list leaves genres empty; the search API fills them in.
+    var genres = found.genres || [];
+    if (!genres.length) {
+      var hit = (getJson(SITE + "/api/novels/search?query=" + encodeURIComponent(slug.replace(/-/g, " "))).items || []).filter(function (n) { return n.slug === slug; })[0];
+      genres = (hit && hit.genres) || [];
+    }
     var chapters = freeChapters(found.id, slug);
     return {
       name: found.name,
@@ -221,6 +233,7 @@ module.exports = {
       author: found.authorName || null,
       summary: plain(found.synopsis),
       status: found.active ? "Ongoing" : "Completed",
+      genres: uniqueTrimmed(genres),
       chapters: chapters.map(function (c) { return { name: c.name, url: c.url, number: c.number }; })
     };
   },

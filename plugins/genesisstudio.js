@@ -61,10 +61,16 @@ function azList() {
   return out;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "genesisstudio",
   name: "Genesis Studio",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   api: 2,
   lang: "en",
@@ -91,7 +97,7 @@ module.exports = {
     var html = fetchText(host(SITE + "/novels/" + slug), { headers: HEADERS });
     var doc = parseHtml(html, host(SITE + "/novels/" + slug));
 
-    var name = null, author = null, summary = null;
+    var name = null, author = null, summary = null, genres = [];
     doc.select("script[type=application/ld+json]").forEach(function (s) {
       try {
         var j = JSON.parse(s.html());
@@ -99,6 +105,7 @@ module.exports = {
           if (o && o["@type"] === "Book" && !name) {
             name = o.name; summary = o.description || null;
             author = o.author && o.author.name ? o.author.name : null;
+            genres = [].concat(o.genre || []);
           }
         });
       } catch (e) { /* not JSON */ }
@@ -130,7 +137,7 @@ module.exports = {
 
     return {
       name: name, cover: cover, author: author, summary: summary,
-      status: status ? status[1] : null, chapters: chapters
+      status: status ? status[1] : null, genres: uniqueTrimmed(genres), chapters: chapters
     };
   },
 

@@ -80,10 +80,16 @@ function synopsisText(html) {
   return body ? body.text().replace(/[ \t]*\n[ \t]*/g, "\n").replace(/\n{2,}/g, "\n\n").trim() : "";
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "mvlempyr",
   name: "MVLeMPyr",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -159,6 +165,7 @@ module.exports = {
       summary: synopsisText(n.synopsis) || n["synopsis-text"] || "",
       status: status.indexOf("complete") >= 0 ? "Completed" : status.indexOf("ongoing") >= 0 ? "Ongoing"
         : status.indexOf("hiatus") >= 0 ? "Hiatus" : "Unknown",
+      genres: uniqueTrimmed([].concat(n.genre || [], n.tags || [])),
       chapters: chapters
     };
   },

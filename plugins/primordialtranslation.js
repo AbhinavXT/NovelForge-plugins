@@ -148,10 +148,16 @@ function firstNumber(s) {
   return m ? parseInt(m[0], 10) : 0;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "primordialtranslation",
   name: "Primordial Translation",
-  version: "1.2.0",
+  version: "1.2.1",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -252,7 +258,8 @@ module.exports = {
       chapters.forEach(function (c, i) { c.number = i + 1; });
     }
 
-    return { id: "pt_" + slug, name: title, author: author, cover: cover, summary: description, status: status, chapters: chapters };
+    return { id: "pt_" + slug, name: title, author: author, cover: cover, summary: description, status: status,
+      genres: uniqueTrimmed(doc.select(".sertogenre a, .mgen a").map(function (a) { return a.text(); })), chapters: chapters };
   },
 
   parseChapter: function (url) {

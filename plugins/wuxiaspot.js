@@ -84,10 +84,16 @@ function chaptersFrom(doc, slug, into) {
   });
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "wuxiaspot",
   name: "Wuxiaspot",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -170,6 +176,7 @@ module.exports = {
       cover: coverUrl,
       summary: paras.filter(function (s) { return s; }).join("\n\n"),
       status: status,
+      genres: uniqueTrimmed(doc.select("div.categories a.property-item").map(function (a) { return a.text(); })),
       chapters: chapters
     };
   },

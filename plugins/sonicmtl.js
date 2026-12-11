@@ -103,6 +103,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl ? host(info.posterUrl) : null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -162,10 +163,16 @@ function isComic(name) {
 
 var ADS = ["myboxnovel.com", "BoxNovel.Com", "Read latest Chapters at", "If you have problems with this website"];
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "sonicmtl",
   name: "SonicMTL",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   lang: "en",
   preferences: [
@@ -265,6 +272,7 @@ module.exports = {
     return qnNovel(clean(h1.text()), chapters, {
       author: author ? author.text() : null,
       synopsis: synopsis,
+      genres: uniqueTrimmed(doc.select("div.genres-content a").map(function (a) { return a.text(); })),
       status: qnStatus(statuses.length ? statuses[statuses.length - 1].text() : null),
       posterUrl: image(doc.selectFirst("div.summary_image img"))
     });

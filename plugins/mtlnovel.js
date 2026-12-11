@@ -102,6 +102,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl ? host(info.posterUrl) : null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -169,10 +170,16 @@ function boxes(doc, requireUrl) {
   return out;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "mtlnovel",
   name: "MtlNovel",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   lang: "en",
   preferences: [
@@ -264,7 +271,8 @@ module.exports = {
     return qnNovel(h5.text(), chapters, {
       author: authorEl ? authorEl.text() : null,
       posterUrl: fixUrlNull(img ? img.attr("src") : null),
-      synopsis: synopsisEl ? synopsisEl.ownText() : null
+      synopsis: synopsisEl ? synopsisEl.ownText() : null,
+      genres: uniqueTrimmed(doc.select("div.m-card li a[href^=/category/], div.m-card li a[href^=/tag/]").map(function (a) { return a.text(); }))
     });
   },
 

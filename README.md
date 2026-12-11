@@ -22,15 +22,11 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Plugin | Site | Version |
 |---|---|---|
 | Akaza Scans | [akazascans.org](https://akazascans.org) | 1.1.0 |
-| Archive of Our Own | [archiveofourown.org](https://archiveofourown.org) | 1.0.0 |
 | Aster Scans | [asterscans.com](https://asterscans.com) | 1.1.0 |
 | Asura Scans | [asurascans.com](https://asurascans.com) | 1.1.0 |
-| Comick | [comick.dev](https://comick.dev) | 1.0.0 |
-| Comick | [comick.dev](https://comick.dev) | 1.0.0 |
 | Cubari | [cubari.moe](https://cubari.moe) | 1.0.0 |
 | FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.1.0 |
 | Flame Comics | [flamecomics.xyz](https://flamecomics.xyz) | 1.1.0 |
-| Foxaholic | [www.foxaholic.com](https://www.foxaholic.com) | 1.0.0 |
 | FreeWebNovel | [freewebnovel.com](https://freewebnovel.com) | 1.1.0 |
 | Genesis Studio | [genesistudio.com](https://genesistudio.com) | 1.0.0 |
 | GoodNovel | [www.goodnovel.com](https://www.goodnovel.com) | 1.0.0 |
@@ -59,7 +55,6 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | MVLeMPyr | [www.mvlempyr.io](https://www.mvlempyr.io) | 1.0.0 |
 | NoBadNovel | [www.nobadnovel.com](https://www.nobadnovel.com) | 1.1.0 |
 | Novel Light | [novelight.net](https://novelight.net) | 1.1.0 |
-| NovelBin | [novelbin.com](https://novelbin.com) | 1.0.0 |
 | NovelFull | [novelfull.com](https://novelfull.com) | 1.2.0 |
 | NovelFull | [novelfull.net](https://novelfull.net) | 1.2.0 |
 | Omega Scans | [omegascans.org](https://omegascans.org) | 1.0.0 |

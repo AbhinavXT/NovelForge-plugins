@@ -1,16 +1,5 @@
 [
   {
-    "id": "ao3",
-    "name": "Archive of Our Own",
-    "site": "https://archiveofourown.org",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/ao3.js",
-    "nsfw": true,
-    "api": 1,
-    "sha256": "0e53704edbbf431a7df744b5a18e7b2ef72b909d9830a10f79a764806e439aa8"
-  },
-  {
     "id": "royalroad",
     "name": "Royal Road",
     "site": "https://www.royalroad.com",
@@ -550,17 +539,6 @@
     "sha256": "291db3e91621af718a272fd4e43afbbff78f90326bd0326ca4c97db47c1d92e2"
   },
   {
-    "id": "comick",
-    "name": "Comick",
-    "site": "https://comick.dev",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/comick.js",
-    "nsfw": false,
-    "api": 3,
-    "sha256": "1e2fc2d3886638755faf72c62096ed7bbe10e1dcad8525ce4619d16dee74f7b7"
-  },
-  {
     "id": "cubari",
     "name": "Cubari",
     "site": "https://cubari.moe",
@@ -570,17 +548,6 @@
     "nsfw": false,
     "api": 3,
     "sha256": "e9c5761126869b6df0b5149531788c4a2a9c14ceb1f8620fe6159d921be4cfd0"
-  },
-  {
-    "id": "foxaholic",
-    "name": "Foxaholic",
-    "site": "https://www.foxaholic.com",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/foxaholic.js",
-    "nsfw": false,
-    "api": 1,
-    "sha256": "41d7ec566d5f5ef1476a8cd3ed10f038b252cd09247d5a45f1b3de623acc3747"
   },
   {
     "id": "genesisstudio",
@@ -680,17 +647,6 @@
     "nsfw": false,
     "api": 1,
     "sha256": "ce419a4856d1ac1072d5be40a05a16dbff9e9f1e59a660707b49fd24bfdddd33"
-  },
-  {
-    "id": "novelbin",
-    "name": "NovelBin",
-    "site": "https://novelbin.com",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/novelbin.js",
-    "nsfw": false,
-    "api": 1,
-    "sha256": "9fd1fe4a36b7047087bed90389c51cff358cd8fcf29b0c22a4c0ae35d40e5287"
   },
   {
     "id": "omegascans",

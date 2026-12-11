@@ -708,11 +708,11 @@
     "name": "Scribble Hub",
     "site": "https://www.scribblehub.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/scribblehub.js",
     "nsfw": false,
     "api": 2,
-    "sha256": "863456dfa3822d35998c500fddaf85811581a16d1309489b38bcc6a474024480"
+    "sha256": "a23e3f4dae02a5e9f17589aed389ee2d47e3df8e31f078823e4c78e78961811a"
   },
   {
     "id": "standardebooks",

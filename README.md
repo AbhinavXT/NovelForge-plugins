@@ -75,7 +75,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Rokari Comics | [rokaricomics.com](https://rokaricomics.com) | 1.1.0 |
 | Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.2.0 |
 | S2Manga | [s2read.com](https://s2read.com) | 1.1.0 |
-| Scribble Hub | [www.scribblehub.com](https://www.scribblehub.com) | 1.0.0 |
+| Scribble Hub | [www.scribblehub.com](https://www.scribblehub.com) | 1.0.1 |
 | Scythe Scans | [scythescans.com](https://scythescans.com) | 1.1.0 |
 | SonicMTL | [www.sonicmtl.com](https://www.sonicmtl.com) | 1.1.0 |
 | Standard Ebooks | [standardebooks.org](https://standardebooks.org) | 1.0.0 |

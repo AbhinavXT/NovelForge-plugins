@@ -6,7 +6,7 @@
 // Cloudflare blocks; see the repository notes.
 //
 //   browse   GET  /series-ranking/?sort=1&order=4&pg=N
-//   search   GET  /?s=<query>&post_type=fictionposts
+//   search   GET  /series-finder/?sf=1&sh=<query>&sort=ratings&order=desc  (the old /?s= search now 404s)
 //   details  GET  /series/<id>/<slug>/
 //   chapters POST /wp-admin/admin-ajax.php  action=wi_getreleases_pagination&pagenum=-1&mypostid=<id>
 //   text     GET  /read/<id>-<slug>/chapter/<chapterId>/   (#chp_raw)
@@ -53,7 +53,7 @@ function seriesId(url) {
 module.exports = {
   id: "scribblehub",
   name: "Scribble Hub",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   api: 2,
   browserFetch: true,
@@ -85,7 +85,7 @@ module.exports = {
   },
 
   searchNovels: function (query, page) {
-    var url = SITE + "/?s=" + encodeURIComponent(query) + "&post_type=fictionposts" + (page > 1 ? "&paged=" + page : "");
+    var url = SITE + "/series-finder/?sf=1&sh=" + encodeURIComponent(query) + "&sort=ratings&order=desc" + (page > 1 ? "&pg=" + page : "");
     return listFrom(fetchHtml(host(url), { headers: HEADERS }));
   },
 

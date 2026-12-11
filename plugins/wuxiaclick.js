@@ -76,10 +76,16 @@ function query(params) {
 
 var STATUS = { ONGOING: "Ongoing", COMPLETED: "Completed", HIATUS: "Hiatus", DROPPED: "Dropped" };
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "wuxiaclick",
   name: "WuxiaClick",
-  version: "2.1.0",
+  version: "2.1.1",
   site: SITE,
   lang: "en",
   preferences: [
@@ -479,6 +485,7 @@ module.exports = {
       author: (n.author && n.author.name) || n.authorName || "",
       summary: n.description || "",
       status: STATUS[n.status] || "Unknown",
+      genres: uniqueTrimmed((n.genres || []).map(function (g) { return g.name; })),
       chapters: chapters
     };
   },

@@ -78,10 +78,16 @@ function plain(html) {
 
 var STATUS = { ongoing: "Ongoing", completed: "Completed", hiatus: "Hiatus", dropped: "Dropped" };
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "flamecomics",
   name: "Flame Comics",
-  version: "1.1.0",
+  version: "1.1.1",
   site: SITE,
   lang: "en",
   api: 3,
@@ -150,6 +156,7 @@ module.exports = {
       author: names.join(", "),
       summary: summary,
       status: STATUS[String(s.status).toLowerCase()] || "Unknown",
+      genres: uniqueTrimmed(genres),
       chapters: chapters
     };
   },

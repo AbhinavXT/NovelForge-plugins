@@ -107,6 +107,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl || null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -173,10 +174,16 @@ function card(c) {
   return qnItem(h2.text(), fixLink(attr(a, "href")), img ? attr(img, "src") : null);
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "lnori",
   name: "Inori",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: MAIN_URL,
@@ -390,7 +397,8 @@ module.exports = {
     return qnNovel(h1.text(), chapters, {
       author: author ? author.text() : null,
       posterUrl: img ? attr(img, "src") : null,
-      synopsis: desc ? desc.text() : null
+      synopsis: desc ? desc.text() : null,
+      genres: uniqueTrimmed(doc.select("nav.tags-box.desktop a.tag[href^=/genre/]").map(function (a) { return a.text(); }))
     });
   },
 

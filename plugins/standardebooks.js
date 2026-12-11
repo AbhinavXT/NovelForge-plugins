@@ -52,10 +52,16 @@ var TAGS = [["Adventure", "adventure"], ["Children's", "childrens"], ["Comedy", 
   ["Nonfiction", "nonfiction"], ["Poetry", "poetry"], ["Satire", "satire"], ["Science Fiction", "science-fiction"],
   ["Shorts", "shorts"], ["Travel", "travel"]];
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = clean(g); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "standardebooks",
   name: "Standard Ebooks",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   api: 2,
   lang: "en",
@@ -117,6 +123,7 @@ module.exports = {
       author: author ? clean(author.text()) : null,
       summary: summary,
       status: "Completed",
+      genres: uniqueTrimmed(doc.select("ul.tags a[href^=/subjects/]").map(function (a) { return a.text(); })),
       chapters: chapters
     };
   },

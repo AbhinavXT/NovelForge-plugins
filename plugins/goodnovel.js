@@ -95,10 +95,16 @@ function readable(html) {
   return out;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "goodnovel",
   name: "GoodNovel",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   api: 2,
   lang: "en",
@@ -178,7 +184,9 @@ module.exports = {
 
     return {
       name: name, cover: cover, author: am ? am[1].trim() : null, summary: summaryOf(doc),
-      status: status ? status.text().trim() : null, chapters: chapters
+      status: status ? status.text().trim() : null,
+      genres: uniqueTrimmed(doc.select("a[href^=/tag/]").map(function (a) { return a.text(); })),
+      chapters: chapters
     };
   },
 

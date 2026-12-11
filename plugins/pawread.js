@@ -81,10 +81,16 @@ function parseList(doc, dedupe) {
   return novels;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "pawread",
   name: "PawRead",
-  version: "1.1.0",
+  version: "1.1.1",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -176,6 +182,7 @@ module.exports = {
       cover: cover,
       summary: desc ? desc.text().trim() : "",
       status: status,
+      genres: uniqueTrimmed(doc.select("a[href^=/list/] > div.tags").map(function (t) { return t.text().replace(/^\s*#/, ""); })),
       chapters: chapters
     };
   },

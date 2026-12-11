@@ -572,6 +572,17 @@
     "sha256": "e9c5761126869b6df0b5149531788c4a2a9c14ceb1f8620fe6159d921be4cfd0"
   },
   {
+    "id": "foxaholic",
+    "name": "Foxaholic",
+    "site": "https://www.foxaholic.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/foxaholic.js",
+    "nsfw": false,
+    "api": 1,
+    "sha256": "41d7ec566d5f5ef1476a8cd3ed10f038b252cd09247d5a45f1b3de623acc3747"
+  },
+  {
     "id": "genesisstudio",
     "name": "Genesis Studio",
     "site": "https://genesistudio.com",
@@ -671,6 +682,17 @@
     "sha256": "ce419a4856d1ac1072d5be40a05a16dbff9e9f1e59a660707b49fd24bfdddd33"
   },
   {
+    "id": "novelbin",
+    "name": "NovelBin",
+    "site": "https://novelbin.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/novelbin.js",
+    "nsfw": false,
+    "api": 1,
+    "sha256": "9fd1fe4a36b7047087bed90389c51cff358cd8fcf29b0c22a4c0ae35d40e5287"
+  },
+  {
     "id": "omegascans",
     "name": "Omega Scans",
     "site": "https://omegascans.org",
@@ -680,6 +702,17 @@
     "nsfw": true,
     "api": 3,
     "sha256": "6ce0883c6a155ec4806bc2e432d52e256b322177d10483b54c0d124493dbcc10"
+  },
+  {
+    "id": "scribblehub",
+    "name": "Scribble Hub",
+    "site": "https://www.scribblehub.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/scribblehub.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "21d1d01a56d2808acaa17454cada4e01e7b1ad003a7268ba6bf0e0394a75d6e6"
   },
   {
     "id": "standardebooks",

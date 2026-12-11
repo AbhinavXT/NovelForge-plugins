@@ -37,9 +37,9 @@
     "name": "LibRead",
     "site": "https://libread.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/libread.js",
-    "sha256": "79c13df58e0d8ef034bbaab9ecc94a367a6b121a4cfa1abd3999525ecb9f44d4",
+    "sha256": "3afde57bd76bb6207b506ab045665dae54776461eff54adae2936516c18554bd",
     "nsfw": false,
     "api": 1
   },
@@ -59,9 +59,9 @@
     "name": "PawRead",
     "site": "https://pawread.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/pawread.js",
-    "sha256": "4d9bdd25165c1edac6edef4367e87c3fae4a1cc1feeeab596eb04ce7a8c6f36d",
+    "sha256": "2754f815e2ede813d72705571675d340bbeedb3e8247811efd2a3571e4e8d378",
     "nsfw": false,
     "api": 1
   },
@@ -70,9 +70,9 @@
     "name": "Primordial Translation",
     "site": "https://primodialtranslation.com",
     "lang": "en",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "url": "plugins/primordialtranslation.js",
-    "sha256": "fcc23a8487ec21c470b1319e55b78e42ca6563b0ffc105b80a0369819b343e94",
+    "sha256": "f609034aab7c1be8e015ff3b032cf9ccede803d30347aa5a8044bbc9c91d38f4",
     "nsfw": false,
     "api": 1
   },
@@ -81,9 +81,9 @@
     "name": "WTR-Lab",
     "site": "https://wtr-lab.com",
     "lang": "en",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "url": "plugins/wtrlab.js",
-    "sha256": "c741f2cc249f6e77bc4ef950aa7d85e6f761026d5a3388c150693447094a5635",
+    "sha256": "64231d7fa4d779c7252ae4e069b2e80ba8884e3cfebd18ab21758f71f5bd1a44",
     "nsfw": false,
     "api": 1
   },
@@ -92,9 +92,9 @@
     "name": "FanMTL",
     "site": "https://www.fanmtl.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/fanmtl.js",
-    "sha256": "e503ef6191910a85f82baf12944e28a073f1a5130ad2990c614e84e3fb19539e",
+    "sha256": "179ea30297cf956b359fdf470841634baa92da9b1b759c48a74ac72d4e0ec2e1",
     "nsfw": false,
     "api": 1
   },
@@ -103,9 +103,9 @@
     "name": "HiraethTranslation",
     "site": "https://hiraethtranslation.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/hiraethtranslation.js",
-    "sha256": "7c321abf9a801c6d991190b8035df8cd96117f8535dac8e7e2f95230d7cb496b",
+    "sha256": "3b2d1f0dc5c79ee79d79bfc56f01a9784599ce5679b201bcf924ff1f5ae90ee4",
     "nsfw": false,
     "api": 1
   },
@@ -125,9 +125,9 @@
     "name": "Inori",
     "site": "https://lnori.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/lnori.js",
-    "sha256": "88f62e0d4ef2ee9f7fb3671265e94a27dff860833d29bc8cfe5afed461267cf0",
+    "sha256": "4a850076e504dafc4a3cd192fd3b97d02dab79bf1ea44a08d51f10458c502bbb",
     "nsfw": false,
     "api": 1
   },
@@ -136,9 +136,9 @@
     "name": "MtlNovel",
     "site": "https://mtlnovel.me",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/mtlnovel.js",
-    "sha256": "8791669bf73e01f3574fa6832ac302eae200179fd0b13266a9eafaca3c59da25",
+    "sha256": "34af88dacbb58c65d0f1c8120aa8212361d95ecf4ab00440763c87f862fa388e",
     "nsfw": false,
     "api": 1
   },
@@ -202,9 +202,9 @@
     "name": "ReadHive",
     "site": "https://readhive.org",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/readhive.js",
-    "sha256": "1da18bc525dff4f7291a899e1f4e6cd0324e9fb6d483e4710e1a31b3de96da6c",
+    "sha256": "ee25a4611268d5a5b06f4963b07f39ecb71e0d76ee37e5da3edf95d8fbc44c7d",
     "nsfw": false,
     "api": 1
   },
@@ -213,9 +213,9 @@
     "name": "SonicMTL",
     "site": "https://www.sonicmtl.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/sonicmtl.js",
-    "sha256": "31350e6033e4c078fa41df5a21bcc66066c2a86d92fd0bfd64bcd68407db920f",
+    "sha256": "85f5f62db5b4ff62abe16bd9b8271b03906b41826bc5946ef4a383ae2ac8b29d",
     "nsfw": false,
     "api": 1
   },
@@ -224,9 +224,9 @@
     "name": "Wattpad",
     "site": "https://www.wattpad.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/wattpad.js",
-    "sha256": "e30af869eb52e1adb6ced8953d0539a65e2ec0d2c18da82824bf54bac3636b57",
+    "sha256": "6b65a52d02a9f11cdca027e92df3b723e7ea155b850aee4c06878c4857dc46ea",
     "nsfw": false,
     "api": 1
   },
@@ -235,9 +235,9 @@
     "name": "WuxiaBox",
     "site": "https://www.wuxiabox.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/wuxiabox.js",
-    "sha256": "45d89c586cfa35572932d57a296f8c408c0eac668fa74b3bb9bb67d0259a36d7",
+    "sha256": "0fdd7a5f0e9179e179d3b2c7ac6fc443e6993fff955688b4e4ffd6a6b36505a4",
     "nsfw": false,
     "api": 1
   },
@@ -246,9 +246,9 @@
     "name": "WuxiaClick",
     "site": "https://wuxia.click",
     "lang": "en",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "url": "plugins/wuxiaclick.js",
-    "sha256": "151fc114a7ce9415311822afd91236647a325cbdbc528955a7c841654f509373",
+    "sha256": "5e42ac809dab3c30c685e1d60ba8574d74569da3bb7e96e658029465f288d783",
     "nsfw": false,
     "api": 1
   },
@@ -301,22 +301,22 @@
     "name": "Asura Scans",
     "site": "https://asurascans.com",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/asurascans.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "afdcc309c0c8efd0002de4605abecab9c83d469cf8b71dbf6a92d720cd78385f"
+    "sha256": "36e3e6bae40b6d0d17e7db11716706bb6ba4218438e90cec5fbeefad41481aa7"
   },
   {
     "id": "flamecomics",
     "name": "Flame Comics",
     "site": "https://flamecomics.xyz",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/flamecomics.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "7291f5785f3a0f5b27848de6de3cd083d5c38d8359772c61483fad6eb8e292f4"
+    "sha256": "eb55880c3af611550b76f42115fc995aec28e0641f3dad56be4cdf76eb5d03a9"
   },
   {
     "id": "hivetoons",
@@ -356,11 +356,11 @@
     "name": "MangaRead",
     "site": "https://www.mangaread.org",
     "lang": "en",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "url": "plugins/mangaread.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "1052ad171783659e87a3e6292cab1f5cc333dabb400abc4f0d9040840544cc3c"
+    "sha256": "55617888c2f38ff56699f94d1d012435f2d79f3202f06875c2ef494d86425b98"
   },
   {
     "id": "webtoons",
@@ -554,22 +554,22 @@
     "name": "Genesis Studio",
     "site": "https://genesistudio.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/genesisstudio.js",
     "nsfw": false,
     "api": 2,
-    "sha256": "44eb39aae61dc47521e62fd41b142a45ec48c8fc773a6bf08b0bdc1724aadf2a"
+    "sha256": "b6bdb8d0ed1a5f3441c69609c4b7cbb8cac23a0f6a0449866ca82344fe76e66a"
   },
   {
     "id": "goodnovel",
     "name": "GoodNovel",
     "site": "https://www.goodnovel.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/goodnovel.js",
     "nsfw": false,
     "api": 2,
-    "sha256": "fc2adea217e7284f07e795955ff44285b085b290f6473686e908cec87f444542"
+    "sha256": "2531d7ef66631479af5352294a7f30b34abc1f04e64092735fe24b11f217ceb3"
   },
   {
     "id": "gutenberg",
@@ -587,44 +587,44 @@
     "name": "Internet Archive Comics",
     "site": "https://archive.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/internetarchive-comics.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "af92fce35616e5732cb69f20d4675a05a34cce5ae000e6328c5bd6410de50698"
+    "sha256": "d8f4e7d9df08177d0a3c98813b153043730188f66fcc6721c609e774ce223a03"
   },
   {
     "id": "kakuyomu",
     "name": "Kakuyomu",
     "site": "https://kakuyomu.jp",
     "lang": "ja",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/kakuyomu.js",
     "nsfw": false,
     "api": 2,
-    "sha256": "031fb84547d854594ade75435cc77d2174796c1528f59adf6e42b46c14b2b935"
+    "sha256": "956108cbe7047cd532dbbed2124cbad336838b58892e057c57f73e0ca80f5d9f"
   },
   {
     "id": "mangakatana",
     "name": "MangaKatana",
     "site": "https://mangakatana.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/mangakatana.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "23f19b031404dfbedab55893c180829be3de7313289d2282e32b29d0c25501f0"
+    "sha256": "668cd14da5790f202784185e4ce16b5d8674aecf3457c2d224863ec2357df327"
   },
   {
     "id": "mangatown",
     "name": "MangaTown",
     "site": "https://www.mangatown.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/mangatown.js",
     "nsfw": false,
     "api": 3,
-    "sha256": "99e3e66364c886a2de0210908d13aed0a9b8e371490d2911111225a3f4f29a53"
+    "sha256": "8685a54d63693ead6f4b3d8c2ade5a44b0eb0f5bbbcdf21ecba44c86791d7a2b"
   },
   {
     "id": "manhuagui",
@@ -642,11 +642,11 @@
     "name": "MVLeMPyr",
     "site": "https://www.mvlempyr.io",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/mvlempyr.js",
     "nsfw": false,
     "api": 1,
-    "sha256": "ce419a4856d1ac1072d5be40a05a16dbff9e9f1e59a660707b49fd24bfdddd33"
+    "sha256": "5982fd1f280f97bedbf358f5102bc366225d4372d757b844a6768c41730dce38"
   },
   {
     "id": "omegascans",
@@ -675,11 +675,11 @@
     "name": "Standard Ebooks",
     "site": "https://standardebooks.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/standardebooks.js",
     "nsfw": false,
     "api": 2,
-    "sha256": "7cd6f0745ed6b44be0ba199ec7253ba84fc7d33b4232cb4a0cc42e47e89c770d"
+    "sha256": "52b6b90c2137c22f5876a05c8967e2c88a58b378e245f61cadb962222211705f"
   },
   {
     "id": "syosetsu",
@@ -719,21 +719,21 @@
     "name": "Wuxiaspot",
     "site": "https://www.wuxiaspot.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/wuxiaspot.js",
     "nsfw": false,
     "api": 1,
-    "sha256": "d2bca89c03b3f5e634f9af04276f93d83b491417f0db1362da882bf65bb90d2e"
+    "sha256": "e1de56da21bd89637fe75b28404dde85cbef38d87c2633aa08b54487a5a3e312"
   },
   {
     "id": "wuxiaworld",
     "name": "Wuxiaworld",
     "site": "https://www.wuxiaworld.com",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "plugins/wuxiaworld.js",
     "nsfw": false,
     "api": 2,
-    "sha256": "b04163a2f8cd0277731f3eb3f5262a19075e90dc78c977a31423e51aa8a9c0a4"
+    "sha256": "a8ba0937592d009b2d5d5c5ce8d14622600e97f3516545932bd39ee4d3171001"
   }
 ]

@@ -365,10 +365,16 @@ var GENRES = [
   ["System", "45"], ["Tragedy", "46"]
 ];
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "wtrlab",
   name: "WTR-Lab",
-  version: "1.2.0",
+  version: "1.2.1",
   site: SITE,
   preferences: [
     { key: "domain", type: "text", title: "Site address", default: SITE,
@@ -455,6 +461,10 @@ module.exports = {
       return true;
     }).sort(function (a, b) { return a.number - b.number; });
 
+    // The page shows genres as lowercase slugs ("urban-life"); the ids in serie_data do not match the filter list.
+    var genres = uniqueTrimmed(parseHtml(html).select("a[href*=\"genre=\"]").map(function (a) {
+      return a.text().replace(/-/g, " ").replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+    }));
     var image = optString(data, "image", "");
     return {
       id: "wtr_" + rawId + "~" + slug,
@@ -463,6 +473,7 @@ module.exports = {
       cover: image.trim() ? image : null,
       summary: optString(data, "description", "").trim(),
       status: statusCode === 0 ? "Ongoing" : statusCode === 1 ? "Completed" : "Unknown",
+      genres: genres,
       chapters: chapters
     };
   },

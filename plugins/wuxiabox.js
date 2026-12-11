@@ -103,6 +103,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl ? host(info.posterUrl) : null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -158,10 +159,16 @@ function coverOf(el) {
   return dataSrc.trim() ? dataSrc : attr(img, "src");
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "wuxiabox",
   name: "WuxiaBox",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   lang: "en",
   preferences: [
@@ -255,6 +262,7 @@ module.exports = {
       var ds = attr(coverEl, "data-src");
       cover = ds.trim() ? ds : attr(coverEl, "src");
     }
+    var genres = uniqueTrimmed(doc.select("div.categories a.property-item").map(function (a) { return a.text(); }));
     var statusEl = doc.selectFirst("div.header-stats strong:matches(Ongoing|Completed)");
 
     var file = url.substring(url.lastIndexOf("/") + 1);
@@ -277,6 +285,7 @@ module.exports = {
       author: authorEl ? authorEl.text() : null,
       posterUrl: fixUrlNull(cover),
       synopsis: synopsis,
+      genres: genres,
       status: qnStatus(statusEl ? statusEl.text() : null)
     });
   },

@@ -660,6 +660,17 @@
     "sha256": "6ce0883c6a155ec4806bc2e432d52e256b322177d10483b54c0d124493dbcc10"
   },
   {
+    "id": "scribblehub",
+    "name": "Scribble Hub",
+    "site": "https://www.scribblehub.com",
+    "lang": "en",
+    "version": "1.0.1",
+    "url": "plugins/scribblehub.js",
+    "nsfw": false,
+    "api": 2,
+    "sha256": "a23e3f4dae02a5e9f17589aed389ee2d47e3df8e31f078823e4c78e78961811a"
+  },
+  {
     "id": "standardebooks",
     "name": "Standard Ebooks",
     "site": "https://standardebooks.org",

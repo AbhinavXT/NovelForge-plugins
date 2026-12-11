@@ -102,6 +102,7 @@ function qnNovel(name, chapters, info) {
     cover: info.posterUrl ? host(info.posterUrl) : null,
     summary: info.synopsis != null ? info.synopsis : "",
     status: info.status || "Unknown",
+    genres: info.genres || [],
     chapters: chapters
   };
 }
@@ -160,10 +161,16 @@ function required(v, what) {
   return v;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "wattpad",
   name: "Wattpad",
-  version: "1.1.0",
+  version: "1.1.1",
   site: MAIN_URL,
   lang: "en",
   preferences: [
@@ -231,7 +238,10 @@ module.exports = {
     return qnNovel(String(required(novel.title, "title")), chapters, {
       author: story.author && story.author.username != null ? String(story.author.username) : null,
       posterUrl: story.cover == null ? null : String(story.cover),
-      synopsis: story.description == null ? null : String(story.description)
+      synopsis: story.description == null ? null : String(story.description),
+      genres: uniqueTrimmed(((story.taxonomy && story.taxonomy.genres) || []).reduce(function (acc, g) {
+        return acc.concat([g.name], (g.subGenres || []).map(function (s) { return s.name; }));
+      }, []))
     });
   },
 

@@ -94,10 +94,16 @@ function pageCount(id, md) {
   return 0;
 }
 
+function uniqueTrimmed(list) {
+  var out = [];
+  list.forEach(function (g) { g = String(g == null ? "" : g).replace(/\s+/g, " ").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+
 module.exports = {
   id: "internetarchive-comics",
   name: "Internet Archive Comics",
-  version: "1.0.0",
+  version: "1.0.1",
   site: SITE,
   lang: "en",
   api: 3,
@@ -163,6 +169,7 @@ module.exports = {
       author: String(author),
       summary: summary,
       status: "Completed",
+      genres: uniqueTrimmed([].concat(m.subject || []).join(";").split(/[;,]/)),
       chapters: chapters
     };
   },

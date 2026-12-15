@@ -24,7 +24,9 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Akaza Scans | [akazascans.org](https://akazascans.org) | 1.1.0 |
 | Aster Scans | [asterscans.com](https://asterscans.com) | 1.1.0 |
 | Asura Scans | [asurascans.com](https://asurascans.com) | 1.1.0 |
+| ComicFury | [comicfury.com](https://comicfury.com) | 1.0.0 |
 | Cubari | [cubari.moe](https://cubari.moe) | 1.0.0 |
+| Dynasty Reader | [dynasty-scans.com](https://dynasty-scans.com) | 1.0.0 |
 | FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.1.0 |
 | Flame Comics | [flamecomics.xyz](https://flamecomics.xyz) | 1.1.0 |
 | FreeWebNovel | [freewebnovel.com](https://freewebnovel.com) | 1.1.0 |
@@ -59,6 +61,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | NovelFull | [novelfull.net](https://novelfull.net) | 1.2.0 |
 | Omega Scans | [omegascans.org](https://omegascans.org) | 1.0.0 |
 | PawRead | [pawread.com](https://pawread.com) | 1.1.0 |
+| Pepper&Carrot | [www.peppercarrot.com](https://www.peppercarrot.com) | 1.0.0 |
 | Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.2.0 |
 | Project Gutenberg | [www.gutenberg.org](https://www.gutenberg.org) | 1.0.1 |
 | Rackus Reads | [rackusreads.com](https://rackusreads.com) | 1.1.0 |
@@ -75,9 +78,11 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | SonicMTL | [www.sonicmtl.com](https://www.sonicmtl.com) | 1.1.0 |
 | Standard Ebooks | [standardebooks.org](https://standardebooks.org) | 1.0.0 |
 | Syosetsu | [ncode.syosetu.com](https://ncode.syosetu.com) | 1.0.0 |
+| Tapas | [tapas.io](https://tapas.io) | 1.0.0 |
 | Thunder Scans | [en-thunderscans.com](https://en-thunderscans.com) | 1.1.0 |
 | Toomics | [global.toomics.com](https://global.toomics.com) | 1.0.0 |
 | Tritinia Scans | [tritinia.org](https://tritinia.org) | 1.1.0 |
+| Violet Scans | [violetmanga.com](https://violetmanga.com) | 1.1.0 |
 | Vortex Scans | [vortexscans.org](https://vortexscans.org) | 1.1.0 |
 | Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.1.0 |
 | WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.3.0 |

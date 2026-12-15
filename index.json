@@ -823,5 +823,27 @@
     "nsfw": true,
     "api": 3,
     "sha256": "7621cb495b2b5938ecfadc0de6139df495d72b4f181015ea71441eb02a1e9e1e"
+  },
+  {
+    "id": "drakescans",
+    "name": "Drake Scans",
+    "site": "https://drakecomic.net",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/drakescans.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "f5311afc8e573cc4b004abfdf7dfeb39f8af5fbf591146927a4d7c01d01657e6"
+  },
+  {
+    "id": "writerscans",
+    "name": "Writers' Scans",
+    "site": "https://writerscans.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/writerscans.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "fd2592486e4c587075ab705748c4ac217a3e45714eddfd68bc67053acfcbb99d"
   }
 ]

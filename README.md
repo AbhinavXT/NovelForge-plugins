@@ -27,6 +27,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Asura Scans | [asurascans.com](https://asurascans.com) | 1.1.0 |
 | ComicFury | [comicfury.com](https://comicfury.com) | 1.0.0 |
 | Cubari | [cubari.moe](https://cubari.moe) | 1.0.0 |
+| Drake Scans | [drakecomic.net](https://drakecomic.net) | 1.0.0 |
 | Dynasty Reader | [dynasty-scans.com](https://dynasty-scans.com) | 1.0.0 |
 | FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.1.0 |
 | Flame Comics | [flamecomics.xyz](https://flamecomics.xyz) | 1.1.0 |
@@ -90,6 +91,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.3.0 |
 | Weeb Central | [weebcentral.com](https://weebcentral.com) | 1.2.0 |
 | Wikisource | [en.wikisource.org](https://en.wikisource.org) | 1.0.0 |
+| Writers' Scans | [writerscans.com](https://writerscans.com) | 1.0.0 |
 | WTR-Lab | [wtr-lab.com](https://wtr-lab.com) | 1.2.0 |
 | WuxiaBox | [www.wuxiabox.com](https://www.wuxiabox.com) | 1.1.0 |
 | WuxiaClick | [wuxia.click](https://wuxia.click) | 2.1.0 |

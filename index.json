@@ -1,5 +1,16 @@
 [
   {
+    "id": "ao3",
+    "name": "Archive of Our Own",
+    "site": "https://archiveofourown.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/ao3.js",
+    "nsfw": true,
+    "api": 1,
+    "sha256": "ca27ce7047bf920cd713bb995ae154cd1853b996a732576013ffa406d890953d"
+  },
+  {
     "id": "royalroad",
     "name": "Royal Road",
     "site": "https://www.royalroad.com",

@@ -1,5 +1,6 @@
 // Manganato (https://www.manganato.gg), HTML pages plus the site's own chapter-list JSON
-// (/api/manga/<slug>/chapters). Same "mangabox" template (and catalogue) as MangaKakalot and Natomanga.
+// (/api/manga/<slug>/chapters). MangaKakalot, Natomanga, Nelomanga and MangaBats are the same site
+// (same slugs, same chapter API; checked 2026-12-15), so they are mirrors here, not separate plugins.
 // Needs NovelForge plugin API 3 (manga sources).
 //
 // Notes: page images (img-r1.2xstorage.com and friends) answer 403 without a Referer, so
@@ -9,11 +10,20 @@
 
 var SITE = "https://www.manganato.gg";
 
-// Site address (mirror pattern): library URLs stay on SITE; fetches use the address from settings and
-// links read back from the mirror are mapped to SITE again.
+var MIRRORS = [
+  ["Manganato", SITE], ["MangaKakalot", "https://www.mangakakalot.gg"], ["Natomanga", "https://www.natomanga.com"],
+  ["Nelomanga", "https://www.nelomanga.net"], ["MangaBats", "https://www.mangabats.com"]
+];
+
+// Site address (mirror pattern): library URLs stay on SITE; fetches use the chosen mirror (or a custom
+// address, which wins when set) and links read back from the mirror are mapped to SITE again.
 function base() {
   var d = String(prefs.get("domain", SITE) || "").trim().replace(/\/+$/, "");
-  if (!d) return SITE;
+  if (!d || d === SITE) {
+    var m = String(prefs.get("mirror", SITE) || "");
+    for (var i = 0; i < MIRRORS.length; i++) if (MIRRORS[i][1] === m) return m;
+    return SITE;
+  }
   return /^https?:\/\//i.test(d) ? d : "https://" + d;
 }
 function host(url) { var b = base(), u = String(url); return b !== SITE && u.indexOf(SITE) === 0 ? b + u.slice(SITE.length) : u; }
@@ -66,7 +76,7 @@ function parseList(doc) {
 function getDoc(url) {
   var r = fetch(host(url), { headers: UA });
   if (r.status === 404) return null;
-  if (!r.ok) throw new Error("Manganato HTTP " + r.status + " for " + url);
+  if (!r.ok) throw new Error("Manganato HTTP " + r.status + " for " + host(url));
   return parseHtml(r.text(), host(url));
 }
 
@@ -106,15 +116,18 @@ function uniqueTrimmed(list) {
 
 module.exports = {
   id: "manganato",
-  name: "Manganato",
-  version: "1.2.0",
+  name: "Manganato (MangaKakalot)",
+  version: "1.3.0",
   site: SITE,
   lang: "en",
   api: 3,
   contentType: "manga",
   preferences: [
-    { key: "domain", type: "text", title: "Site address", default: SITE,
-      summary: "Address of Manganato if it moves to a new domain (default https://www.manganato.gg). Your library is kept; image servers are unchanged." }
+    { key: "mirror", type: "select", title: "Mirror", default: SITE,
+      summary: "MangaKakalot, Natomanga, Nelomanga and MangaBats are the same site. Pick another if one is down or blocked; your library is kept.",
+      options: MIRRORS.map(function (m) { return { label: m[0], value: m[1] }; }) },
+    { key: "domain", type: "text", title: "Custom site address", default: SITE,
+      summary: "Only if every mirror has moved: a new address here overrides the mirror. Leave as https://www.manganato.gg to use the mirror." }
   ],
   rateLimitMs: 500,
 

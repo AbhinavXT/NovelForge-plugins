@@ -746,5 +746,60 @@
     "nsfw": false,
     "api": 2,
     "sha256": "a8ba0937592d009b2d5d5c5ce8d14622600e97f3516545932bd39ee4d3171001"
+  },
+  {
+    "id": "violetscans",
+    "name": "Violet Scans",
+    "site": "https://violetmanga.com",
+    "lang": "en",
+    "version": "1.1.0",
+    "url": "plugins/violetscans.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "1e08de5513946db756cc47e228725022670a6c34255cdb3eac842f7fc950c25f"
+  },
+  {
+    "id": "dynasty",
+    "name": "Dynasty Reader",
+    "site": "https://dynasty-scans.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/dynasty.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "f5916ec3c1b2d5ef9722363f4db345fa2afaf55fa2cbf6e60e30f82c3370b731"
+  },
+  {
+    "id": "comicfury",
+    "name": "ComicFury",
+    "site": "https://comicfury.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/comicfury.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "7dfad9635ac080d94ac75ff38059d1bc19e83030dc9f3e184e26d00b70ab2f6a"
+  },
+  {
+    "id": "tapas",
+    "name": "Tapas",
+    "site": "https://tapas.io",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/tapas.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "05bca8abd6e0c53e4deca332d9621dbc20fbc9ee2ab0434e82786738bd8024d5"
+  },
+  {
+    "id": "peppercarrot",
+    "name": "Pepper&Carrot",
+    "site": "https://www.peppercarrot.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/peppercarrot.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "9e6c5d2978c8135747ea7c471d5e0de5d2442ca213a91afd124cd0fe02ef5284"
   }
 ]

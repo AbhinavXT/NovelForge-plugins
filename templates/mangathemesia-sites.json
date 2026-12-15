@@ -62,5 +62,14 @@
   "catalogPath": "/comics/",
   "nsfw": false,
   "rateLimitMs": 600
+ },
+ {
+  "id": "violetscans",
+  "name": "Violet Scans",
+  "site": "https://violetmanga.com",
+  "lang": "en",
+  "catalogPath": "/comics/",
+  "nsfw": false,
+  "rateLimitMs": 600
  }
 ]

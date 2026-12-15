@@ -801,5 +801,27 @@
     "nsfw": false,
     "api": 3,
     "sha256": "9e6c5d2978c8135747ea7c471d5e0de5d2442ca213a91afd124cd0fe02ef5284"
+  },
+  {
+    "id": "arkhaven",
+    "name": "Arkhaven Comics",
+    "site": "https://www.arkhaven.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/arkhaven.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "9fc4ce2d2728f7c251873624094eb1e6a5771a1e735a480d9895cea3f4f630c5"
+  },
+  {
+    "id": "theduck",
+    "name": "The Duck",
+    "site": "https://www.theduckwebcomics.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/theduck.js",
+    "nsfw": true,
+    "api": 3,
+    "sha256": "7621cb495b2b5938ecfadc0de6139df495d72b4f181015ea71441eb02a1e9e1e"
   }
 ]

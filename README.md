@@ -22,6 +22,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Plugin | Site | Version |
 |---|---|---|
 | Akaza Scans | [akazascans.org](https://akazascans.org) | 1.1.0 |
+| Arkhaven Comics | [www.arkhaven.com](https://www.arkhaven.com) | 1.0.0 |
 | Aster Scans | [asterscans.com](https://asterscans.com) | 1.1.0 |
 | Asura Scans | [asurascans.com](https://asurascans.com) | 1.1.0 |
 | ComicFury | [comicfury.com](https://comicfury.com) | 1.0.0 |
@@ -79,6 +80,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Standard Ebooks | [standardebooks.org](https://standardebooks.org) | 1.0.0 |
 | Syosetsu | [ncode.syosetu.com](https://ncode.syosetu.com) | 1.0.0 |
 | Tapas | [tapas.io](https://tapas.io) | 1.0.0 |
+| The Duck | [www.theduckwebcomics.com](https://www.theduckwebcomics.com) | 1.0.0 |
 | Thunder Scans | [en-thunderscans.com](https://en-thunderscans.com) | 1.1.0 |
 | Toomics | [global.toomics.com](https://global.toomics.com) | 1.0.0 |
 | Tritinia Scans | [tritinia.org](https://tritinia.org) | 1.1.0 |

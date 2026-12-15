@@ -833,7 +833,7 @@
     "url": "plugins/drakescans.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "f5311afc8e573cc4b004abfdf7dfeb39f8af5fbf591146927a4d7c01d01657e6"
+    "sha256": "3faf365a63687bf4acbe5c3633b14515bc8fce961237c6aff0228772483a8760"
   },
   {
     "id": "writerscans",

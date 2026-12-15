@@ -75,9 +75,14 @@ module.exports = {
   ],
 
   popularNovels: function (page) {
-    var d = getJson("/api/series?sort=popular&limit=" + PAGE_SIZE + "&page=" + page);
-    if (!d || !d.data) throw new Error("Drake Scans: unexpected catalogue response; the site may have changed");
-    return d.data.filter(visible).map(item);
+    // An empty list ends paging in the app, so when the mature filter empties a page, read up to 3 more.
+    for (var p = page; p <= page + 3; p++) {
+      var d = getJson("/api/series?sort=popular&limit=" + PAGE_SIZE + "&page=" + p);
+      if (!d || !d.data) throw new Error("Drake Scans: unexpected catalogue response; the site may have changed");
+      var out = d.data.filter(visible).map(item);
+      if (out.length || !d.data.length) return out;
+    }
+    return [];
   },
 
   // The search endpoint returns one page of best matches only.

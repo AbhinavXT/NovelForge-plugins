@@ -54,6 +54,13 @@ function stripImages(url) {
 
 function results(query, sort, page) {
   var doc = html(SITE + "/search.php?vr=1&sort=" + sort + "&page=" + page + (query ? "&query=" + encodeURIComponent(query) : "") + filterParams());
+  // search.php clamps a page past the end to the last page: work out the page actually served from its Next/Previous links
+  // (page 2 has no Previous link, the last page no Next link).
+  var next = doc.selectFirst("a[data-url*=page=]:contains(Next Page)");
+  var prev = doc.selectFirst("a[data-url*=page=]:contains(Previous Page)");
+  var linked = function (a) { return parseInt(/[?&]page=(\d+)/.exec(a.attr("data-url"))[1], 10); };
+  var served = next ? linked(next) - 1 : prev ? linked(prev) + 1 : 1;
+  if (page > served) return [];
   var out = [];
   doc.select("div.webcomic-result").forEach(function (r) {
     var a = r.selectFirst(".webcomic-result-title a");

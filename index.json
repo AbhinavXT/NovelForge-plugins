@@ -8,7 +8,7 @@
     "url": "plugins/ao3.js",
     "nsfw": true,
     "api": 1,
-    "sha256": "0e53704edbbf431a7df744b5a18e7b2ef72b909d9830a10f79a764806e439aa8"
+    "sha256": "ca27ce7047bf920cd713bb995ae154cd1853b996a732576013ffa406d890953d"
   },
   {
     "id": "royalroad",

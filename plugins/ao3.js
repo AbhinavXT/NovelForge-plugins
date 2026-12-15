@@ -73,7 +73,7 @@ module.exports = {
   lang: "en",
   nsfw: true,
   // Be gentle: AO3 answers 429 when hit quickly.
-  rateLimitMs: 2000,
+  rateLimitMs: 5000,
 
   filters: {
     orderBys: [

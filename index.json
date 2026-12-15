@@ -823,16 +823,5 @@
     "nsfw": true,
     "api": 3,
     "sha256": "7621cb495b2b5938ecfadc0de6139df495d72b4f181015ea71441eb02a1e9e1e"
-  },
-  {
-    "id": "comicgenesis",
-    "name": "Comic Genesis",
-    "site": "http://www.comicgenesis.com",
-    "lang": "en",
-    "version": "1.0.0",
-    "url": "plugins/comicgenesis.js",
-    "nsfw": true,
-    "api": 3,
-    "sha256": "4fadd3b4e7bf3643053199cebd668e520b8f5f5a7f52a1b3847a439d760856c2"
   }
 ]

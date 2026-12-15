@@ -25,7 +25,6 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Arkhaven Comics | [www.arkhaven.com](https://www.arkhaven.com) | 1.0.0 |
 | Aster Scans | [asterscans.com](https://asterscans.com) | 1.1.0 |
 | Asura Scans | [asurascans.com](https://asurascans.com) | 1.1.0 |
-| Comic Genesis | [www.comicgenesis.com](http://www.comicgenesis.com) | 1.0.0 |
 | ComicFury | [comicfury.com](https://comicfury.com) | 1.0.0 |
 | Cubari | [cubari.moe](https://cubari.moe) | 1.0.0 |
 | Dynasty Reader | [dynasty-scans.com](https://dynasty-scans.com) | 1.0.0 |

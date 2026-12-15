@@ -811,7 +811,7 @@
     "url": "plugins/arkhaven.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "345865f000f450ca01260b147528949c67335a9e18875ffa85dcd10bb1421ecd"
+    "sha256": "9fc4ce2d2728f7c251873624094eb1e6a5771a1e735a480d9895cea3f4f630c5"
   },
   {
     "id": "theduck",
@@ -822,7 +822,7 @@
     "url": "plugins/theduck.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "fa1c2d2c87a9af57eade3f9e97a7964d80e7471d8b7ebfeafd7adcfceb6aa4d7"
+    "sha256": "7621cb495b2b5938ecfadc0de6139df495d72b4f181015ea71441eb02a1e9e1e"
   },
   {
     "id": "comicgenesis",

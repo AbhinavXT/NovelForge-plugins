@@ -20,19 +20,31 @@ function slug(url) {
 }
 
 function results(query, page) {
+  var out = [];
+  for (var i = 0; i < 4 && !out.length; i++) {
+    var r = pageResults(query, page + i);
+    if (!r.raw) break; // the site page itself was empty
+    out = r.out;
+  }
+  return out;
+}
+
+function pageResults(query, page) {
   var doc = html(SITE + "/search/?search=" + encodeURIComponent(query) + (page > 1 ? "&page=" + page : ""));
-  var mature = prefs.get("mature", false), out = [];
+  var mature = prefs.get("mature", false), out = [], raw = 0;
   doc.select("a.size24").forEach(function (a) {
     var href = a.attr("href");
     if (!/^\/[^\/]+\/$/.test(href)) return;
-    var box = a.parent().parent().parent();
+    var p2 = a.parent(), p3 = p2 && p2.parent(), box = p3 && p3.parent();
+    if (!box) return;
+    raw++;
     var meta = box.selectFirst("span.darkgray");
     if (!mature && meta && /^(Mature|Adult)/.test(meta.text().trim())) return;
     var img = box.selectFirst("img");
     var cover = img ? img.absUrl("src") : null;
     out.push({ name: a.text().trim(), url: SITE + href, cover: cover && cover.indexOf("avatar-generic") < 0 ? cover : null });
   });
-  return out;
+  return { out: out, raw: raw };
 }
 
 module.exports = {

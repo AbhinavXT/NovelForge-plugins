@@ -26,7 +26,7 @@ function str(s) { return JSON.parse('"' + s + '"'); }
 var catalogue = null;
 function allSeries() {
   if (catalogue) return catalogue;
-  var s = rsc(SITE + "/comics/comedy/christmas-presents");
+  var s = rsc(SITE + "/");
   var start = s.indexOf('"browseData"');
   var roots = [], re = /"key":"([a-z-]+)","label"/g, m;
   re.lastIndex = start;
@@ -42,6 +42,7 @@ function allSeries() {
       out.push({ name: str(x[2]), url: SITE + x[3], cover: x[5], adult: x[1] === "adult", views: parseInt(x[4], 10) });
     }
   });
+  if (!out.length) throw new Error("Arkhaven catalogue not found; the site layout may have changed");
   catalogue = out;
   return out;
 }
@@ -91,8 +92,9 @@ module.exports = {
     }
     chapters.sort(function (a, b) { return a.number - b.number; });
 
+    if (!t || !chapters.length) throw new Error("Arkhaven series page not recognised; the site layout may have changed");
     return {
-      name: t ? str(t[1]) : "",
+      name: str(t[1]),
       cover: cover ? cover[1] : null,
       author: author ? str(author[1]) : "",
       summary: desc ? str(desc[1]) : "",

@@ -44,7 +44,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | LH Translation | [lhtranslation.net](https://lhtranslation.net) | 1.1.0 |
 | LibRead | [libread.com](https://libread.com) | 1.1.0 |
 | Light Novel Translations | [lightnovelstranslations.com](https://lightnovelstranslations.com) | 1.2.0 |
-| MangaDex | [mangadex.org](https://mangadex.org) | 1.2.0 |
+| MangaDex | [mangadex.org](https://mangadex.org) | 1.3.0 |
 | MangaEclipse | [mangaeclipse.com](https://mangaeclipse.com) | 1.1.0 |
 | MangaKatana | [mangakatana.com](https://mangakatana.com) | 1.0.0 |
 | Manganato | [www.manganato.gg](https://www.manganato.gg) | 1.2.0 |
@@ -87,7 +87,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Tritinia Scans | [tritinia.org](https://tritinia.org) | 1.1.0 |
 | Violet Scans | [violetmanga.com](https://violetmanga.com) | 1.1.0 |
 | Vortex Scans | [vortexscans.org](https://vortexscans.org) | 1.1.0 |
-| Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.1.0 |
+| Wattpad | [www.wattpad.com](https://www.wattpad.com) | 1.2.0 |
 | WEBTOON | [www.webtoons.com](https://www.webtoons.com) | 1.3.0 |
 | Weeb Central | [weebcentral.com](https://weebcentral.com) | 1.2.0 |
 | Wikisource | [en.wikisource.org](https://en.wikisource.org) | 1.0.0 |

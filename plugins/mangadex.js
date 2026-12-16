@@ -180,7 +180,9 @@ function cover(m, size) {
 }
 
 function item(m) {
-  return { name: title(m.attributes), url: SITE + "/title/" + m.id, cover: cover(m, 256) };
+  var out = { name: title(m.attributes), url: SITE + "/title/" + m.id, cover: cover(m, 256), genres: genresOf(m.attributes) };
+  if (STATUS[m.attributes.status]) out.status = STATUS[m.attributes.status];
+  return out;
 }
 
 // Genre and theme tags (the other groups are content warnings and formats).
@@ -210,7 +212,7 @@ function list(page, extra) {
 module.exports = {
   id: "mangadex",
   name: "MangaDex",
-  version: "1.2.0",
+  version: "1.3.0",
   site: SITE,
   lang: "en",
   api: 3,

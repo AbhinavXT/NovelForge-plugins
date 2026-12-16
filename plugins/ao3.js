@@ -42,14 +42,23 @@ function listWorks(url) {
     var id = a ? workId(a.attr("href") || "") : "";
     if (!id) return;
     var au = li.selectFirst("a[rel=author]");
-    out.push({
+    // Chapters: "posted/total" ("?" total while unplanned). Complete when posted equals total.
+    var cm = /(\d+)\s*\/\s*(\d+|\?)/.exec(text(li.selectFirst("dd.chapters")) || "");
+    var item = {
       id: "ao3_" + id,
       name: clean(a.text()),
       url: SITE + "/works/" + id,
       author: au ? clean(au.text()) : "Anonymous",
       cover: null,
       summary: text(li.selectFirst("blockquote.summary")) || ""
-    });
+    };
+    if (cm) {
+      item.status = cm[1] === cm[2] ? "Completed" : "Ongoing";
+      item.chapterCount = parseInt(cm[1], 10);
+    }
+    var tags = uniq(li.select("h5.fandoms a.tag, li.freeforms a.tag").map(function (a) { return a.text(); })).slice(0, 25);
+    if (tags.length) item.genres = tags;
+    out.push(item);
   });
   return out;
 }
@@ -68,7 +77,7 @@ function uniq(list) {
 module.exports = {
   id: "ao3",
   name: "Archive of Our Own",
-  version: "1.0.0",
+  version: "1.1.0",
   site: SITE,
   lang: "en",
   nsfw: true,

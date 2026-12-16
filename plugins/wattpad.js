@@ -170,7 +170,7 @@ function uniqueTrimmed(list) {
 module.exports = {
   id: "wattpad",
   name: "Wattpad",
-  version: "1.1.1",
+  version: "1.2.0",
   site: MAIN_URL,
   lang: "en",
   preferences: [
@@ -197,7 +197,10 @@ module.exports = {
     var out = [];
     (root.stories || []).forEach(function (s) {
       if (s.title == null || s.url == null) return;
-      out.push(qnItem(String(s.title), fixUrl(String(s.url)), s.cover == null ? null : String(s.cover)));
+      var it = qnItem(String(s.title), fixUrl(String(s.url)), s.cover == null ? null : String(s.cover));
+      if (typeof s.completed === "boolean") it.status = s.completed ? "Completed" : "Ongoing";
+      if (typeof s.numParts === "number" && s.numParts >= 0) it.chapterCount = s.numParts;
+      out.push(it);
     });
     return out;
   },
@@ -217,7 +220,13 @@ module.exports = {
       if (!info) return;
       var title = info.selectFirst(".sr-only");
       if (!title) return;
-      out.push(qnItem(title.text(), href, fixUrlNull(img ? img.attr("src") : null)));
+      var it = qnItem(title.text(), href, fixUrlNull(img ? img.attr("src") : null));
+      // Search cards only mark finished stories ("Complete" tag); nothing says whether the rest are ongoing.
+      if (el.selectFirst(".icon-bar .completed")) it.status = "Completed";
+      var stats = el.selectFirst(".new-story-stats");
+      var parts = stats ? /Parts\s+([\d,]+)/.exec(stats.text()) : null;
+      if (parts) it.chapterCount = parseInt(parts[1].replace(/,/g, ""), 10);
+      out.push(it);
     });
     return out;
   },

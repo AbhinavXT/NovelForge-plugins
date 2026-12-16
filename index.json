@@ -4,11 +4,11 @@
     "name": "Archive of Our Own",
     "site": "https://archiveofourown.org",
     "lang": "en",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "plugins/ao3.js",
     "nsfw": true,
     "api": 1,
-    "sha256": "ca27ce7047bf920cd713bb995ae154cd1853b996a732576013ffa406d890953d"
+    "sha256": "ec72e8ce1d86cd59022ec89a0c9aedcce3a24dd9d9a37778e51cf4c245a41c25"
   },
   {
     "id": "royalroad",
@@ -235,9 +235,9 @@
     "name": "Wattpad",
     "site": "https://www.wattpad.com",
     "lang": "en",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "url": "plugins/wattpad.js",
-    "sha256": "6b65a52d02a9f11cdca027e92df3b723e7ea155b850aee4c06878c4857dc46ea",
+    "sha256": "183050d2c17959e38fead7b839d1a52986f379fd35df6154f8ff7cf0dd16ab27",
     "nsfw": false,
     "api": 1
   },
@@ -268,11 +268,11 @@
     "name": "MangaDex",
     "site": "https://mangadex.org",
     "lang": "en",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "url": "plugins/mangadex.js",
     "nsfw": true,
     "api": 3,
-    "sha256": "576eefd65787b2ce3b85fd3f589c924bc42bde5bcce1b1194334407bf66f79de"
+    "sha256": "13dcbb36eb4f68bcd36a571b1592567fc69ea3600a3b0671e4f2995e5f19039f"
   },
   {
     "id": "weebcentral",

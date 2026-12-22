@@ -15,9 +15,9 @@
     "name": "Royal Road",
     "site": "https://www.royalroad.com",
     "lang": "en",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "url": "plugins/royalroad.js",
-    "sha256": "0ba8b1755f623aa24edffe6294cb33acfc33944a68845fdfd6d3e5f4aef6a7e0",
+    "sha256": "bca045a547ec4dbbff9391c0ec17437e5e0d673272df78b7385d003dd38b72af",
     "nsfw": false,
     "api": 1
   },
@@ -853,7 +853,7 @@
     "lang": "en",
     "version": "1.0.0",
     "url": "plugins/ragescans.js",
-    "sha256": "c25f1b07310b8e40adecaae831e7e3e26e1bbaa0948f1f761c1224a3a395122c",
+    "sha256": "05c4c6392de51cbab8f5495f1ec2722b56225a1511b592c0c756d5533bd3f30a",
     "nsfw": false,
     "api": 3
   },

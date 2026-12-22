@@ -76,7 +76,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | ReadNovelFull | [readnovelfull.com](https://readnovelfull.com) | 1.2.0 |
 | Rizz Fables | [rizzfables.com](https://rizzfables.com) | 1.1.0 |
 | Rokari Comics | [rokaricomics.com](https://rokaricomics.com) | 1.1.0 |
-| Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.2.0 |
+| Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.2.1 |
 | S2Manga | [s2read.com](https://s2read.com) | 1.1.0 |
 | Scribble Hub | [www.scribblehub.com](https://www.scribblehub.com) | 1.0.1 |
 | Scythe Scans | [scythescans.com](https://scythescans.com) | 1.1.0 |

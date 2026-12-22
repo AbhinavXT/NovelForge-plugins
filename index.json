@@ -15,9 +15,9 @@
     "name": "Royal Road",
     "site": "https://www.royalroad.com",
     "lang": "en",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "url": "plugins/royalroad.js",
-    "sha256": "0ba8b1755f623aa24edffe6294cb33acfc33944a68845fdfd6d3e5f4aef6a7e0",
+    "sha256": "bca045a547ec4dbbff9391c0ec17437e5e0d673272df78b7385d003dd38b72af",
     "nsfw": false,
     "api": 1
   },
@@ -845,5 +845,38 @@
     "nsfw": false,
     "api": 3,
     "sha256": "fd2592486e4c587075ab705748c4ac217a3e45714eddfd68bc67053acfcbb99d"
+  },
+  {
+    "id": "ragescans",
+    "name": "Rage Scans",
+    "site": "https://ragescans.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/ragescans.js",
+    "sha256": "05c4c6392de51cbab8f5495f1ec2722b56225a1511b592c0c756d5533bd3f30a",
+    "nsfw": false,
+    "api": 3
+  },
+  {
+    "id": "qiscans",
+    "name": "Qi Scans",
+    "site": "https://qimanga.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/qiscans.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "7b755e1838b48121c3ed3d1e7050b94e87d0167787a7179fd4f62629176c88fb"
+  },
+  {
+    "id": "ezmanga",
+    "name": "EzManga",
+    "site": "https://ezmanga.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/ezmanga.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "5f8acf7c71a25afed326f7ac9348bce4c6737b79bcb560748decbf5ce7b6bc35"
   }
 ]

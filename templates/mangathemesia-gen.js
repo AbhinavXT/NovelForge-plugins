@@ -14,6 +14,15 @@ sites.forEach(function (cfg) {
   var lines = Object.keys(cfg).map(function (k) { return "  " + k + ": " + JSON.stringify(cfg[k]); });
   var block = "// SITE_CONFIG_BEGIN\nvar SITE_CONFIG = {\n" + lines.join(",\n") + "\n};\n// SITE_CONFIG_END";
   var body = template.replace(re, function () { return block; });
+  // Optional per-site overrides; sites that set neither generate exactly as before.
+  var verLine = '  version: "1.1.0",';
+  if (cfg.version || cfg.browserFetch) {
+    if (body.indexOf(verLine) < 0) throw new Error("template has no version line");
+    var repl = '  version: ' + JSON.stringify(cfg.version || "1.1.0") + ",";
+    // browserFetch: the app starts the "Load through browser" setting on for the source.
+    if (cfg.browserFetch) repl += "\n  browserFetch: true,";
+    body = body.replace(verLine, function () { return repl; });
+  }
   var header = "// " + cfg.name + " (" + cfg.site + "), MangaThemesia theme.\n" +
     "// Generated from templates/mangathemesia.js; edit the template, then regenerate\n" +
     "// (node templates/mangathemesia-gen.js). Per-site settings are the SITE_CONFIG block below.\n";

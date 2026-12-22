@@ -29,6 +29,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Cubari | [cubari.moe](https://cubari.moe) | 1.0.0 |
 | Drake Scans | [drakecomic.net](https://drakecomic.net) | 1.0.0 |
 | Dynasty Reader | [dynasty-scans.com](https://dynasty-scans.com) | 1.0.0 |
+| EzManga | [ezmanga.org](https://ezmanga.org) | 1.0.0 |
 | FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.1.0 |
 | Flame Comics | [flamecomics.xyz](https://flamecomics.xyz) | 1.1.0 |
 | FreeWebNovel | [freewebnovel.com](https://freewebnovel.com) | 1.1.0 |
@@ -66,14 +67,16 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Pepper&Carrot | [www.peppercarrot.com](https://www.peppercarrot.com) | 1.0.0 |
 | Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.2.0 |
 | Project Gutenberg | [www.gutenberg.org](https://www.gutenberg.org) | 1.0.1 |
+| Qi Scans | [qimanga.com](https://qimanga.com) | 1.0.0 |
 | Rackus Reads | [rackusreads.com](https://rackusreads.com) | 1.1.0 |
+| Rage Scans | [ragescans.com](https://ragescans.com) | 1.0.0 |
 | Ranobes | [ranobes.net](https://ranobes.net) | 1.1.0 |
 | ReadFrom.Net | [readfrom.net](https://readfrom.net) | 1.1.0 |
 | ReadHive | [readhive.org](https://readhive.org) | 1.1.0 |
 | ReadNovelFull | [readnovelfull.com](https://readnovelfull.com) | 1.2.0 |
 | Rizz Fables | [rizzfables.com](https://rizzfables.com) | 1.1.0 |
 | Rokari Comics | [rokaricomics.com](https://rokaricomics.com) | 1.1.0 |
-| Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.2.0 |
+| Royal Road | [www.royalroad.com](https://www.royalroad.com) | 1.2.1 |
 | S2Manga | [s2read.com](https://s2read.com) | 1.1.0 |
 | Scribble Hub | [www.scribblehub.com](https://www.scribblehub.com) | 1.0.1 |
 | Scythe Scans | [scythescans.com](https://scythescans.com) | 1.1.0 |

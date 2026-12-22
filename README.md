@@ -28,6 +28,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | ComicFury | [comicfury.com](https://comicfury.com) | 1.0.0 |
 | Cubari | [cubari.moe](https://cubari.moe) | 1.0.0 |
 | Drake Scans | [drakecomic.net](https://drakecomic.net) | 1.0.0 |
+| EzManga | [ezmanga.org](https://ezmanga.org) | 1.0.0 |
 | Dynasty Reader | [dynasty-scans.com](https://dynasty-scans.com) | 1.0.0 |
 | FanMTL | [www.fanmtl.com](https://www.fanmtl.com) | 1.1.0 |
 | Flame Comics | [flamecomics.xyz](https://flamecomics.xyz) | 1.1.0 |
@@ -65,6 +66,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | PawRead | [pawread.com](https://pawread.com) | 1.1.0 |
 | Pepper&Carrot | [www.peppercarrot.com](https://www.peppercarrot.com) | 1.0.0 |
 | Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.2.0 |
+| Qi Scans | [qimanga.com](https://qimanga.com) | 1.0.0 |
 | Project Gutenberg | [www.gutenberg.org](https://www.gutenberg.org) | 1.0.1 |
 | Rackus Reads | [rackusreads.com](https://rackusreads.com) | 1.1.0 |
 | Rage Scans | [ragescans.com](https://ragescans.com) | 1.0.0 |

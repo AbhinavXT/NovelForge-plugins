@@ -1,0 +1,20 @@
+[
+ {
+  "id": "qiscans",
+  "name": "Qi Scans",
+  "site": "https://qimanga.com",
+  "api": "https://api.qimanga.com",
+  "lang": "en",
+  "nsfw": false,
+  "rateLimitMs": 400
+ },
+ {
+  "id": "ezmanga",
+  "name": "EzManga",
+  "site": "https://ezmanga.org",
+  "api": "https://vapi.ezmanga.org",
+  "lang": "en",
+  "nsfw": false,
+  "rateLimitMs": 400
+ }
+]

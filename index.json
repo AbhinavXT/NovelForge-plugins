@@ -856,5 +856,27 @@
     "sha256": "c25f1b07310b8e40adecaae831e7e3e26e1bbaa0948f1f761c1224a3a395122c",
     "nsfw": false,
     "api": 3
+  },
+  {
+    "id": "qiscans",
+    "name": "Qi Scans",
+    "site": "https://qimanga.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/qiscans.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "7b755e1838b48121c3ed3d1e7050b94e87d0167787a7179fd4f62629176c88fb"
+  },
+  {
+    "id": "ezmanga",
+    "name": "EzManga",
+    "site": "https://ezmanga.org",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/ezmanga.js",
+    "nsfw": false,
+    "api": 3,
+    "sha256": "5f8acf7c71a25afed326f7ac9348bce4c6737b79bcb560748decbf5ce7b6bc35"
   }
 ]

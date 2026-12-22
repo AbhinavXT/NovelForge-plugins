@@ -67,6 +67,7 @@ https://raw.githubusercontent.com/AbhinavXT/NovelForge-plugins/main/index.json
 | Primordial Translation | [primodialtranslation.com](https://primodialtranslation.com) | 1.2.0 |
 | Project Gutenberg | [www.gutenberg.org](https://www.gutenberg.org) | 1.0.1 |
 | Rackus Reads | [rackusreads.com](https://rackusreads.com) | 1.1.0 |
+| Rage Scans | [ragescans.com](https://ragescans.com) | 1.0.0 |
 | Ranobes | [ranobes.net](https://ranobes.net) | 1.1.0 |
 | ReadFrom.Net | [readfrom.net](https://readfrom.net) | 1.1.0 |
 | ReadHive | [readhive.org](https://readhive.org) | 1.1.0 |

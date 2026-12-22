@@ -845,5 +845,16 @@
     "nsfw": false,
     "api": 3,
     "sha256": "fd2592486e4c587075ab705748c4ac217a3e45714eddfd68bc67053acfcbb99d"
+  },
+  {
+    "id": "ragescans",
+    "name": "Rage Scans",
+    "site": "https://ragescans.com",
+    "lang": "en",
+    "version": "1.0.0",
+    "url": "plugins/ragescans.js",
+    "sha256": "c25f1b07310b8e40adecaae831e7e3e26e1bbaa0948f1f761c1224a3a395122c",
+    "nsfw": false,
+    "api": 3
   }
 ]

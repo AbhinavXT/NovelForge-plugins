@@ -71,5 +71,16 @@
   "catalogPath": "/comics/",
   "nsfw": false,
   "rateLimitMs": 600
+ },
+ {
+  "id": "ragescans",
+  "name": "Rage Scans",
+  "site": "https://ragescans.com",
+  "lang": "en",
+  "catalogPath": "/manga/",
+  "nsfw": false,
+  "rateLimitMs": 800,
+  "version": "1.0.0",
+  "browserFetch": true
  }
 ]

@@ -180,7 +180,7 @@ module.exports = {
   id: SITE_CONFIG.id,
   name: NAME,
   nsfw: !!SITE_CONFIG.nsfw,
-  version: SITE_CONFIG.version || "1.1.0",
+  version: "1.1.0",
   site: SITE,
   lang: SITE_CONFIG.lang || "en",
   api: 3,
@@ -257,7 +257,3 @@ module.exports = {
     return { headers: { "User-Agent": "NovelForge", "Referer": siteBase() + "/" }, pages: pages };
   }
 };
-
-// Sites that only open in a real browser set browserFetch in SITE_CONFIG: the app then starts the
-// "Load through browser" setting on for the source (the user can still turn it off).
-if (SITE_CONFIG.browserFetch) module.exports.browserFetch = true;
